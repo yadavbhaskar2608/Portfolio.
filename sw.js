@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Service Worker — Bhaskar Yadav Portfolio
  * ==========================================
  * Strategy:
@@ -9,13 +9,13 @@
  *   - Non-GET requests:                  Always pass through to network (no caching).
  */
 
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v3';
 const SHELL_CACHE   = `portfolio-shell-${CACHE_VERSION}`;
 const FONTS_CACHE   = `portfolio-fonts-${CACHE_VERSION}`;
 
 const SHELL_ASSETS = [
-  '/',
-  '/index.html',
+  './', 'index.html', 'work.html', 'assistant.html', 'kisan-lekha.html', 'skills.html', 'path.html', 'contact.html',
+  'css/site.css', 'js/world.js', 'js/site.js',
 ];
 
 const FONTS_STYLESHEET_PATTERN = /^https:\/\/fonts\.googleapis\.com\//;
@@ -121,7 +121,7 @@ async function staleWhileRevalidate(request, cacheName) {
 async function networkFirstWithShellFallback(request) {
   try {
     const res = await fetch(request);
-    if (res && res.status === 200 && request.mode === 'navigate') {
+    if (res && res.status === 200) {
       const cache = await caches.open(SHELL_CACHE);
       cache.put(request, res.clone());
     }
@@ -130,7 +130,7 @@ async function networkFirstWithShellFallback(request) {
     const cache  = await caches.open(SHELL_CACHE);
     let   cached = await cache.match(request);
     if (!cached && request.mode === 'navigate') {
-      cached = (await cache.match('/')) || (await cache.match('/index.html'));
+      cached = (await cache.match('./')) || (await cache.match('index.html'));
     }
     if (cached) return cached;
 
