@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tell me about your business and get a free project plan from Bhaskar Builds.">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Get a Free Project Plan | Bhaskar Builds</title>
+    <link rel="icon" href="/bhaskar-builds/images/logo/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/bhaskar-builds/css/lead-campaign.css">
+    <link rel="stylesheet" href="/bhaskar-builds/css/buttons.css">
+    <link rel="canonical" href="https://portfolio-sigma-eight-68.vercel.app/bhaskar-builds/lead-campaign">
+<style>.jx-search{display:none!important}</style><script src="/bhaskar-builds/js/static-forms.js"></script></head>
+<body class="lead-campaign-page">
+    <div class="lead-bg" aria-hidden="true">
+        <div class="lead-bg-image"></div>
+        <div class="lead-bg-veil"></div>
+        <div class="lead-bg-glow"></div>
+    </div>
+
+    <main class="lead-shell">
+        <div class="lead-brand">
+            <img src="/bhaskar-builds/images/logo/logo.svg" alt="Bhaskar Builds" class="lead-logo">
+        </div>
+
+        <section class="lead-panel" aria-labelledby="leadHeadline">
+            <div class="lead-copy">
+                <p class="lead-kicker">Free project plan</p>
+                <h1 id="leadHeadline">Grow faster with software built for your business.</h1>
+                <p class="lead-sub">Share a few details and I’ll send a free project plan tailored to your team, stack and goals.</p>
+                <ul class="lead-points">
+                    <li>CRM, HR, inventory &amp; custom apps</li>
+                    <li>A personal reply from me</li>
+                    <li>No obligation consultation</li>
+                </ul>
+            </div>
+
+            <div class="lead-form-wrap">
+                <form id="leadCampaignForm" class="lead-form" novalidate>
+                    <input type="hidden" name="utm_source" value="meta">
+                    <input type="hidden" name="utm_campaign" value="lead-campaign">
+                    <input type="text" name="website" class="lead-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                    <label>
+                        <span>Full name</span>
+                        <input type="text" name="name" required maxlength="100" autocomplete="name" placeholder="Your name">
+                    </label>
+
+                    <label>
+                        <span>Work email</span>
+                        <input type="email" name="email" required maxlength="190" autocomplete="email" placeholder="you@company.com">
+                    </label>
+
+                    <label>
+                        <span>Phone</span>
+                        <input type="tel" name="phone" required maxlength="30" autocomplete="tel" placeholder="+91 …">
+                    </label>
+
+                    <label>
+                        <span>Company <em>(optional)</em></span>
+                        <input type="text" name="company" maxlength="190" autocomplete="organization" placeholder="Company name">
+                    </label>
+
+                    <label>
+                        <span>What do you need?</span>
+                        <textarea name="message" required maxlength="2000" rows="3" placeholder="CRM, inventory, custom app…"></textarea>
+                    </label>
+
+                    <button type="submit" class="lead-submit" id="leadSubmitBtn">
+                        <span>Get my free plan</span>
+                        <span aria-hidden="true">↗&#xFE0E;</span>
+                    </button>
+
+                    <p class="lead-form-note">By submitting, you agree I may contact you about this request.</p>
+                    <p class="lead-form-status" id="leadFormStatus" role="status" aria-live="polite"></p>
+                </form>
+
+                <div class="lead-success" id="leadSuccess" hidden>
+                    <strong>Thanks — I’ve got it.</strong>
+                    <p>I have your details and will reach out shortly.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        window.LEAD_CAMPAIGN = {
+            submitUrl: "\/bhaskar-builds\/submit-lead.php"        };
+    </script>
+    <script src="/bhaskar-builds/js/lead-campaign.js"></script>
+</body>
+</html>

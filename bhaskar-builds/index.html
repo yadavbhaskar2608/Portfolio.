@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhaskar Builds | Freelance Software Developer in India: CRM, ERP & AI</title>
+    <meta name="description" content="I am Bhaskar, a freelance developer in India. I design and build custom CRM, ERP, web and mobile apps, and AI automation around the way you work.">
+    <link rel="icon" href="images/logo/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://portfolio-sigma-eight-68.vercel.app/bhaskar-builds/">
+    <link rel="apple-touch-icon" href="images/logo/apple-touch-icon.png">
+    <meta name="robots" content="index, follow">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Bhaskar Builds | Freelance Software Developer in India: CRM, ERP &amp; AI">
+    <meta property="og:description" content="I am Bhaskar, a freelance developer in India. I design and build custom CRM, ERP, web and mobile apps, and AI automation around the way you work.">
+    <meta property="og:url" content="https://portfolio-sigma-eight-68.vercel.app/bhaskar-builds/">
+    <meta property="og:site_name" content="Bhaskar Builds">
+    <meta property="og:image" content="https://portfolio-sigma-eight-68.vercel.app/bhaskar-builds/images/logo/share.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Inter:wght@400;500;600&family=Montserrat:wght@200;700&family=Poppins:wght@200;300;400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Work+Sans:wght@100;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=1797948898">
+    <link rel="stylesheet" href="css/home.css?v=1797948898">
+    <link rel="stylesheet" href="css/site-v2.css?v=1797948898">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Bhaskar Builds","url":"https://portfolio-sigma-eight-68.vercel.app/bhaskar-builds/","logo":"https://portfolio-sigma-eight-68.vercel.app/bhaskar-builds/images/logo/share.png","image":"https://portfolio-sigma-eight-68.vercel.app/bhaskar-builds/images/logo/share.png","description":"I am Bhaskar, a freelance developer in India. I design and build custom CRM, ERP, web and mobile apps, and AI automation around the way you work.","founder":{"@type":"Person","name":"Bhaskar","jobTitle":"Freelance software developer"},"areaServed":"India","sameAs":[]}</script>
+    
+<style>.jx-search{display:none!important}</style><script src="/bhaskar-builds/js/static-forms.js"></script></head>
+<body class="site-v2 home-v2">
+
+<link rel="stylesheet" href="css/buttons.css?v=1797948898">
+<header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+
+        <!-- Logo = Home -->
+        <a href="/bhaskar-builds/" class="logo" aria-label="Bhaskar Builds, home">
+            <img src="images/logo/logo.svg" alt="Bhaskar Builds" class="logo-img">
+        </a>
+
+        <!-- Navigation -->
+        <nav class="main-nav" id="mainNav" aria-label="Main">
+            <!-- Desktop: the menu rests as three lines; pointing at them opens it (site-v2.css) -->
+            <span class="nav-lines" aria-hidden="true"><i></i><i></i><i></i></span>
+            <ul class="nav-list">
+                                    <li class="nav-item">
+                                                    <a href="services"
+                               class="nav-link ">
+                                Capabilities                            </a>
+                                            </li>
+                                    <li class="nav-item">
+                                                    <a href="garage"
+                               class="nav-link ">
+                                AI Garage                            </a>
+                                            </li>
+                                    <li class="nav-item">
+                                                    <a href="journey"
+                               class="nav-link ">
+                                My Journey                            </a>
+                                            </li>
+                                    <li class="nav-item">
+                                                    <a href="about"
+                               class="nav-link ">
+                                My Perspective                            </a>
+                                            </li>
+                                    <li class="nav-item">
+                                                    <a href="journal"
+                               class="nav-link ">
+                                Notes &amp; Notions                            </a>
+                                            </li>
+                                    <li class="nav-item">
+                                                    <a href="contact"
+                               class="nav-link ">
+                                Begin a Dialogue                            </a>
+                                            </li>
+                            </ul>
+            <div class="nav-actions">
+                <button type="button"
+                   class="btn btn-nav"
+                   id="scheduleDemoBtn"
+                   data-demo-modal-open
+                   aria-haspopup="dialog"
+                   aria-controls="demoContactModal">Book a Call</button>
+            </div>
+        </nav>
+
+        <!-- Hamburger (mobile) -->
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</header>
+
+<!-- Mobile menu overlay -->
+<div class="nav-overlay" id="navOverlay"></div>
+<script>
+/* Header backing on small screens once the page has moved (every page; home.js also sets it). */
+(function () {
+    var header = document.getElementById('siteHeader');
+    if (!header) return;
+    var update = function () { header.classList.toggle('is-away', window.scrollY > 40); };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+})();
+
+/* Logo box: a solid fill in the colour of the section behind the logo, so it blends in and
+   still covers anything scrolling underneath. The logo turns black when that colour is light. */
+(function () {
+    var header = document.getElementById('siteHeader');
+    var logo = header && header.querySelector('.logo');
+    if (!logo || !document.body.classList.contains('site-v2')) return;
+    var ticking = false, last = '';
+
+    function solid(c) {
+        var m = c.match(/[\d.]+/g);
+        return m && (m.length < 4 || +m[3] > 0.6) ? m : null;
+    }
+    function sample() {
+        ticking = false;
+        var r = logo.getBoundingClientRect();
+        // look just beside the logo box, where the page itself shows
+        var x = Math.min(window.innerWidth - 2, r.right + 24), y = r.top + r.height / 2;
+        var stack = document.elementsFromPoint(x, y);
+        var color = null;
+        for (var i = 0; i < stack.length; i++) {
+            var el = stack[i];
+            if (header.contains(el)) continue;
+            if (el.offsetWidth < window.innerWidth * 0.4) continue; // a small card or note, not a section
+            var c = solid(getComputedStyle(el).backgroundColor);
+            if (c) { color = c; break; }
+        }
+        if (!color) color = [0, 0, 0];
+        var key = color.slice(0, 3).join(',');
+        if (key === last) return;
+        last = key;
+        logo.style.setProperty('--logo-bg', 'rgb(' + key + ')');
+        header.style.setProperty('--section-bg', 'rgb(' + key + ')'); // the open side menu uses it too
+        var lum = (0.2126 * color[0] + 0.7152 * color[1] + 0.0722 * color[2]) / 255;
+        header.classList.toggle('logo-on-light', lum > 0.6);
+    }
+    function queue() { if (!ticking) { ticking = true; requestAnimationFrame(sample); } }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+    document.addEventListener('DOMContentLoaded', queue);
+    // an opening curtain (e.g. Notes) can cover the page at load: look again once it has gone
+    [400, 1200, 2500, 4000].forEach(function (ms) { setTimeout(queue, ms); });
+    sample();
+    requestAnimationFrame(sample);
+})();
+
+/* Menu colour: it has no box behind it, so it looks at what is really there (a section colour, a picture or
+   a film) and turns black over light, white over dark (.menu-on-light, css/buttons.css). */
+(function () {
+    var header = document.getElementById('siteHeader'), nav = document.getElementById('mainNav');
+    if (!nav || !document.body.classList.contains('site-v2')) return;
+    var dot = document.createElement('canvas'), pen = null, wait = false, timer = 0;
+    dot.width = dot.height = 1;
+    try { pen = dot.getContext('2d', { willReadFrequently: true }); } catch (e) { /* section colours only */ }
+
+    // the colour of a picture or film at one point of the screen
+    function pixel(el, st, x, y) {
+        var w = el.naturalWidth || el.videoWidth || el.width, h = el.naturalHeight || el.videoHeight || el.height;
+        if (!pen || !w || !h) return null;
+        var r = el.getBoundingClientRect(), sx = r.width / w, sy = r.height / h, fit = st.objectFit;
+        if (fit === 'cover') sx = sy = Math.max(sx, sy);
+        if (fit === 'contain') sx = sy = Math.min(sx, sy);
+        var at = st.objectPosition.split(' ').map(function (v) { return v.indexOf('%') > 0 ? parseFloat(v) / 100 : 0.5; });
+        var px = (x - r.left - (r.width - w * sx) * at[0]) / sx, py = (y - r.top - (r.height - h * sy) * at[1]) / sy, d = 12 / sx;
+        if (px < 0 || py < 0 || px > w || py > h) return null;
+        try {
+            pen.clearRect(0, 0, 1, 1);
+            pen.drawImage(el, Math.max(0, px - d / 2), Math.max(0, py - d / 2), d, d, 0, 0, 1, 1);
+            var c = pen.getImageData(0, 0, 1, 1).data;
+            return [c[0], c[1], c[2], c[3] / 255];
+        } catch (e) { return null; }
+    }
+    function light(x, y) {
+        var left = 1, sum = 0, stack = document.elementsFromPoint(x, y);
+        for (var i = 0; i < stack.length && left > 0.05; i++) {
+            var el = stack[i];
+            if (header.contains(el)) continue;
+            var st = getComputedStyle(el), o = +st.opacity, c = null;
+            if (/^(IMG|VIDEO|CANVAS)$/.test(el.tagName)) {
+                c = pixel(el, st, x, y);
+                // a picture in a section with light words has been shaded for them: count it as dark
+                var t = c && getComputedStyle(el.closest('section') || document.body).color.match(/[\d.]+/g);
+                if (t && +t[0] + +t[1] + +t[2] > 480) c = [c[0] * 0.45, c[1] * 0.45, c[2] * 0.45, c[3]];
+            }
+            if (!c || c[3] < 0.05) { var m = st.backgroundColor.match(/[\d.]+/g); c = m && [+m[0], +m[1], +m[2], m.length > 3 ? +m[3] : 1]; }
+            if (!c) continue;
+            var a = c[3] * o * left;
+            sum += a * (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
+            left -= a;
+        }
+        return sum;
+    }
+    function look() {
+        wait = false;
+        if (window.innerWidth < 901) return;
+        var r = nav.querySelector('.nav-lines').getBoundingClientRect(), right = r.right, top = r.top, n = 0, sum = 0;
+        var open = nav.matches(':hover, :focus-within');
+        (open ? [[10, 8], [10, 70], [10, 130], [90, 8], [90, 70], [90, 130], [160, 70], [160, 130]] : [[-6, 8], [14, 24], [34, 8]]).forEach(function (p) {
+            var x = right - p[0], y = top + p[1];
+            if (x < window.innerWidth && y < window.innerHeight) { sum += light(x, y); n++; }
+        });
+        header.classList.toggle('menu-on-light', n > 0 && sum / n > 0.5);
+    }
+    function ask() { if (!wait) { wait = true; requestAnimationFrame(look); } }
+    ['scroll', 'resize', 'load'].forEach(function (n) { window.addEventListener(n, ask, { passive: true }); });
+    document.addEventListener('DOMContentLoaded', ask);
+    [400, 1200, 2500, 4000].forEach(function (ms) { setTimeout(ask, ms); });
+    // while it is open a film may be moving behind it
+    function watch() { ask(); clearInterval(timer); timer = setInterval(function () { if (nav.matches(':hover, :focus-within')) ask(); else { clearInterval(timer); ask(); } }, 400); }
+    nav.addEventListener('mouseenter', watch);
+    nav.addEventListener('focusin', watch);
+    ask();
+})();
+
+/* Sidebar line: a thin straight line beside the stacked links. It does not react to the
+   cursor; it only stretches to the sidebar's height (e.g. when Capabilities opens). */
+(function () {
+    var nav = document.getElementById('mainNav');
+    if (!nav || !document.body.classList.contains('site-v2')) return;
+    var desktop = window.matchMedia('(min-width: 901px)');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'nav-string');
+    svg.setAttribute('aria-hidden', 'true');
+    var path = document.createElementNS(NS, 'path');
+    svg.appendChild(path);
+    nav.appendChild(svg);
+
+    var bend = 0, bendV = 0, bendTo = 0;   // how far the line is pulled (px)
+    var y = 0, yV = 0, yTo = 0;            // where along the line it is pulled
+    var running = false;
+
+    function draw() {
+        // only as long as the links themselves: the open menu adds hover room below them
+        var list = nav.querySelector('.nav-list');
+        var h = list && list.offsetHeight ? list.offsetTop + list.offsetHeight : nav.clientHeight;
+        svg.setAttribute('viewBox', '0 0 30 ' + h);
+        svg.style.height = h + 'px';
+        var x = 6;
+        // two cubic halves meeting at the pull point keep the curve smooth
+        var py = Math.max(10, Math.min(h - 10, y));
+        var px = x + bend;
+        path.setAttribute('d',
+            'M' + x + ',4 C' + x + ',' + (py * 0.55).toFixed(1) + ' ' + px.toFixed(1) + ',' + (py - 18).toFixed(1) + ' ' + px.toFixed(1) + ',' + py.toFixed(1) +
+            ' C' + px.toFixed(1) + ',' + (py + 18).toFixed(1) + ' ' + x + ',' + (py + (h - py) * 0.45).toFixed(1) + ' ' + x + ',' + (h - 4));
+    }
+
+    function step() {
+        // under-damped spring: overshoots a little, then settles
+        bendV = (bendV + (bendTo - bend) * 0.16) * 0.74;
+        yV = (yV + (yTo - y) * 0.2) * 0.7;
+        bend += bendV;
+        y += yV;
+        draw();
+        if (nav.matches(':hover') || Math.abs(bendV) + Math.abs(yV) + Math.abs(bendTo - bend) + Math.abs(yTo - y) > 0.05) {
+            requestAnimationFrame(step);
+        } else {
+            running = false;
+        }
+    }
+
+    function kick() {
+        if (reduce) { bend = bendTo; y = yTo; draw(); return; }
+        if (!running) { running = true; requestAnimationFrame(step); }
+    }
+
+    // the submenu changes the sidebar's height: keep the line the full length
+    nav.addEventListener('transitionend', draw);
+    nav.addEventListener('transitionrun', kick);
+    window.addEventListener('resize', draw);
+    draw();
+})();
+</script>
+<script>
+/* Desktop sidebar hover-intent + anti-shift: quick vertical sweeps don't bounce rows,
+   and moving down from an open submenu onto "Begin a Dialogue" holds layout steady until nav closes. */
+(function () {
+    var nav = document.getElementById('mainNav');
+    var subs = nav ? Array.prototype.slice.call(nav.querySelectorAll('.has-submenu')) : [];
+    var plainItems = nav ? Array.prototype.slice.call(nav.querySelectorAll('.nav-list > .nav-item:not(.has-submenu)')) : [];
+    var openTimer = 0;
+
+    function clearTimer() {
+        if (openTimer) { clearTimeout(openTimer); openTimer = 0; }
+    }
+    function closeSubs() {
+        clearTimer();
+        subs.forEach(function (li) { li.classList.remove('is-sub-open'); });
+    }
+    function openOnly(target) {
+        subs.forEach(function (li) { li.classList.toggle('is-sub-open', li === target); });
+    }
+
+    if (nav && document.body.classList.contains('site-v2')) {
+        subs.forEach(function (li) {
+            li.addEventListener('mouseenter', function () {
+                if (window.innerWidth <= 900) return;
+                clearTimer();
+                openTimer = setTimeout(function () {
+                    openTimer = 0;
+                    openOnly(li);
+                }, 110);
+            });
+            li.addEventListener('mouseleave', function () {
+                if (window.innerWidth <= 900) return;
+                clearTimer();
+            });
+        });
+
+        plainItems.forEach(function (li) {
+            li.addEventListener('mouseenter', function () {
+                clearTimer();
+            });
+        });
+
+        nav.addEventListener('mouseleave', closeSubs);
+    }
+
+    function fold() {
+        closeSubs();
+        var a = document.activeElement;
+        if (a && a.closest && a.closest('.site-header .main-nav')) a.blur();
+    }
+    window.addEventListener('pagehide', fold);
+    window.addEventListener('pageshow', fold);
+    document.addEventListener('click', function (e) {
+        var link = e.target.closest && e.target.closest('.site-header .main-nav a[href]');
+        if (link) { closeSubs(); link.blur(); }
+    });
+})();
+</script>
+
+<main id="home" class="home-v2-main">
+
+    <section class="hc" id="story" aria-label="Connect the disconnected" data-hc>
+        <div class="hc-pin">
+            <canvas class="hc-art" aria-hidden="true"></canvas>
+            <div class="hc-say hc-say--a">
+                <h1 class="hc-title">Everyone is busy.<span>Nothing is connected.</span></h1>
+            </div>
+            <div class="hc-say hc-say--b">
+                <h2 class="hc-title">Connect the disconnected.<span>Get your evenings back.</span></h2>
+            </div>
+            <i class="hc-cue" aria-hidden="true"></i>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         02 · Solutions — industries, software, what makes my work different, built to your needs
+         ========================================================= -->
+    <section class="sol" id="solutions" aria-label="What I do">
+        <!-- 01 Industries: numbered list + photo stage (includes/industries.php) -->
+        <article class="sol-block ix" id="industries" aria-labelledby="ixTitle" style="--ix-steps:8" data-ix>
+            <div class="ix-pin">
+            <div class="ix-stage">
+                <div class="ix-panel is-active is-bright" role="tabpanel" id="ixPanel0" aria-labelledby="ixTab0">
+                    <div class="ix-media"><img src="images/industries/bottles-hd-1600.webp" srcset="images/industries/bottles-hd-1600.webp 1600w, images/industries/bottles-hd-2560.webp 2560w, images/industries/bottles-hd-3840.webp 3840w, " sizes="(max-width: 900px) max(100vw, 110vh), max(100vw, 160vh)" alt="" loading="lazy" decoding="async" style="object-position:36% 40%"></div>
+                    <div class="ix-copy">
+                        <h4 class="ix-cap"><span>Manufacturing</span></h4>
+                    </div>
+                </div>
+                <div class="ix-panel" role="tabpanel" id="ixPanel1" aria-labelledby="ixTab1">
+                    <div class="ix-media"><img src="images/industries/real-estate-hd-1600.webp" srcset="images/industries/real-estate-hd-1600.webp 1600w, images/industries/real-estate-hd-2560.webp 2560w, images/industries/real-estate-hd-3840.webp 3840w, " sizes="(max-width: 900px) max(100vw, 110vh), max(100vw, 160vh)" alt="" loading="lazy" decoding="async" style="object-position:42% 50%"></div>
+                    <div class="ix-copy">
+                        <h4 class="ix-cap"><span>Real Estate &amp; Construction</span></h4>
+                    </div>
+                </div>
+                <div class="ix-panel is-bright" role="tabpanel" id="ixPanel2" aria-labelledby="ixTab2">
+                    <div class="ix-media"><img src="images/industries/hospital-team-hd-1600.webp" srcset="images/industries/hospital-team-hd-1600.webp 1600w, images/industries/hospital-team-hd-2560.webp 2560w, images/industries/hospital-team-hd-3840.webp 3840w, " sizes="(max-width: 900px) max(100vw, 110vh), max(100vw, 160vh)" alt="" loading="lazy" decoding="async" style="object-position:72% 25%"></div>
+                    <div class="ix-copy">
+                        <h4 class="ix-cap"><span>Healthcare</span></h4>
+                    </div>
+                </div>
+                <div class="ix-panel" role="tabpanel" id="ixPanel3" aria-labelledby="ixTab3">
+                    <div class="ix-media"><img src="images/industries/retail-hd-1600.webp" srcset="images/industries/retail-hd-1600.webp 1600w, images/industries/retail-hd-2560.webp 2560w, images/industries/retail-hd-3840.webp 3840w, " sizes="(max-width: 900px) max(100vw, 110vh), max(100vw, 160vh)" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
+                    <div class="ix-copy">
+                        <h4 class="ix-cap"><span>Retail &amp; <span class="ix-nb">E-commerce</span></span></h4>
+                    </div>
+                </div>
+                <div class="ix-panel" role="tabpanel" id="ixPanel4" aria-labelledby="ixTab4">
+                    <div class="ix-media"><img src="images/industries/campus-gate-hd-1600.webp" srcset="images/industries/campus-gate-hd-1600.webp 1600w, images/industries/campus-gate-hd-2560.webp 2560w, images/industries/campus-gate-hd-3840.webp 3840w, " sizes="(max-width: 900px) max(100vw, 110vh), max(100vw, 160vh)" alt="" loading="lazy" decoding="async" style="object-position:24% 22%"></div>
+                    <div class="ix-copy">
+                        <h4 class="ix-cap"><span>Edtech</span></h4>
+                    </div>
+                </div>
+                <div class="ix-panel is-bright" role="tabpanel" id="ixPanel5" aria-labelledby="ixTab5">
+                    <div class="ix-media"><img src="images/industries/truck-yard-hd-1600.webp" srcset="images/industries/truck-yard-hd-1600.webp 1600w, images/industries/truck-yard-hd-2560.webp 2560w, images/industries/truck-yard-hd-3840.webp 3840w, " sizes="(max-width: 900px) max(100vw, 110vh), max(100vw, 160vh)" alt="" loading="lazy" decoding="async" style="object-position:62% 40%"></div>
+                    <div class="ix-copy">
+                        <h4 class="ix-cap"><span>Logistics &amp; Transportation</span></h4>
+                    </div>
+                </div>
+                <div class="ix-panel is-bright" role="tabpanel" id="ixPanel6" aria-labelledby="ixTab6">
+                    <div class="ix-media"><canvas class="ix-market" data-market aria-hidden="true"></canvas><img src="images/industries/wealth-hd-1600.webp" srcset="images/industries/wealth-hd-1600.webp 1600w, images/industries/wealth-hd-2560.webp 2560w, images/industries/wealth-hd-3840.webp 3840w, " sizes="(max-width: 900px) max(100vw, 110vh), max(100vw, 160vh)" alt="" loading="lazy" decoding="async" style="object-position:66% 50%"></div>
+                    <div class="ix-copy">
+                        <h4 class="ix-cap"><span>Finance &amp; FinTech</span></h4>
+                    </div>
+                </div>
+                <div class="ix-panel is-bright" role="tabpanel" id="ixPanel7" aria-labelledby="ixTab7">
+                    <div class="ix-media"><img src="images/industries/champagne-service-hd-1600.webp" srcset="images/industries/champagne-service-hd-1600.webp 1600w, images/industries/champagne-service-hd-2560.webp 2560w, images/industries/champagne-service-hd-3840.webp 3840w, " sizes="(max-width: 900px) max(100vw, 110vh), max(100vw, 160vh)" alt="" loading="lazy" decoding="async" style="object-position:63% 0%"></div>
+                    <div class="ix-copy">
+                        <h4 class="ix-cap"><span>Hospitality</span></h4>
+                    </div>
+                </div>
+            </div>
+
+            <header class="ix-head">
+                <p class="sol-num ix-eyebrow rv" style="--i:0">01 / Who I build for</p>
+                <h3 class="ix-title rv" id="ixTitle" style="--i:1">Whatever business you run</h3>
+            </header>
+            <p class="ix-count rv" style="--i:2" aria-hidden="true"><span data-ix-now>01</span><i></i>08</p>
+
+            <div class="ix-list" role="tablist" aria-label="Industries">
+                <button class="ix-tab rv is-active" style="--i:3" type="button" role="tab" id="ixTab0" aria-controls="ixPanel0" aria-selected="true"><span>Manufacturing</span></button>
+                <button class="ix-tab rv" style="--i:4" type="button" role="tab" id="ixTab1" aria-controls="ixPanel1" aria-selected="false" tabindex="-1"><span>Real Estate &amp; Construction</span></button>
+                <button class="ix-tab rv" style="--i:5" type="button" role="tab" id="ixTab2" aria-controls="ixPanel2" aria-selected="false" tabindex="-1"><span>Healthcare</span></button>
+                <button class="ix-tab rv" style="--i:6" type="button" role="tab" id="ixTab3" aria-controls="ixPanel3" aria-selected="false" tabindex="-1"><span>Retail &amp; <span class="ix-nb">E-commerce</span></span></button>
+                <button class="ix-tab rv" style="--i:7" type="button" role="tab" id="ixTab4" aria-controls="ixPanel4" aria-selected="false" tabindex="-1"><span>Edtech</span></button>
+                <button class="ix-tab rv" style="--i:8" type="button" role="tab" id="ixTab5" aria-controls="ixPanel5" aria-selected="false" tabindex="-1"><span>Logistics &amp; Transportation</span></button>
+                <button class="ix-tab rv" style="--i:9" type="button" role="tab" id="ixTab6" aria-controls="ixPanel6" aria-selected="false" tabindex="-1"><span>Finance &amp; FinTech</span></button>
+                <button class="ix-tab rv" style="--i:10" type="button" role="tab" id="ixTab7" aria-controls="ixPanel7" aria-selected="false" tabindex="-1"><span>Hospitality</span></button>
+            </div>
+            </div>
+        </article>
+
+        <!-- 02 Tailored: a tailor's tape drawn by js/home.js (tailorsTape), the steps hang from it -->
+        <article class="tp" id="tailored" aria-labelledby="tpTitle" data-tp>
+            <div class="tp-pin">
+                <header class="tp-head">
+                    <p class="sol-num">02 / THE ATELIER</p>
+                    <h3 class="tp-title" id="tpTitle">Software, tailored <span>to the last detail.</span></h3>
+                    <p class="tp-note">A master tailor never creates for an imaginary customer. Every measurement, cut and stitch serves one individual. I bring that same philosophy to software. Every application is shaped around your business, every workflow engineered to your specifications, and every detail designed with intent. <b>No templates. No unnecessary compromises. Just technology that fits the way you work.</b></p>
+                </header>
+                <canvas class="tp-tape" aria-hidden="true"></canvas>
+                <ol class="tp-steps" role="list">
+                    <li class="tp-step"><h4>Understand</h4></li>
+                    <li class="tp-step"><h4>Plan</h4></li>
+                    <li class="tp-step"><h4>Design</h4></li>
+                    <li class="tp-step"><h4>Develop</h4></li>
+                    <li class="tp-step"><h4>Implement</h4></li>
+                    <li class="tp-step tp-step--cta"><a href="contact">Walk Me Through Your Workflow <span aria-hidden="true">↗&#xFE0E;</span></a></li>
+                </ol>
+                <p class="tp-craft"><span>Handcrafted.</span> <span>Made-to-measure.</span> <span>One of one.</span></p>
+            </div>
+        </article>
+
+        <!-- phones and tablets: the same words on a screen of their own, right after the tape -->
+        <div class="tp-after" data-tp-note><p>A master tailor never creates for an imaginary customer. Every measurement, cut and stitch serves one individual. I bring that same philosophy to software. Every application is shaped around your business, every workflow engineered to your specifications, and every detail designed with intent. <b>No templates. No unnecessary compromises. Just technology that fits the way you work.</b></p><a class="kin-btn" href="contact">Begin a dialogue <span aria-hidden="true">↗&#xFE0E;</span></a></div>
+
+        <!-- 03 Software solutions: an engraved dial (includes/software-dial.php) -->
+        <article class="mv" id="software" aria-labelledby="mvTitle" data-mv style="--mv-steps:7">
+            <div class="mv-pin">
+                <div class="mv-metal" aria-hidden="true">
+                    <canvas class="mv-dial"></canvas>
+                    <canvas class="mv-track"></canvas>
+                    <span class="mv-sheen"><i></i></span>
+                    <canvas class="mv-lead"></canvas>
+                </div>
+                <header class="mv-face mv-intro is-on">
+                    <p class="sol-num">03 / Software solutions</p>
+                    <h3 class="mv-title" id="mvTitle">The Collection</h3>
+                </header>
+                <p class="mv-tag" aria-hidden="true">The Collection</p>
+                <ul class="mv-names" role="list">
+                    <li class="mv-face"><a href="services">Mobile App Development</a></li>
+                    <li class="mv-face"><a href="services">Web Application Development</a></li>
+                    <li class="mv-face"><a href="custom-software">Custom Software Development</a></li>
+                    <li class="mv-face"><a href="crm-applications">CRM &amp; ERP Solutions</a></li>
+                    <li class="mv-face"><a href="ai-automation-lab">Business Automation</a></li>
+                    <li class="mv-face"><a href="services">Software Integration</a></li>
+                    <li class="mv-face"><a href="services">Cloud-Based Software</a></li>
+                </ul>
+                <div class="mv-labels" aria-hidden="true">
+                    <a class="mv-label" href="services" tabindex="-1" data-angle="14">Mobile App Development</a>
+                    <a class="mv-label" href="services" tabindex="-1" data-angle="65.43">Web Application Development</a>
+                    <a class="mv-label" href="custom-software" tabindex="-1" data-angle="116.86">Custom Software Development</a>
+                    <a class="mv-label" href="crm-applications" tabindex="-1" data-angle="168.29">CRM &amp; ERP Solutions</a>
+                    <a class="mv-label" href="ai-automation-lab" tabindex="-1" data-angle="219.71">Business Automation</a>
+                    <a class="mv-label" href="services" tabindex="-1" data-angle="271.14">Software Integration</a>
+                    <a class="mv-label" href="services" tabindex="-1" data-angle="322.57">Cloud-Based Software</a>
+                </div>
+            </div>
+        </article>
+
+        <!-- 04 Our USP: the fine print under a loupe (includes/fine-print.php) -->
+        <article class="fp" id="usp" data-header="light" aria-labelledby="fpTitle" data-fp style="--fp-steps:7">
+            <div class="fp-pin">
+                <header class="fp-head">
+                    <p class="sol-num">04 / My CRAFT</p>
+                    <h3 class="fp-title" id="fpTitle">The Difference <br>is in the DNA.</h3>
+                </header>
+                <ol class="fp-list" role="list">
+                    <li class="fp-item"><h4>Client-centric approach</h4><p>You come first, always</p></li>
+                    <li class="fp-item"><h4>Quality-driven development</h4><p>Built well, tested well</p></li>
+                    <li class="fp-item"><h4>100% customised solutions</h4><p>Made only for you</p></li>
+                    <li class="fp-item"><h4>Reliable technical support</h4><p>Support that stays after launch</p></li>
+                    <li class="fp-item"><h4>Innovative technology</h4><p>Routine work that does itself</p></li>
+                    <li class="fp-item"><h4>Flexible software</h4><p>Fits the tools you already use</p></li>
+                    <li class="fp-item"><h4>Scalable software</h4><p>Grows as you grow</p></li>
+                </ol>
+                <canvas class="fp-glass" aria-hidden="true"></canvas>
+            </div>
+        </article>
+    </section>
+
+    <!-- =========================================================
+         05 · A different kind of partnership: four steps, then the promise and the way to contact me
+         ========================================================= -->
+    <section class="kin" id="partnership" aria-labelledby="kinTitle">
+        <p class="kin-label">05 / A different kind of partnership</p>
+        <h2 class="kin-title" id="kinTitle">First, I listen.<br>Then, I imagine further....</h2>
+        <p class="kin-lead">The most valuable features are not always the ones you arrive asking for. My role is to understand your business deeply, then bring new possibilities to the table.</p>
+        <ol class="kin-steps" role="list">
+            <li><span>Step 01</span><h3>Understand</h3><p>I sit with your team, map the business, understand existing workflows and uncover friction points.</p></li>
+            <li><span>Step 02</span><h3>Envision</h3><p>I identify opportunities and recommend high-impact features, integrations and intelligent tools.</p></li>
+            <li><span>Step 03</span><h3>Engineer</h3><p>I design and develop a distinctive software ecosystem around your business requirements.</p></li>
+            <li><span>Step 04</span><h3>Evolve</h3><p>I help you move forward with a platform built to adapt as your business grows.</p></li>
+        </ol>
+        <!-- three boxes: what I don't do, what I do, and the way in -->
+        <div class="kin-boxes" data-no-spot>
+            <p class="kin-box"><span>I don’t just build</span> <strong>what you ask for.</strong></p>
+            <p class="kin-box"><span>I help you discover</span> <em>what’s possible.</em></p>
+            <a class="kin-btn" href="contact">Begin a dialogue <span aria-hidden="true">↗&#xFE0E;</span></a>
+        </div>
+    </section>
+    <!-- =========================================================
+         06 · Beyond the five stars — client voices
+         ========================================================= -->
+    <section class="voices" id="perspective" aria-labelledby="voicesTitle" style="--voices: 5">
+        <!-- a people-at-work film; js/home.js loads and plays it only while this section is near the screen -->
+        <div class="voices-film" aria-hidden="true">
+            <video data-voices-film muted loop playsinline preload="none" tabindex="-1" poster="images/human-perspective-poster.webp" data-src="videos/human-perspective.mp4" data-src-small="videos/human-perspective-720.mp4"></video>
+        </div>
+        <div class="voices-sticky">
+            <p class="sec-label voices-kicker">06 / Beyond the five stars</p>
+            <h2 class="voices-title" id="voicesTitle">The Human Perspective</h2>
+            <!-- A growing list: each review slides out from under the one above it; earlier reviews stay readable above (js/home.js) -->
+            <div class="voices-deck" id="voicesDeck">
+                                    <figure class="voice">
+                        <p class="voice-title">One source of truth <span class="voice-sample">Sample</span></p>
+                        <blockquote>Sales, stock and accounts finally read from the same numbers. Month-end closing went from a week of reconciling sheets to a single afternoon.</blockquote>
+                                                <figcaption>
+                            <strong>Operations head</strong> <span>Manufacturing company</span>
+                        </figcaption>
+                                            </figure>
+                                    <figure class="voice">
+                        <p class="voice-title">Built around how we work <span class="voice-sample">Sample</span></p>
+                        <blockquote>The first two weeks were questions about our process, not a sales pitch. What we got fits the way our floor actually runs.</blockquote>
+                                                <figcaption>
+                            <strong>Founder</strong> <span>Wholesale distributor</span>
+                        </figcaption>
+                                            </figure>
+                                    <figure class="voice">
+                        <p class="voice-title">No more chasing updates <span class="voice-sample">Sample</span></p>
+                        <blockquote>Our team used to live in group chats asking for the latest file. Now the update is just there, for everyone, the moment it happens.</blockquote>
+                                                <figcaption>
+                            <strong>Sales manager</strong> <span>Real estate developer</span>
+                        </figcaption>
+                                            </figure>
+                                    <figure class="voice">
+                        <p class="voice-title">Support that answers <span class="voice-sample">Sample</span></p>
+                        <blockquote>When something breaks at 9 pm I get Bhaskar, not a ticket number. That matters more than any feature list.</blockquote>
+                                                <figcaption>
+                            <strong>Director</strong> <span>Hospitality group</span>
+                        </figcaption>
+                                            </figure>
+                                    <figure class="voice">
+                        <p class="voice-title">Visibility, at last <span class="voice-sample">Sample</span></p>
+                        <blockquote>For the first time I can see production, orders and payments on one screen and make a decision without calling three people.</blockquote>
+                                                <figcaption>
+                            <strong>Managing partner</strong> <span>Healthcare provider</span>
+                        </figcaption>
+                                            </figure>
+                            </div>
+            <ol class="voices-dots" aria-hidden="true">
+                <li></li><li></li><li></li><li></li><li></li>            </ol>
+        </div>
+    </section>
+
+</main>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400&display=swap">
+<footer class="bb-footer">
+
+    <!-- Framed logo and the tagline -->
+    <div class="ft-brand" data-no-spot>
+        <img class="ft-logo" src="images/logo/logo.svg?v=1797948895" alt="Bhaskar Builds" width="1027" height="176" loading="lazy">
+        <img class="ft-logo ft-mirror" src="images/logo/logo.svg?v=1797948895" alt="" aria-hidden="true" width="1027" height="176" loading="lazy">
+        <p class="ft-tag"><em>Design. Code. Innovation.</em> Growth.</p>
+    </div>
+
+    <!-- The menu (the links behind the three lines), email and social icons, small and centred -->
+        <nav class="bb-footer-nav" aria-label="Footer">
+                    <div class="bb-footer-nav-group">
+                <a class="bb-footer-nav-main" href="services">Capabilities</a>
+                            </div>
+                    <div class="bb-footer-nav-group">
+                <a class="bb-footer-nav-main" href="garage">AI Garage</a>
+                            </div>
+                    <div class="bb-footer-nav-group">
+                <a class="bb-footer-nav-main" href="journey">My Journey</a>
+                            </div>
+                    <div class="bb-footer-nav-group">
+                <a class="bb-footer-nav-main" href="about">My Perspective</a>
+                            </div>
+                    <div class="bb-footer-nav-group">
+                <a class="bb-footer-nav-main" href="journal">Notes &amp; Notions</a>
+                            </div>
+                    <div class="bb-footer-nav-group">
+                <a class="bb-footer-nav-main" href="contact">Begin a Dialogue</a>
+                            </div>
+                <!-- email and the social icons, on the same line as the menu -->
+        <div class="bb-footer-reach">
+        <a class="bb-footer-mail" href="mailto:yadavbhaskar2608@gmail.com">yadavbhaskar2608@gmail.com</a>                </div>
+    </nav>
+    
+    <div class="bb-footer-bottom">
+        <p>Copyright &copy; 2026 Bhaskar Builds. All rights reserved.</p>
+        <a href="privacy-policy">Privacy Policy</a>
+    </div>
+</footer>
+
+<!-- Cookie & privacy notice: shown at the bottom of the screen until "Got it" (remembered in this browser) -->
+<div class="bb-cookie" id="bbCookie" role="region" aria-label="Cookie notice" hidden>
+    <p>This site has no tracking or advertising cookies. It only remembers small choices, such as closing this note, in your browser. <a href="privacy-policy">Privacy Policy</a></p>
+    <button type="button" class="bb-cookie-ok" id="bbCookieOk">Got it</button>
+</div>
+<script>
+(function () {
+    var box = document.getElementById('bbCookie');
+    var ok = document.getElementById('bbCookieOk');
+    if (!box || !ok) return;
+    var KEY = 'bb-cookie-ok';
+    try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+    box.hidden = false;
+    requestAnimationFrame(function () { box.classList.add('is-in'); });
+    ok.addEventListener('click', function () {
+        try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+        box.classList.remove('is-in');
+        setTimeout(function () { box.hidden = true; }, 400);
+    });
+})();
+</script>
+
+
+<script>
+/* When the footer menu comes into view, the side menu leaves the top right and moves down into it
+   (body.nav-docked; CSS in site-v2.css). Scrolling back up brings the side menu back. */
+(function () {
+    var fnav = document.querySelector('.bb-footer-nav');
+    if (!fnav || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (entries) {
+        document.body.classList.toggle('nav-docked', entries[0].isIntersecting);
+    }, { threshold: 0.15 }).observe(fnav);
+})();
+</script>
+
+
+<script src="js/open-dialogue.js?v=1797948898" defer></script>
+
+<div class="demo-contact-modal" id="demoContactModal" aria-hidden="true">
+    <button class="demo-modal-backdrop" type="button" data-demo-modal-close aria-label="Close call form"></button>
+    <div class="demo-modal-panel" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+        <button class="demo-modal-close" type="button" data-demo-modal-close aria-label="Close call form">×</button>
+        <p class="demo-modal-eyebrow">Book a call</p>
+               <h2 id="demoModalTitle">Tell me what you <em>want to build.</em></h2>
+        <p class="demo-modal-intro">A few details are enough to get started.</p>
+        <form class="demo-contact-form" id="demoContactForm" action="submit-contact" method="post">
+            <div class="demo-field-row">
+                <label>
+                    <span>Your name</span>
+                    <input type="text" name="name" autocomplete="name" placeholder="Full name" required>
+                </label>
+                <label>
+                    <span>Email address</span>
+                    <input type="email" name="email" autocomplete="email" placeholder="you@company.com" required>
+                </label>
+            </div>
+            <label>
+                <span>Phone number</span>
+                <input type="tel" name="phone" autocomplete="tel" placeholder="+91">
+            </label>
+            <label>
+                <span>How can I help?</span>
+                <textarea name="message" rows="2" placeholder="A short note about your project..." required></textarea>
+            </label>
+            <p class="demo-form-status" id="demoFormStatus" role="status" aria-live="polite"></p>
+            <button type="submit">Send message <span aria-hidden="true">↗&#xFE0E;</span></button>
+        </form>
+    </div>
+</div>
+
+<script src="js/main.js?v=1797948898"></script>
+<script src="js/home.js?v=1797948898"></script>
+<script src="js/market.js?v=1797948647"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+suv.glb: "2022 Mahindra Scorpio-N" by BHP3D
+https://sketchfab.com/3d-models/2022-mahindra-scorpio-n-538b10f2860f44e694dc3e9d3e223bf8
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, interior removed, repainted.

@@ -1,0 +1,87 @@
+/* ------------------------------------------------------------
+   One button for the whole site: a plain off-white block, small spaced capitals, a thin arrow.
+   Linked from includes/header.php, so every page has it.
+   On light pages the same button turns black.
+   ------------------------------------------------------------ */
+@font-face { font-family: 'BB Button'; src: url('../assets/fonts/dm-sans/dm-sans-latin.woff2') format('woff2'); font-weight: 400 500; font-style: normal; font-display: swap; }
+:root { --btn-bg: #e9e8e2; --btn-ink: #121211; --btn-line: rgba(233, 232, 226, 0.42); --btn-quiet: #e9e8e2; }
+body.sd-light, .services-page main, .contact-page main form, .jx-light .jx-news, .lead-form, #leadForm, .lab-open-ghost, .lab-play-trigger, .bb-cookie, .demo-modal-panel { --btn-bg: #121211; --btn-ink: #f6f5ef; --btn-line: rgba(18, 18, 17, 0.42); --btn-quiet: #121211; }
+
+html body :is(.bb-btn, .kin-btn, .tp-step--cta a, .ab-btn, .svc-hero-btn, .v2p-btn, .dm-btn, .ct-submit, .lead-submit, .lab-play-trigger, .lab-open-ghost,
+    .final-cta-primary, .final-cta-secondary, main a.btn, #scheduleDemoBtn, #demoContactForm button[type="submit"], .jx-news button, .bb-cookie-ok):not(#bb-none) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    width: auto;
+    min-height: 54px;
+    padding: 16px 26px !important;
+    border: 1px solid var(--btn-bg) !important;
+    border-radius: 0 !important;
+    background: var(--btn-bg) !important;
+    box-shadow: none !important;
+    color: var(--btn-ink) !important;
+    font-family: 'BB Button', 'DM Sans', 'Work Sans', sans-serif !important;
+    font-size: 0.8rem !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.15em !important;
+    text-align: center;
+    text-decoration: none !important;
+    text-shadow: none !important;
+    text-transform: uppercase !important;
+    white-space: nowrap;
+    transform: none !important;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
+}
+html body :is(.bb-btn, .kin-btn, .tp-step--cta a, .ab-btn, .svc-hero-btn, .v2p-btn, .dm-btn, .ct-submit, .lead-submit, .lab-play-trigger, .lab-open-ghost,
+    .final-cta-primary, .final-cta-secondary, main a.btn, #scheduleDemoBtn, #demoContactForm button[type="submit"], .jx-news button, .bb-cookie-ok):not(#bb-none) :is(span, strong) {
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    background: none !important;
+    color: inherit !important;
+    font: inherit !important;
+    letter-spacing: inherit !important;
+    transform: none !important;
+}
+html body :is(.bb-btn, .kin-btn, .tp-step--cta a, .ab-btn, .svc-hero-btn, .v2p-btn, .dm-btn, .ct-submit, .lead-submit, .lab-play-trigger, .lab-open-ghost,
+    .final-cta-primary, .final-cta-secondary, main a.btn, #scheduleDemoBtn, #demoContactForm button[type="submit"], .jx-news button, .bb-cookie-ok):not(#bb-none):is(:hover, :focus-visible) {
+    background: transparent !important;
+    color: var(--btn-quiet) !important;
+}
+/* the second button of a pair: the same block, only its outline */
+html body :is(.bb-btn.is-quiet, .ab-btn:not(.is-solid), .v2p-btn.is-ghost, .dm-btn--ghost, .lab-open-ghost, .final-cta-secondary, main a.btn-secondary):not(#bb-none):not(#bb-none2):not(:hover):not(:focus-visible) {
+    border-color: var(--btn-line) !important;
+    background: transparent !important;
+    color: var(--btn-quiet) !important;
+}
+html body :is(.bb-btn.is-quiet, .ab-btn:not(.is-solid), .v2p-btn.is-ghost, .dm-btn--ghost, .lab-open-ghost, .final-cta-secondary, main a.btn-secondary):not(#bb-none):not(#bb-none2):is(:hover, :focus-visible) {
+    border-color: var(--btn-bg) !important;
+    background: var(--btn-bg) !important;
+    color: var(--btn-ink) !important;
+}
+html body :is(a, button):focus-visible { outline-offset: 4px; }
+html body .bb-cookie-ok:not(#bb-none):not(#bb-none2) { min-height: 44px; padding: 11px 22px !important; }
+html body :is(.ct-submit, .lead-submit, #demoContactForm button[type="submit"]):not(#bb-none):not(#bb-none2) { width: 100%; }
+html body .dm-filter { border-radius: 0; }
+@media (max-width: 400px) {
+    html body :is(.bb-btn, .kin-btn, .ab-btn, .v2p-btn, .dm-btn, .final-cta-primary, .final-cta-secondary):not(#bb-none):not(#bb-none2) { padding: 15px 18px !important; letter-spacing: 0.1em !important; white-space: normal; }
+}
+html body .final-cta-actions { display: flex; flex-flow: row wrap; gap: 12px; }
+
+/* ------------------------------------------------------------
+   The open menu, on every page: no box and no glow behind it. White over dark, black over light
+   (.menu-on-light is set by includes/header.php from what is really behind the menu).
+   ------------------------------------------------------------ */
+@media (min-width: 901px) {
+    html body.site-v2 #siteHeader .main-nav { --menu: #ffffff; background: transparent !important; box-shadow: none !important; }
+    html body.site-v2 #siteHeader.menu-on-light .main-nav { --menu: #0b0b0a; }
+    html body.site-v2 #siteHeader .main-nav::before { display: none !important; }
+    html body.site-v2 #siteHeader .main-nav .nav-link { color: var(--menu) !important; text-shadow: none !important; opacity: 0.74; transition: opacity 0.3s ease, color 0.25s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+    html body.site-v2 #siteHeader .main-nav .nav-link:is(:hover, :focus-visible, .active) { opacity: 1; }
+    html body.site-v2 #siteHeader .main-nav .nav-lines i { background: var(--menu) !important; box-shadow: none !important; }
+    html body.site-v2 #siteHeader.menu-on-light .nav-string path { stroke: var(--menu); }
+}

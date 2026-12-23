@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tell me about your project. I read every message myself and reply personally about custom CRM, ERP, web, mobile and AI work.">
+    <title>Contact | Start a Project with Bhaskar Builds</title>
+    <link rel="icon" href="images/logo/favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://portfolio-sigma-eight-68.vercel.app/bhaskar-builds/contact">
+    <link rel="stylesheet" href="css/style.css?v=1797948898">
+    <link rel="stylesheet" href="css/site-v2.css?v=1797948898">
+    <link rel="stylesheet" href="css/dialogue.css?v=1797948647">
+    <meta name="robots" content="index, follow all">
+    <meta name="googlebot" content="index, follow all">
+<style>.jx-search{display:none!important}</style><script src="/bhaskar-builds/js/static-forms.js"></script></head>
+<body class="site-v2 contact-page">
+<script>
+/* opened by a button that grew into this page (js/open-dialogue.js): the fields come in after it */
+try { if (sessionStorage.getItem('bb-dialogue')) { sessionStorage.removeItem('bb-dialogue'); document.body.classList.add('dl-arrive'); setTimeout(function () { document.body.classList.remove('dl-arrive'); }, 1600); } } catch (e) {}
+</script>
+
+<link rel="stylesheet" href="css/buttons.css?v=1797948898">
+<header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+
+        <!-- Logo = Home -->
+        <a href="/bhaskar-builds/" class="logo" aria-label="Bhaskar Builds, home">
+            <img src="images/logo/logo.svg" alt="Bhaskar Builds" class="logo-img">
+        </a>
+
+        <!-- Navigation -->
+        <nav class="main-nav" id="mainNav" aria-label="Main">
+            <!-- Desktop: the menu rests as three lines; pointing at them opens it (site-v2.css) -->
+            <span class="nav-lines" aria-hidden="true"><i></i><i></i><i></i></span>
+            <ul class="nav-list">
+                                    <li class="nav-item">
+                                                    <a href="services"
+                               class="nav-link ">
+                                Capabilities                            </a>
+                                            </li>
+                                    <li class="nav-item">
+                                                    <a href="garage"
+                               class="nav-link ">
+                                AI Garage                            </a>
+                                            </li>
+                                    <li class="nav-item">
+                                                    <a href="journey"
+                               class="nav-link ">
+                                My Journey                            </a>
+                                            </li>
+                                    <li class="nav-item">
+                                                    <a href="about"
+                               class="nav-link ">
+                                My Perspective                            </a>
+                                            </li>
+                                    <li class="nav-item">
+                                                    <a href="journal"
+                               class="nav-link ">
+                                Notes &amp; Notions                            </a>
+                                            </li>
+                                    <li class="nav-item">
+                                                    <a href="contact"
+                               class="nav-link active">
+                                Begin a Dialogue                            </a>
+                                            </li>
+                            </ul>
+            <div class="nav-actions">
+                <button type="button"
+                   class="btn btn-nav"
+                   id="scheduleDemoBtn"
+                   data-demo-modal-open
+                   aria-haspopup="dialog"
+                   aria-controls="demoContactModal">Book a Call</button>
+            </div>
+        </nav>
+
+        <!-- Hamburger (mobile) -->
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</header>
+
+<!-- Mobile menu overlay -->
+<div class="nav-overlay" id="navOverlay"></div>
+<script>
+/* Header backing on small screens once the page has moved (every page; home.js also sets it). */
+(function () {
+    var header = document.getElementById('siteHeader');
+    if (!header) return;
+    var update = function () { header.classList.toggle('is-away', window.scrollY > 40); };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+})();
+
+/* Logo box: a solid fill in the colour of the section behind the logo, so it blends in and
+   still covers anything scrolling underneath. The logo turns black when that colour is light. */
+(function () {
+    var header = document.getElementById('siteHeader');
+    var logo = header && header.querySelector('.logo');
+    if (!logo || !document.body.classList.contains('site-v2')) return;
+    var ticking = false, last = '';
+
+    function solid(c) {
+        var m = c.match(/[\d.]+/g);
+        return m && (m.length < 4 || +m[3] > 0.6) ? m : null;
+    }
+    function sample() {
+        ticking = false;
+        var r = logo.getBoundingClientRect();
+        // look just beside the logo box, where the page itself shows
+        var x = Math.min(window.innerWidth - 2, r.right + 24), y = r.top + r.height / 2;
+        var stack = document.elementsFromPoint(x, y);
+        var color = null;
+        for (var i = 0; i < stack.length; i++) {
+            var el = stack[i];
+            if (header.contains(el)) continue;
+            if (el.offsetWidth < window.innerWidth * 0.4) continue; // a small card or note, not a section
+            var c = solid(getComputedStyle(el).backgroundColor);
+            if (c) { color = c; break; }
+        }
+        if (!color) color = [0, 0, 0];
+        var key = color.slice(0, 3).join(',');
+        if (key === last) return;
+        last = key;
+        logo.style.setProperty('--logo-bg', 'rgb(' + key + ')');
+        header.style.setProperty('--section-bg', 'rgb(' + key + ')'); // the open side menu uses it too
+        var lum = (0.2126 * color[0] + 0.7152 * color[1] + 0.0722 * color[2]) / 255;
+        header.classList.toggle('logo-on-light', lum > 0.6);
+    }
+    function queue() { if (!ticking) { ticking = true; requestAnimationFrame(sample); } }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+    document.addEventListener('DOMContentLoaded', queue);
+    // an opening curtain (e.g. Notes) can cover the page at load: look again once it has gone
+    [400, 1200, 2500, 4000].forEach(function (ms) { setTimeout(queue, ms); });
+    sample();
+    requestAnimationFrame(sample);
+})();
+
+/* Menu colour: it has no box behind it, so it looks at what is really there (a section colour, a picture or
+   a film) and turns black over light, white over dark (.menu-on-light, css/buttons.css). */
+(function () {
+    var header = document.getElementById('siteHeader'), nav = document.getElementById('mainNav');
+    if (!nav || !document.body.classList.contains('site-v2')) return;
+    var dot = document.createElement('canvas'), pen = null, wait = false, timer = 0;
+    dot.width = dot.height = 1;
+    try { pen = dot.getContext('2d', { willReadFrequently: true }); } catch (e) { /* section colours only */ }
+
+    // the colour of a picture or film at one point of the screen
+    function pixel(el, st, x, y) {
+        var w = el.naturalWidth || el.videoWidth || el.width, h = el.naturalHeight || el.videoHeight || el.height;
+        if (!pen || !w || !h) return null;
+        var r = el.getBoundingClientRect(), sx = r.width / w, sy = r.height / h, fit = st.objectFit;
+        if (fit === 'cover') sx = sy = Math.max(sx, sy);
+        if (fit === 'contain') sx = sy = Math.min(sx, sy);
+        var at = st.objectPosition.split(' ').map(function (v) { return v.indexOf('%') > 0 ? parseFloat(v) / 100 : 0.5; });
+        var px = (x - r.left - (r.width - w * sx) * at[0]) / sx, py = (y - r.top - (r.height - h * sy) * at[1]) / sy, d = 12 / sx;
+        if (px < 0 || py < 0 || px > w || py > h) return null;
+        try {
+            pen.clearRect(0, 0, 1, 1);
+            pen.drawImage(el, Math.max(0, px - d / 2), Math.max(0, py - d / 2), d, d, 0, 0, 1, 1);
+            var c = pen.getImageData(0, 0, 1, 1).data;
+            return [c[0], c[1], c[2], c[3] / 255];
+        } catch (e) { return null; }
+    }
+    function light(x, y) {
+        var left = 1, sum = 0, stack = document.elementsFromPoint(x, y);
+        for (var i = 0; i < stack.length && left > 0.05; i++) {
+            var el = stack[i];
+            if (header.contains(el)) continue;
+            var st = getComputedStyle(el), o = +st.opacity, c = null;
+            if (/^(IMG|VIDEO|CANVAS)$/.test(el.tagName)) {
+                c = pixel(el, st, x, y);
+                // a picture in a section with light words has been shaded for them: count it as dark
+                var t = c && getComputedStyle(el.closest('section') || document.body).color.match(/[\d.]+/g);
+                if (t && +t[0] + +t[1] + +t[2] > 480) c = [c[0] * 0.45, c[1] * 0.45, c[2] * 0.45, c[3]];
+            }
+            if (!c || c[3] < 0.05) { var m = st.backgroundColor.match(/[\d.]+/g); c = m && [+m[0], +m[1], +m[2], m.length > 3 ? +m[3] : 1]; }
+            if (!c) continue;
+            var a = c[3] * o * left;
+            sum += a * (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
+            left -= a;
+        }
+        return sum;
+    }
+    function look() {
+        wait = false;
+        if (window.innerWidth < 901) return;
+        var r = nav.querySelector('.nav-lines').getBoundingClientRect(), right = r.right, top = r.top, n = 0, sum = 0;
+        var open = nav.matches(':hover, :focus-within');
+        (open ? [[10, 8], [10, 70], [10, 130], [90, 8], [90, 70], [90, 130], [160, 70], [160, 130]] : [[-6, 8], [14, 24], [34, 8]]).forEach(function (p) {
+            var x = right - p[0], y = top + p[1];
+            if (x < window.innerWidth && y < window.innerHeight) { sum += light(x, y); n++; }
+        });
+        header.classList.toggle('menu-on-light', n > 0 && sum / n > 0.5);
+    }
+    function ask() { if (!wait) { wait = true; requestAnimationFrame(look); } }
+    ['scroll', 'resize', 'load'].forEach(function (n) { window.addEventListener(n, ask, { passive: true }); });
+    document.addEventListener('DOMContentLoaded', ask);
+    [400, 1200, 2500, 4000].forEach(function (ms) { setTimeout(ask, ms); });
+    // while it is open a film may be moving behind it
+    function watch() { ask(); clearInterval(timer); timer = setInterval(function () { if (nav.matches(':hover, :focus-within')) ask(); else { clearInterval(timer); ask(); } }, 400); }
+    nav.addEventListener('mouseenter', watch);
+    nav.addEventListener('focusin', watch);
+    ask();
+})();
+
+/* Sidebar line: a thin straight line beside the stacked links. It does not react to the
+   cursor; it only stretches to the sidebar's height (e.g. when Capabilities opens). */
+(function () {
+    var nav = document.getElementById('mainNav');
+    if (!nav || !document.body.classList.contains('site-v2')) return;
+    var desktop = window.matchMedia('(min-width: 901px)');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'nav-string');
+    svg.setAttribute('aria-hidden', 'true');
+    var path = document.createElementNS(NS, 'path');
+    svg.appendChild(path);
+    nav.appendChild(svg);
+
+    var bend = 0, bendV = 0, bendTo = 0;   // how far the line is pulled (px)
+    var y = 0, yV = 0, yTo = 0;            // where along the line it is pulled
+    var running = false;
+
+    function draw() {
+        // only as long as the links themselves: the open menu adds hover room below them
+        var list = nav.querySelector('.nav-list');
+        var h = list && list.offsetHeight ? list.offsetTop + list.offsetHeight : nav.clientHeight;
+        svg.setAttribute('viewBox', '0 0 30 ' + h);
+        svg.style.height = h + 'px';
+        var x = 6;
+        // two cubic halves meeting at the pull point keep the curve smooth
+        var py = Math.max(10, Math.min(h - 10, y));
+        var px = x + bend;
+        path.setAttribute('d',
+            'M' + x + ',4 C' + x + ',' + (py * 0.55).toFixed(1) + ' ' + px.toFixed(1) + ',' + (py - 18).toFixed(1) + ' ' + px.toFixed(1) + ',' + py.toFixed(1) +
+            ' C' + px.toFixed(1) + ',' + (py + 18).toFixed(1) + ' ' + x + ',' + (py + (h - py) * 0.45).toFixed(1) + ' ' + x + ',' + (h - 4));
+    }
+
+    function step() {
+        // under-damped spring: overshoots a little, then settles
+        bendV = (bendV + (bendTo - bend) * 0.16) * 0.74;
+        yV = (yV + (yTo - y) * 0.2) * 0.7;
+        bend += bendV;
+        y += yV;
+        draw();
+        if (nav.matches(':hover') || Math.abs(bendV) + Math.abs(yV) + Math.abs(bendTo - bend) + Math.abs(yTo - y) > 0.05) {
+            requestAnimationFrame(step);
+        } else {
+            running = false;
+        }
+    }
+
+    function kick() {
+        if (reduce) { bend = bendTo; y = yTo; draw(); return; }
+        if (!running) { running = true; requestAnimationFrame(step); }
+    }
+
+    // the submenu changes the sidebar's height: keep the line the full length
+    nav.addEventListener('transitionend', draw);
+    nav.addEventListener('transitionrun', kick);
+    window.addEventListener('resize', draw);
+    draw();
+})();
+</script>
+<script>
+/* Desktop sidebar hover-intent + anti-shift: quick vertical sweeps don't bounce rows,
+   and moving down from an open submenu onto "Begin a Dialogue" holds layout steady until nav closes. */
+(function () {
+    var nav = document.getElementById('mainNav');
+    var subs = nav ? Array.prototype.slice.call(nav.querySelectorAll('.has-submenu')) : [];
+    var plainItems = nav ? Array.prototype.slice.call(nav.querySelectorAll('.nav-list > .nav-item:not(.has-submenu)')) : [];
+    var openTimer = 0;
+
+    function clearTimer() {
+        if (openTimer) { clearTimeout(openTimer); openTimer = 0; }
+    }
+    function closeSubs() {
+        clearTimer();
+        subs.forEach(function (li) { li.classList.remove('is-sub-open'); });
+    }
+    function openOnly(target) {
+        subs.forEach(function (li) { li.classList.toggle('is-sub-open', li === target); });
+    }
+
+    if (nav && document.body.classList.contains('site-v2')) {
+        subs.forEach(function (li) {
+            li.addEventListener('mouseenter', function () {
+                if (window.innerWidth <= 900) return;
+                clearTimer();
+                openTimer = setTimeout(function () {
+                    openTimer = 0;
+                    openOnly(li);
+                }, 110);
+            });
+            li.addEventListener('mouseleave', function () {
+                if (window.innerWidth <= 900) return;
+                clearTimer();
+            });
+        });
+
+        plainItems.forEach(function (li) {
+            li.addEventListener('mouseenter', function () {
+                clearTimer();
+            });
+        });
+
+        nav.addEventListener('mouseleave', closeSubs);
+    }
+
+    function fold() {
+        closeSubs();
+        var a = document.activeElement;
+        if (a && a.closest && a.closest('.site-header .main-nav')) a.blur();
+    }
+    window.addEventListener('pagehide', fold);
+    window.addEventListener('pageshow', fold);
+    document.addEventListener('click', function (e) {
+        var link = e.target.closest && e.target.closest('.site-header .main-nav a[href]');
+        if (link) { closeSubs(); link.blur(); }
+    });
+})();
+</script>
+
+<!-- A conversation: my half is black, yours is ivory, and one line between them moves while you write.
+     Every field is on the page; my words answer as you go (js/dialogue.js). -->
+<main class="dl" id="contactPage">
+    <h1 class="sr-only" id="contactPageTitle">Begin a dialogue. Contact Bhaskar Builds.</h1>
+    <form class="dl-form" id="contactForm" action="submit-contact" method="post" aria-labelledby="contactPageTitle">
+        <input type="hidden" name="form_source" value="contact-page">
+        <input type="hidden" name="phone" id="contactPhoneFull">
+
+        <div class="dl-ours">
+            <p class="dl-ask" id="dlAsk"><span>Hello.</span><em>Let’s talk.</em></p>
+        </div>
+        <canvas class="dl-line" aria-hidden="true"></canvas>
+
+        <div class="dl-yours">
+            <div class="dl-step" data-step="name">
+                <label class="dl-name" for="ctName">Your name</label>
+                <input class="dl-say" type="text" id="ctName" name="name" autocomplete="name" placeholder="I am&hellip;" maxlength="100" required>
+            </div>
+            <div class="dl-step" data-step="email">
+                <label class="dl-name" for="ctEmail">Your email</label>
+                <input class="dl-say" type="email" id="ctEmail" name="email" autocomplete="email" placeholder="you@company.com" maxlength="190" required>
+            </div>
+            <div class="dl-step dl-phone" data-step="phone">
+                <label class="dl-name" for="contactPhoneLocal">Your phone (optional)</label>
+                <div class="dl-pair"><span class="dl-country">
+                    <select name="phone_country" id="contactCountryCode" aria-label="Country code">
+                                                            <option value="+93" data-iso="AF">Afghanistan (+93)</option>
+                                                                    <option value="+355" data-iso="AL">Albania (+355)</option>
+                                                                    <option value="+213" data-iso="DZ">Algeria (+213)</option>
+                                                                    <option value="+1684" data-iso="AS">American Samoa (+1684)</option>
+                                                                    <option value="+376" data-iso="AD">Andorra (+376)</option>
+                                                                    <option value="+244" data-iso="AO">Angola (+244)</option>
+                                                                    <option value="+1264" data-iso="AI">Anguilla (+1264)</option>
+                                                                    <option value="+1268" data-iso="AG">Antigua &amp; Barbuda (+1268)</option>
+                                                                    <option value="+54" data-iso="AR">Argentina (+54)</option>
+                                                                    <option value="+374" data-iso="AM">Armenia (+374)</option>
+                                                                    <option value="+297" data-iso="AW">Aruba (+297)</option>
+                                                                    <option value="+61" data-iso="AU">Australia (+61)</option>
+                                                                    <option value="+43" data-iso="AT">Austria (+43)</option>
+                                                                    <option value="+994" data-iso="AZ">Azerbaijan (+994)</option>
+                                                                    <option value="+1242" data-iso="BS">Bahamas (+1242)</option>
+                                                                    <option value="+973" data-iso="BH">Bahrain (+973)</option>
+                                                                    <option value="+880" data-iso="BD">Bangladesh (+880)</option>
+                                                                    <option value="+1246" data-iso="BB">Barbados (+1246)</option>
+                                                                    <option value="+375" data-iso="BY">Belarus (+375)</option>
+                                                                    <option value="+32" data-iso="BE">Belgium (+32)</option>
+                                                                    <option value="+501" data-iso="BZ">Belize (+501)</option>
+                                                                    <option value="+229" data-iso="BJ">Benin (+229)</option>
+                                                                    <option value="+1441" data-iso="BM">Bermuda (+1441)</option>
+                                                                    <option value="+975" data-iso="BT">Bhutan (+975)</option>
+                                                                    <option value="+591" data-iso="BO">Bolivia (+591)</option>
+                                                                    <option value="+387" data-iso="BA">Bosnia &amp; Herzegovina (+387)</option>
+                                                                    <option value="+267" data-iso="BW">Botswana (+267)</option>
+                                                                    <option value="+55" data-iso="BR">Brazil (+55)</option>
+                                                                    <option value="+673" data-iso="BN">Brunei (+673)</option>
+                                                                    <option value="+359" data-iso="BG">Bulgaria (+359)</option>
+                                                                    <option value="+226" data-iso="BF">Burkina Faso (+226)</option>
+                                                                    <option value="+257" data-iso="BI">Burundi (+257)</option>
+                                                                    <option value="+855" data-iso="KH">Cambodia (+855)</option>
+                                                                    <option value="+237" data-iso="CM">Cameroon (+237)</option>
+                                                                    <option value="+1" data-iso="CA">Canada (+1)</option>
+                                                                    <option value="+238" data-iso="CV">Cape Verde (+238)</option>
+                                                                    <option value="+1345" data-iso="KY">Cayman Islands (+1345)</option>
+                                                                    <option value="+236" data-iso="CF">Central African Republic (+236)</option>
+                                                                    <option value="+235" data-iso="TD">Chad (+235)</option>
+                                                                    <option value="+56" data-iso="CL">Chile (+56)</option>
+                                                                    <option value="+86" data-iso="CN">China (+86)</option>
+                                                                    <option value="+57" data-iso="CO">Colombia (+57)</option>
+                                                                    <option value="+269" data-iso="KM">Comoros (+269)</option>
+                                                                    <option value="+242" data-iso="CG">Congo (+242)</option>
+                                                                    <option value="+243" data-iso="CD">Congo (DRC) (+243)</option>
+                                                                    <option value="+682" data-iso="CK">Cook Islands (+682)</option>
+                                                                    <option value="+506" data-iso="CR">Costa Rica (+506)</option>
+                                                                    <option value="+225" data-iso="CI">Côte d&#039;Ivoire (+225)</option>
+                                                                    <option value="+385" data-iso="HR">Croatia (+385)</option>
+                                                                    <option value="+53" data-iso="CU">Cuba (+53)</option>
+                                                                    <option value="+357" data-iso="CY">Cyprus (+357)</option>
+                                                                    <option value="+420" data-iso="CZ">Czechia (+420)</option>
+                                                                    <option value="+45" data-iso="DK">Denmark (+45)</option>
+                                                                    <option value="+253" data-iso="DJ">Djibouti (+253)</option>
+                                                                    <option value="+1767" data-iso="DM">Dominica (+1767)</option>
+                                                                    <option value="+1809" data-iso="DO">Dominican Republic (+1809)</option>
+                                                                    <option value="+593" data-iso="EC">Ecuador (+593)</option>
+                                                                    <option value="+20" data-iso="EG">Egypt (+20)</option>
+                                                                    <option value="+503" data-iso="SV">El Salvador (+503)</option>
+                                                                    <option value="+240" data-iso="GQ">Equatorial Guinea (+240)</option>
+                                                                    <option value="+291" data-iso="ER">Eritrea (+291)</option>
+                                                                    <option value="+372" data-iso="EE">Estonia (+372)</option>
+                                                                    <option value="+268" data-iso="SZ">Eswatini (+268)</option>
+                                                                    <option value="+251" data-iso="ET">Ethiopia (+251)</option>
+                                                                    <option value="+298" data-iso="FO">Faroe Islands (+298)</option>
+                                                                    <option value="+679" data-iso="FJ">Fiji (+679)</option>
+                                                                    <option value="+358" data-iso="FI">Finland (+358)</option>
+                                                                    <option value="+33" data-iso="FR">France (+33)</option>
+                                                                    <option value="+594" data-iso="GF">French Guiana (+594)</option>
+                                                                    <option value="+689" data-iso="PF">French Polynesia (+689)</option>
+                                                                    <option value="+241" data-iso="GA">Gabon (+241)</option>
+                                                                    <option value="+220" data-iso="GM">Gambia (+220)</option>
+                                                                    <option value="+995" data-iso="GE">Georgia (+995)</option>
+                                                                    <option value="+49" data-iso="DE">Germany (+49)</option>
+                                                                    <option value="+233" data-iso="GH">Ghana (+233)</option>
+                                                                    <option value="+350" data-iso="GI">Gibraltar (+350)</option>
+                                                                    <option value="+30" data-iso="GR">Greece (+30)</option>
+                                                                    <option value="+299" data-iso="GL">Greenland (+299)</option>
+                                                                    <option value="+1473" data-iso="GD">Grenada (+1473)</option>
+                                                                    <option value="+590" data-iso="GP">Guadeloupe (+590)</option>
+                                                                    <option value="+1671" data-iso="GU">Guam (+1671)</option>
+                                                                    <option value="+502" data-iso="GT">Guatemala (+502)</option>
+                                                                    <option value="+224" data-iso="GN">Guinea (+224)</option>
+                                                                    <option value="+245" data-iso="GW">Guinea-Bissau (+245)</option>
+                                                                    <option value="+592" data-iso="GY">Guyana (+592)</option>
+                                                                    <option value="+509" data-iso="HT">Haiti (+509)</option>
+                                                                    <option value="+504" data-iso="HN">Honduras (+504)</option>
+                                                                    <option value="+852" data-iso="HK">Hong Kong (+852)</option>
+                                                                    <option value="+36" data-iso="HU">Hungary (+36)</option>
+                                                                    <option value="+354" data-iso="IS">Iceland (+354)</option>
+                                                                    <option value="+91" data-iso="IN" selected>India (+91)</option>
+                                                                    <option value="+62" data-iso="ID">Indonesia (+62)</option>
+                                                                    <option value="+98" data-iso="IR">Iran (+98)</option>
+                                                                    <option value="+964" data-iso="IQ">Iraq (+964)</option>
+                                                                    <option value="+353" data-iso="IE">Ireland (+353)</option>
+                                                                    <option value="+972" data-iso="IL">Israel (+972)</option>
+                                                                    <option value="+39" data-iso="IT">Italy (+39)</option>
+                                                                    <option value="+1876" data-iso="JM">Jamaica (+1876)</option>
+                                                                    <option value="+81" data-iso="JP">Japan (+81)</option>
+                                                                    <option value="+962" data-iso="JO">Jordan (+962)</option>
+                                                                    <option value="+7" data-iso="KZ">Kazakhstan (+7)</option>
+                                                                    <option value="+254" data-iso="KE">Kenya (+254)</option>
+                                                                    <option value="+686" data-iso="KI">Kiribati (+686)</option>
+                                                                    <option value="+965" data-iso="KW">Kuwait (+965)</option>
+                                                                    <option value="+996" data-iso="KG">Kyrgyzstan (+996)</option>
+                                                                    <option value="+856" data-iso="LA">Laos (+856)</option>
+                                                                    <option value="+371" data-iso="LV">Latvia (+371)</option>
+                                                                    <option value="+961" data-iso="LB">Lebanon (+961)</option>
+                                                                    <option value="+266" data-iso="LS">Lesotho (+266)</option>
+                                                                    <option value="+231" data-iso="LR">Liberia (+231)</option>
+                                                                    <option value="+218" data-iso="LY">Libya (+218)</option>
+                                                                    <option value="+423" data-iso="LI">Liechtenstein (+423)</option>
+                                                                    <option value="+370" data-iso="LT">Lithuania (+370)</option>
+                                                                    <option value="+352" data-iso="LU">Luxembourg (+352)</option>
+                                                                    <option value="+853" data-iso="MO">Macau (+853)</option>
+                                                                    <option value="+261" data-iso="MG">Madagascar (+261)</option>
+                                                                    <option value="+265" data-iso="MW">Malawi (+265)</option>
+                                                                    <option value="+60" data-iso="MY">Malaysia (+60)</option>
+                                                                    <option value="+960" data-iso="MV">Maldives (+960)</option>
+                                                                    <option value="+223" data-iso="ML">Mali (+223)</option>
+                                                                    <option value="+356" data-iso="MT">Malta (+356)</option>
+                                                                    <option value="+692" data-iso="MH">Marshall Islands (+692)</option>
+                                                                    <option value="+596" data-iso="MQ">Martinique (+596)</option>
+                                                                    <option value="+222" data-iso="MR">Mauritania (+222)</option>
+                                                                    <option value="+230" data-iso="MU">Mauritius (+230)</option>
+                                                                    <option value="+52" data-iso="MX">Mexico (+52)</option>
+                                                                    <option value="+691" data-iso="FM">Micronesia (+691)</option>
+                                                                    <option value="+373" data-iso="MD">Moldova (+373)</option>
+                                                                    <option value="+377" data-iso="MC">Monaco (+377)</option>
+                                                                    <option value="+976" data-iso="MN">Mongolia (+976)</option>
+                                                                    <option value="+382" data-iso="ME">Montenegro (+382)</option>
+                                                                    <option value="+1664" data-iso="MS">Montserrat (+1664)</option>
+                                                                    <option value="+212" data-iso="MA">Morocco (+212)</option>
+                                                                    <option value="+258" data-iso="MZ">Mozambique (+258)</option>
+                                                                    <option value="+95" data-iso="MM">Myanmar (+95)</option>
+                                                                    <option value="+264" data-iso="NA">Namibia (+264)</option>
+                                                                    <option value="+674" data-iso="NR">Nauru (+674)</option>
+                                                                    <option value="+977" data-iso="NP">Nepal (+977)</option>
+                                                                    <option value="+31" data-iso="NL">Netherlands (+31)</option>
+                                                                    <option value="+687" data-iso="NC">New Caledonia (+687)</option>
+                                                                    <option value="+64" data-iso="NZ">New Zealand (+64)</option>
+                                                                    <option value="+505" data-iso="NI">Nicaragua (+505)</option>
+                                                                    <option value="+227" data-iso="NE">Niger (+227)</option>
+                                                                    <option value="+234" data-iso="NG">Nigeria (+234)</option>
+                                                                    <option value="+850" data-iso="KP">North Korea (+850)</option>
+                                                                    <option value="+389" data-iso="MK">North Macedonia (+389)</option>
+                                                                    <option value="+47" data-iso="NO">Norway (+47)</option>
+                                                                    <option value="+968" data-iso="OM">Oman (+968)</option>
+                                                                    <option value="+92" data-iso="PK">Pakistan (+92)</option>
+                                                                    <option value="+680" data-iso="PW">Palau (+680)</option>
+                                                                    <option value="+970" data-iso="PS">Palestine (+970)</option>
+                                                                    <option value="+507" data-iso="PA">Panama (+507)</option>
+                                                                    <option value="+675" data-iso="PG">Papua New Guinea (+675)</option>
+                                                                    <option value="+595" data-iso="PY">Paraguay (+595)</option>
+                                                                    <option value="+51" data-iso="PE">Peru (+51)</option>
+                                                                    <option value="+63" data-iso="PH">Philippines (+63)</option>
+                                                                    <option value="+48" data-iso="PL">Poland (+48)</option>
+                                                                    <option value="+351" data-iso="PT">Portugal (+351)</option>
+                                                                    <option value="+1787" data-iso="PR">Puerto Rico (+1787)</option>
+                                                                    <option value="+974" data-iso="QA">Qatar (+974)</option>
+                                                                    <option value="+262" data-iso="RE">Réunion (+262)</option>
+                                                                    <option value="+40" data-iso="RO">Romania (+40)</option>
+                                                                    <option value="+7" data-iso="RU">Russia (+7)</option>
+                                                                    <option value="+250" data-iso="RW">Rwanda (+250)</option>
+                                                                    <option value="+1869" data-iso="KN">Saint Kitts &amp; Nevis (+1869)</option>
+                                                                    <option value="+1758" data-iso="LC">Saint Lucia (+1758)</option>
+                                                                    <option value="+1784" data-iso="VC">Saint Vincent &amp; the Grenadines (+1784)</option>
+                                                                    <option value="+685" data-iso="WS">Samoa (+685)</option>
+                                                                    <option value="+378" data-iso="SM">San Marino (+378)</option>
+                                                                    <option value="+239" data-iso="ST">São Tomé &amp; Príncipe (+239)</option>
+                                                                    <option value="+966" data-iso="SA">Saudi Arabia (+966)</option>
+                                                                    <option value="+221" data-iso="SN">Senegal (+221)</option>
+                                                                    <option value="+381" data-iso="RS">Serbia (+381)</option>
+                                                                    <option value="+248" data-iso="SC">Seychelles (+248)</option>
+                                                                    <option value="+232" data-iso="SL">Sierra Leone (+232)</option>
+                                                                    <option value="+65" data-iso="SG">Singapore (+65)</option>
+                                                                    <option value="+421" data-iso="SK">Slovakia (+421)</option>
+                                                                    <option value="+386" data-iso="SI">Slovenia (+386)</option>
+                                                                    <option value="+677" data-iso="SB">Solomon Islands (+677)</option>
+                                                                    <option value="+252" data-iso="SO">Somalia (+252)</option>
+                                                                    <option value="+27" data-iso="ZA">South Africa (+27)</option>
+                                                                    <option value="+82" data-iso="KR">South Korea (+82)</option>
+                                                                    <option value="+211" data-iso="SS">South Sudan (+211)</option>
+                                                                    <option value="+34" data-iso="ES">Spain (+34)</option>
+                                                                    <option value="+94" data-iso="LK">Sri Lanka (+94)</option>
+                                                                    <option value="+249" data-iso="SD">Sudan (+249)</option>
+                                                                    <option value="+597" data-iso="SR">Suriname (+597)</option>
+                                                                    <option value="+46" data-iso="SE">Sweden (+46)</option>
+                                                                    <option value="+41" data-iso="CH">Switzerland (+41)</option>
+                                                                    <option value="+963" data-iso="SY">Syria (+963)</option>
+                                                                    <option value="+886" data-iso="TW">Taiwan (+886)</option>
+                                                                    <option value="+992" data-iso="TJ">Tajikistan (+992)</option>
+                                                                    <option value="+255" data-iso="TZ">Tanzania (+255)</option>
+                                                                    <option value="+66" data-iso="TH">Thailand (+66)</option>
+                                                                    <option value="+670" data-iso="TL">Timor-Leste (+670)</option>
+                                                                    <option value="+228" data-iso="TG">Togo (+228)</option>
+                                                                    <option value="+676" data-iso="TO">Tonga (+676)</option>
+                                                                    <option value="+1868" data-iso="TT">Trinidad &amp; Tobago (+1868)</option>
+                                                                    <option value="+216" data-iso="TN">Tunisia (+216)</option>
+                                                                    <option value="+90" data-iso="TR">Turkey (+90)</option>
+                                                                    <option value="+993" data-iso="TM">Turkmenistan (+993)</option>
+                                                                    <option value="+1649" data-iso="TC">Turks &amp; Caicos Islands (+1649)</option>
+                                                                    <option value="+688" data-iso="TV">Tuvalu (+688)</option>
+                                                                    <option value="+256" data-iso="UG">Uganda (+256)</option>
+                                                                    <option value="+380" data-iso="UA">Ukraine (+380)</option>
+                                                                    <option value="+971" data-iso="AE">United Arab Emirates (+971)</option>
+                                                                    <option value="+44" data-iso="GB">United Kingdom (+44)</option>
+                                                                    <option value="+1" data-iso="US">United States (+1)</option>
+                                                                    <option value="+598" data-iso="UY">Uruguay (+598)</option>
+                                                                    <option value="+998" data-iso="UZ">Uzbekistan (+998)</option>
+                                                                    <option value="+678" data-iso="VU">Vanuatu (+678)</option>
+                                                                    <option value="+379" data-iso="VA">Vatican City (+379)</option>
+                                                                    <option value="+58" data-iso="VE">Venezuela (+58)</option>
+                                                                    <option value="+84" data-iso="VN">Vietnam (+84)</option>
+                                                                    <option value="+1284" data-iso="VG">Virgin Islands (UK) (+1284)</option>
+                                                                    <option value="+1340" data-iso="VI">Virgin Islands (US) (+1340)</option>
+                                                                    <option value="+967" data-iso="YE">Yemen (+967)</option>
+                                                                    <option value="+260" data-iso="ZM">Zambia (+260)</option>
+                                                                    <option value="+263" data-iso="ZW">Zimbabwe (+263)</option>
+                                                    </select>
+                    <span id="ctCountryCode" aria-hidden="true">+91</span>
+                </span>
+                <input class="dl-say" type="tel" name="phone_number" id="contactPhoneLocal" autocomplete="tel-national" inputmode="tel" placeholder="00000 00000" maxlength="24"></div>
+            </div>
+            <fieldset class="dl-step" data-step="need">
+                <legend class="dl-name">What you need</legend>
+                <div class="dl-picks">
+                                        <label class="dl-pick"><input type="checkbox" name="services[]" value="Sales &amp; CRM"><span>Sales &amp; CRM</span></label>
+                                        <label class="dl-pick"><input type="checkbox" name="services[]" value="ERP &amp; inventory"><span>ERP &amp; inventory</span></label>
+                                        <label class="dl-pick"><input type="checkbox" name="services[]" value="AI &amp; automation"><span>AI &amp; automation</span></label>
+                                        <label class="dl-pick"><input type="checkbox" name="services[]" value="HR &amp; payroll"><span>HR &amp; payroll</span></label>
+                                        <label class="dl-pick"><input type="checkbox" name="services[]" value="Custom software"><span>Custom software</span></label>
+                                        <label class="dl-pick"><input type="checkbox" name="services[]" value="Other"><span>Other</span></label>
+                                    </div>
+            </fieldset>
+            <div class="dl-step" data-step="story">
+                <label class="dl-name" for="ctMessage">Your story</label>
+                <textarea class="dl-say" id="ctMessage" name="message" rows="1" maxlength="2800" placeholder="It all started when&hellip;" required></textarea>
+            </div>
+
+            <div class="dl-foot">
+                <button type="submit" class="bb-btn" id="dlNext">Send <span aria-hidden="true">↗&#xFE0E;</span></button>
+                <p class="dl-note" id="dlNote" role="status" aria-live="polite"></p>
+                <a class="dl-mail" href="mailto:yadavbhaskar2608@gmail.com">yadavbhaskar2608@gmail.com</a>            </div>
+        </div>
+    </form>
+</main>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400&display=swap">
+<footer class="bb-footer">
+
+    <!-- Framed logo and the tagline -->
+    <div class="ft-brand" data-no-spot>
+        <img class="ft-logo" src="images/logo/logo.svg?v=1797948895" alt="Bhaskar Builds" width="1027" height="176" loading="lazy">
+        <img class="ft-logo ft-mirror" src="images/logo/logo.svg?v=1797948895" alt="" aria-hidden="true" width="1027" height="176" loading="lazy">
+        <p class="ft-tag"><em>Design. Code. Innovation.</em> Growth.</p>
+    </div>
+
+    <!-- The menu (the links behind the three lines), email and social icons, small and centred -->
+        <nav class="bb-footer-nav" aria-label="Footer">
+                    <div class="bb-footer-nav-group">
+                <a class="bb-footer-nav-main" href="services">Capabilities</a>
+                            </div>
+                    <div class="bb-footer-nav-group">
+                <a class="bb-footer-nav-main" href="garage">AI Garage</a>
+                            </div>
+                    <div class="bb-footer-nav-group">
+                <a class="bb-footer-nav-main" href="journey">My Journey</a>
+                            </div>
+                    <div class="bb-footer-nav-group">
+                <a class="bb-footer-nav-main" href="about">My Perspective</a>
+                            </div>
+                    <div class="bb-footer-nav-group">
+                <a class="bb-footer-nav-main" href="journal">Notes &amp; Notions</a>
+                            </div>
+                    <div class="bb-footer-nav-group">
+                <a class="bb-footer-nav-main" href="contact">Begin a Dialogue</a>
+                            </div>
+                <!-- email and the social icons, on the same line as the menu -->
+        <div class="bb-footer-reach">
+        <a class="bb-footer-mail" href="mailto:yadavbhaskar2608@gmail.com">yadavbhaskar2608@gmail.com</a>                </div>
+    </nav>
+    
+    <div class="bb-footer-bottom">
+        <p>Copyright &copy; 2026 Bhaskar Builds. All rights reserved.</p>
+        <a href="privacy-policy">Privacy Policy</a>
+    </div>
+</footer>
+
+<!-- Cookie & privacy notice: shown at the bottom of the screen until "Got it" (remembered in this browser) -->
+<div class="bb-cookie" id="bbCookie" role="region" aria-label="Cookie notice" hidden>
+    <p>This site has no tracking or advertising cookies. It only remembers small choices, such as closing this note, in your browser. <a href="privacy-policy">Privacy Policy</a></p>
+    <button type="button" class="bb-cookie-ok" id="bbCookieOk">Got it</button>
+</div>
+<script>
+(function () {
+    var box = document.getElementById('bbCookie');
+    var ok = document.getElementById('bbCookieOk');
+    if (!box || !ok) return;
+    var KEY = 'bb-cookie-ok';
+    try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+    box.hidden = false;
+    requestAnimationFrame(function () { box.classList.add('is-in'); });
+    ok.addEventListener('click', function () {
+        try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+        box.classList.remove('is-in');
+        setTimeout(function () { box.hidden = true; }, 400);
+    });
+})();
+</script>
+
+
+<script>
+/* When the footer menu comes into view, the side menu leaves the top right and moves down into it
+   (body.nav-docked; CSS in site-v2.css). Scrolling back up brings the side menu back. */
+(function () {
+    var fnav = document.querySelector('.bb-footer-nav');
+    if (!fnav || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (entries) {
+        document.body.classList.toggle('nav-docked', entries[0].isIntersecting);
+    }, { threshold: 0.15 }).observe(fnav);
+})();
+</script>
+
+
+<script src="js/open-dialogue.js?v=1797948898" defer></script>
+
+<div class="demo-contact-modal" id="demoContactModal" aria-hidden="true">
+    <button class="demo-modal-backdrop" type="button" data-demo-modal-close aria-label="Close call form"></button>
+    <div class="demo-modal-panel" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+        <button class="demo-modal-close" type="button" data-demo-modal-close aria-label="Close call form">×</button>
+        <p class="demo-modal-eyebrow">Book a call</p>
+               <h2 id="demoModalTitle">Tell me what you <em>want to build.</em></h2>
+        <p class="demo-modal-intro">A few details are enough to get started.</p>
+        <form class="demo-contact-form" id="demoContactForm" action="submit-contact" method="post">
+            <div class="demo-field-row">
+                <label>
+                    <span>Your name</span>
+                    <input type="text" name="name" autocomplete="name" placeholder="Full name" required>
+                </label>
+                <label>
+                    <span>Email address</span>
+                    <input type="email" name="email" autocomplete="email" placeholder="you@company.com" required>
+                </label>
+            </div>
+            <label>
+                <span>Phone number</span>
+                <input type="tel" name="phone" autocomplete="tel" placeholder="+91">
+            </label>
+            <label>
+                <span>How can I help?</span>
+                <textarea name="message" rows="2" placeholder="A short note about your project..." required></textarea>
+            </label>
+            <p class="demo-form-status" id="demoFormStatus" role="status" aria-live="polite"></p>
+            <button type="submit">Send message <span aria-hidden="true">↗&#xFE0E;</span></button>
+        </form>
+    </div>
+</div>
+
+<script src="js/main.js?v=1797948898"></script>
+<script src="js/dialogue.js?v=1797948896"></script>
+</body>
+</html>

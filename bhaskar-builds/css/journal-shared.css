@@ -1,0 +1,89 @@
+/* ------------------------------------------------------------
+   Notes & Notions listing: pieces both designs share.
+   Light-page header colours, the design switch, hidden helpers
+   and the scroll-in reveal. Each design has its own stylesheet.
+   ------------------------------------------------------------ */
+body.jx-light .nav-lines i,
+body.jx-light .hamburger span { background: #111111 !important; box-shadow: none !important; }
+body.jx-light.site-v2 .nav-link,
+body.jx-light.site-v2 .services-submenu-label,
+body.jx-light.site-v2 .submenu-arrow { color: #475467 !important; text-shadow: none !important; }
+body.jx-light.site-v2 .nav-link:hover,
+body.jx-light.site-v2 .nav-link:focus-visible,
+body.jx-light.site-v2 .nav-link.active { color: #101828 !important; }
+@media (max-width: 900px) {
+    body.jx-light.site-v2 .main-nav { background: #ffffff !important; }
+}
+
+.journal-page main, .journal-page main *, .journal-page main *::before, .journal-page main *::after { box-sizing: border-box; }
+.journal-page main { overflow-x: clip; }
+.journal-page .sr-only { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.journal-page .jx-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.journal-page main img { display: block; max-width: 100%; }
+
+/* scroll-in reveal (JS adds .is-in; without JS everything shows) */
+.jx-js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity 0.8s cubic-bezier(.2,.7,.2,1) var(--rd, 0s), transform 0.9s cubic-bezier(.2,.7,.2,1) var(--rd, 0s); }
+.jx-js [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* feed swaps in place when filtering or paging */
+[data-jx-feed] { transition: opacity 0.25s ease; }
+[data-jx-feed].is-loading { opacity: 0.35; pointer-events: none; }
+
+/* go-to field shake on a bad page number */
+@keyframes jxShake { 0%,100% { transform: none; } 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+.jx-goto.is-bad input { animation: jxShake 0.4s ease; }
+
+/* ---------- design switch: a small floating control, bottom left ---------- */
+.jx-switch {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    z-index: 9000;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px;
+    background: #111111;
+    color: #ffffff;
+    border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    font: 600 12px/1 var(--text);
+    letter-spacing: 0.06em;
+}
+.jx-switch-k { padding: 0 8px 0 10px; text-transform: uppercase; opacity: 0.55; font-size: 10px; letter-spacing: 0.16em; }
+.jx-switch-b {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 14px;
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.jx-switch-b:hover, .jx-switch-b:focus-visible { color: #ffffff; background: rgba(255, 255, 255, 0.1); }
+.jx-switch-b.is-on { background: #ffffff; color: #111111; }
+.jx-press .jx-switch-b.is-on { background: #C7FF35; }
+.jx-studio .jx-switch-b.is-on { background: #7c3aed; color: #ffffff; }
+.jx-switch-b:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+body:has(.bb-cookie:not([hidden])) .jx-switch { bottom: 120px; }
+@media (max-width: 600px) {
+    .jx-switch { left: 12px; bottom: 12px; }
+    .jx-switch-b span { display: none; }
+    .jx-switch-b { padding: 9px 13px; }
+    body:has(.bb-cookie:not([hidden])) .jx-switch { bottom: 210px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .jx-js [data-reveal] { opacity: 1; transform: none; transition: none; }
+    .journal-page main *, .journal-page main *::before, .journal-page main *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* ---------- article page: reading progress along the top ---------- */
+.ja-progress { position: fixed; left: 0; right: 0; top: 0; z-index: 10001; height: 4px; pointer-events: none; }
+.ja-progress i { display: block; height: 100%; transform-origin: left; transform: scaleX(var(--p, 0)); }
+.jx-press .ja-progress i { background: #C7FF35; }
+.jx-studio .ja-progress i { background: linear-gradient(90deg, #7c3aed, #a855f7, #60a5fa); }
+.ja-prose { min-width: 0; overflow-wrap: break-word; }
+.ja-prose img, .ja-prose iframe, .ja-prose video { max-width: 100%; height: auto; }
+.ja-prose table { display: block; overflow-x: auto; }
+.ja-prose :is(h2, h3) { scroll-margin-top: 120px; }

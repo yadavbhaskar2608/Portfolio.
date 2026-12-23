@@ -62,6 +62,9 @@ self.addEventListener('fetch', (event) => {
   // Only intercept GET requests.
   if (request.method !== 'GET') return;
 
+  // Bhaskar Builds is a site of its own with large pictures and films: not saved for offline use.
+  if (url.startsWith(self.location.origin + '/bhaskar-builds')) return;
+
   // Google Fonts stylesheet (CSS) — Stale-While-Revalidate
   if (FONTS_STYLESHEET_PATTERN.test(url)) {
     event.respondWith(staleWhileRevalidate(request, FONTS_CACHE));

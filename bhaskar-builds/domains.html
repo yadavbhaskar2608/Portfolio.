@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the industries I build custom ERP, CRM, quoting, inventory and automation software for — including Windows & Doors, Hardware, Real Estate, Manufacturing, Wholesale, Healthcare and Hospitality.">
+    <title>The Industries I Build For | Bhaskar Builds</title>
+    <link rel="icon" href="images/logo/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Sora:wght@500;600;700;800&family=Montserrat:wght@200;700&family=Poppins:wght@200;300;400;500;600;700;800&family=Inter:wght@400;500;600&family=Work+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="canonical" href="https://portfolio-sigma-eight-68.vercel.app/bhaskar-builds/domains">
+    <link rel="stylesheet" href="css/style.css?v=1797948898">
+    <link rel="stylesheet" href="css/site-v2.css?v=1797948898">
+    <link rel="stylesheet" href="css/domains-v2.css?v=1797948898">
+<style>.jx-search{display:none!important}</style><script src="/bhaskar-builds/js/static-forms.js"></script></head>
+<body class="site-v2 domains-page">
+
+<link rel="stylesheet" href="css/buttons.css?v=1797948898">
+<header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+
+        <!-- Logo = Home -->
+        <a href="/bhaskar-builds/" class="logo" aria-label="Bhaskar Builds, home">
+            <img src="images/logo/logo.svg" alt="Bhaskar Builds" class="logo-img">
+        </a>
+
+        <!-- Navigation -->
+        <nav class="main-nav" id="mainNav" aria-label="Main">
+            <!-- Desktop: the menu rests as three lines; pointing at them opens it (site-v2.css) -->
+            <span class="nav-lines" aria-hidden="true"><i></i><i></i><i></i></span>
+            <ul class="nav-list">
+                                    <li class="nav-item">
+                                                    <a href="services"
+                               class="nav-link ">
+                                Capabilities                            </a>
+                                            </li>
+                                    <li class="nav-item">
+                                                    <a href="garage"
+                               class="nav-link ">
+                                AI Garage                            </a>
+                                            </li>
+                                    <li class="nav-item">
+                                                    <a href="journey"
+                               class="nav-link ">
+                                My Journey                            </a>
+                                            </li>
+                                    <li class="nav-item">
+                                                    <a href="about"
+                               class="nav-link ">
+                                My Perspective                            </a>
+                                            </li>
+                                    <li class="nav-item">
+                                                    <a href="journal"
+                               class="nav-link ">
+                                Notes &amp; Notions                            </a>
+                                            </li>
+                                    <li class="nav-item">
+                                                    <a href="contact"
+                               class="nav-link ">
+                                Begin a Dialogue                            </a>
+                                            </li>
+                            </ul>
+            <div class="nav-actions">
+                <button type="button"
+                   class="btn btn-nav"
+                   id="scheduleDemoBtn"
+                   data-demo-modal-open
+                   aria-haspopup="dialog"
+                   aria-controls="demoContactModal">Book a Call</button>
+            </div>
+        </nav>
+
+        <!-- Hamburger (mobile) -->
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</header>
+
+<!-- Mobile menu overlay -->
+<div class="nav-overlay" id="navOverlay"></div>
+<script>
+/* Header backing on small screens once the page has moved (every page; home.js also sets it). */
+(function () {
+    var header = document.getElementById('siteHeader');
+    if (!header) return;
+    var update = function () { header.classList.toggle('is-away', window.scrollY > 40); };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+})();
+
+/* Logo box: a solid fill in the colour of the section behind the logo, so it blends in and
+   still covers anything scrolling underneath. The logo turns black when that colour is light. */
+(function () {
+    var header = document.getElementById('siteHeader');
+    var logo = header && header.querySelector('.logo');
+    if (!logo || !document.body.classList.contains('site-v2')) return;
+    var ticking = false, last = '';
+
+    function solid(c) {
+        var m = c.match(/[\d.]+/g);
+        return m && (m.length < 4 || +m[3] > 0.6) ? m : null;
+    }
+    function sample() {
+        ticking = false;
+        var r = logo.getBoundingClientRect();
+        // look just beside the logo box, where the page itself shows
+        var x = Math.min(window.innerWidth - 2, r.right + 24), y = r.top + r.height / 2;
+        var stack = document.elementsFromPoint(x, y);
+        var color = null;
+        for (var i = 0; i < stack.length; i++) {
+            var el = stack[i];
+            if (header.contains(el)) continue;
+            if (el.offsetWidth < window.innerWidth * 0.4) continue; // a small card or note, not a section
+            var c = solid(getComputedStyle(el).backgroundColor);
+            if (c) { color = c; break; }
+        }
+        if (!color) color = [0, 0, 0];
+        var key = color.slice(0, 3).join(',');
+        if (key === last) return;
+        last = key;
+        logo.style.setProperty('--logo-bg', 'rgb(' + key + ')');
+        header.style.setProperty('--section-bg', 'rgb(' + key + ')'); // the open side menu uses it too
+        var lum = (0.2126 * color[0] + 0.7152 * color[1] + 0.0722 * color[2]) / 255;
+        header.classList.toggle('logo-on-light', lum > 0.6);
+    }
+    function queue() { if (!ticking) { ticking = true; requestAnimationFrame(sample); } }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+    document.addEventListener('DOMContentLoaded', queue);
+    // an opening curtain (e.g. Notes) can cover the page at load: look again once it has gone
+    [400, 1200, 2500, 4000].forEach(function (ms) { setTimeout(queue, ms); });
+    sample();
+    requestAnimationFrame(sample);
+})();
+
+/* Menu colour: it has no box behind it, so it looks at what is really there (a section colour, a picture or
+   a film) and turns black over light, white over dark (.menu-on-light, css/buttons.css). */
+(function () {
+    var header = document.getElementById('siteHeader'), nav = document.getElementById('mainNav');
+    if (!nav || !document.body.classList.contains('site-v2')) return;
+    var dot = document.createElement('canvas'), pen = null, wait = false, timer = 0;
+    dot.width = dot.height = 1;
+    try { pen = dot.getContext('2d', { willReadFrequently: true }); } catch (e) { /* section colours only */ }
+
+    // the colour of a picture or film at one point of the screen
+    function pixel(el, st, x, y) {
+        var w = el.naturalWidth || el.videoWidth || el.width, h = el.naturalHeight || el.videoHeight || el.height;
+        if (!pen || !w || !h) return null;
+        var r = el.getBoundingClientRect(), sx = r.width / w, sy = r.height / h, fit = st.objectFit;
+        if (fit === 'cover') sx = sy = Math.max(sx, sy);
+        if (fit === 'contain') sx = sy = Math.min(sx, sy);
+        var at = st.objectPosition.split(' ').map(function (v) { return v.indexOf('%') > 0 ? parseFloat(v) / 100 : 0.5; });
+        var px = (x - r.left - (r.width - w * sx) * at[0]) / sx, py = (y - r.top - (r.height - h * sy) * at[1]) / sy, d = 12 / sx;
+        if (px < 0 || py < 0 || px > w || py > h) return null;
+        try {
+            pen.clearRect(0, 0, 1, 1);
+            pen.drawImage(el, Math.max(0, px - d / 2), Math.max(0, py - d / 2), d, d, 0, 0, 1, 1);
+            var c = pen.getImageData(0, 0, 1, 1).data;
+            return [c[0], c[1], c[2], c[3] / 255];
+        } catch (e) { return null; }
+    }
+    function light(x, y) {
+        var left = 1, sum = 0, stack = document.elementsFromPoint(x, y);
+        for (var i = 0; i < stack.length && left > 0.05; i++) {
+            var el = stack[i];
+            if (header.contains(el)) continue;
+            var st = getComputedStyle(el), o = +st.opacity, c = null;
+            if (/^(IMG|VIDEO|CANVAS)$/.test(el.tagName)) {
+                c = pixel(el, st, x, y);
+                // a picture in a section with light words has been shaded for them: count it as dark
+                var t = c && getComputedStyle(el.closest('section') || document.body).color.match(/[\d.]+/g);
+                if (t && +t[0] + +t[1] + +t[2] > 480) c = [c[0] * 0.45, c[1] * 0.45, c[2] * 0.45, c[3]];
+            }
+            if (!c || c[3] < 0.05) { var m = st.backgroundColor.match(/[\d.]+/g); c = m && [+m[0], +m[1], +m[2], m.length > 3 ? +m[3] : 1]; }
+            if (!c) continue;
+            var a = c[3] * o * left;
+            sum += a * (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
+            left -= a;
+        }
+        return sum;
+    }
+    function look() {
+        wait = false;
+        if (window.innerWidth < 901) return;
+        var r = nav.querySelector('.nav-lines').getBoundingClientRect(), right = r.right, top = r.top, n = 0, sum = 0;
+        var open = nav.matches(':hover, :focus-within');
+        (open ? [[10, 8], [10, 70], [10, 130], [90, 8], [90, 70], [90, 130], [160, 70], [160, 130]] : [[-6, 8], [14, 24], [34, 8]]).forEach(function (p) {
+            var x = right - p[0], y = top + p[1];
+            if (x < window.innerWidth && y < window.innerHeight) { sum += light(x, y); n++; }
+        });
+        header.classList.toggle('menu-on-light', n > 0 && sum / n > 0.5);
+    }
+    function ask() { if (!wait) { wait = true; requestAnimationFrame(look); } }
+    ['scroll', 'resize', 'load'].forEach(function (n) { window.addEventListener(n, ask, { passive: true }); });
+    document.addEventListener('DOMContentLoaded', ask);
+    [400, 1200, 2500, 4000].forEach(function (ms) { setTimeout(ask, ms); });
+    // while it is open a film may be moving behind it
+    function watch() { ask(); clearInterval(timer); timer = setInterval(function () { if (nav.matches(':hover, :focus-within')) ask(); else { clearInterval(timer); ask(); } }, 400); }
+    nav.addEventListener('mouseenter', watch);
+    nav.addEventListener('focusin', watch);
+    ask();
+})();
+
+/* Sidebar line: a thin straight line beside the stacked links. It does not react to the
+   cursor; it only stretches to the sidebar's height (e.g. when Capabilities opens). */
+(function () {
+    var nav = document.getElementById('mainNav');
+    if (!nav || !document.body.classList.contains('site-v2')) return;
+    var desktop = window.matchMedia('(min-width: 901px)');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'nav-string');
+    svg.setAttribute('aria-hidden', 'true');
+    var path = document.createElementNS(NS, 'path');
+    svg.appendChild(path);
+    nav.appendChild(svg);
+
+    var bend = 0, bendV = 0, bendTo = 0;   // how far the line is pulled (px)
+    var y = 0, yV = 0, yTo = 0;            // where along the line it is pulled
+    var running = false;
+
+    function draw() {
+        // only as long as the links themselves: the open menu adds hover room below them
+        var list = nav.querySelector('.nav-list');
+        var h = list && list.offsetHeight ? list.offsetTop + list.offsetHeight : nav.clientHeight;
+        svg.setAttribute('viewBox', '0 0 30 ' + h);
+        svg.style.height = h + 'px';
+        var x = 6;
+        // two cubic halves meeting at the pull point keep the curve smooth
+        var py = Math.max(10, Math.min(h - 10, y));
+        var px = x + bend;
+        path.setAttribute('d',
+            'M' + x + ',4 C' + x + ',' + (py * 0.55).toFixed(1) + ' ' + px.toFixed(1) + ',' + (py - 18).toFixed(1) + ' ' + px.toFixed(1) + ',' + py.toFixed(1) +
+            ' C' + px.toFixed(1) + ',' + (py + 18).toFixed(1) + ' ' + x + ',' + (py + (h - py) * 0.45).toFixed(1) + ' ' + x + ',' + (h - 4));
+    }
+
+    function step() {
+        // under-damped spring: overshoots a little, then settles
+        bendV = (bendV + (bendTo - bend) * 0.16) * 0.74;
+        yV = (yV + (yTo - y) * 0.2) * 0.7;
+        bend += bendV;
+        y += yV;
+        draw();
+        if (nav.matches(':hover') || Math.abs(bendV) + Math.abs(yV) + Math.abs(bendTo - bend) + Math.abs(yTo - y) > 0.05) {
+            requestAnimationFrame(step);
+        } else {
+            running = false;
+        }
+    }
+
+    function kick() {
+        if (reduce) { bend = bendTo; y = yTo; draw(); return; }
+        if (!running) { running = true; requestAnimationFrame(step); }
+    }
+
+    // the submenu changes the sidebar's height: keep the line the full length
+    nav.addEventListener('transitionend', draw);
+    nav.addEventListener('transitionrun', kick);
+    window.addEventListener('resize', draw);
+    draw();
+})();
+</script>
+<script>
+/* Desktop sidebar hover-intent + anti-shift: quick vertical sweeps don't bounce rows,
+   and moving down from an open submenu onto "Begin a Dialogue" holds layout steady until nav closes. */
+(function () {
+    var nav = document.getElementById('mainNav');
+    var subs = nav ? Array.prototype.slice.call(nav.querySelectorAll('.has-submenu')) : [];
+    var plainItems = nav ? Array.prototype.slice.call(nav.querySelectorAll('.nav-list > .nav-item:not(.has-submenu)')) : [];
+    var openTimer = 0;
+
+    function clearTimer() {
+        if (openTimer) { clearTimeout(openTimer); openTimer = 0; }
+    }
+    function closeSubs() {
+        clearTimer();
+        subs.forEach(function (li) { li.classList.remove('is-sub-open'); });
+    }
+    function openOnly(target) {
+        subs.forEach(function (li) { li.classList.toggle('is-sub-open', li === target); });
+    }
+
+    if (nav && document.body.classList.contains('site-v2')) {
+        subs.forEach(function (li) {
+            li.addEventListener('mouseenter', function () {
+                if (window.innerWidth <= 900) return;
+                clearTimer();
+                openTimer = setTimeout(function () {
+                    openTimer = 0;
+                    openOnly(li);
+                }, 110);
+            });
+            li.addEventListener('mouseleave', function () {
+                if (window.innerWidth <= 900) return;
+                clearTimer();
+            });
+        });
+
+        plainItems.forEach(function (li) {
+            li.addEventListener('mouseenter', function () {
+                clearTimer();
+            });
+        });
+
+        nav.addEventListener('mouseleave', closeSubs);
+    }
+
+    function fold() {
+        closeSubs();
+        var a = document.activeElement;
+        if (a && a.closest && a.closest('.site-header .main-nav')) a.blur();
+    }
+    window.addEventListener('pagehide', fold);
+    window.addEventListener('pageshow', fold);
+    document.addEventListener('click', function (e) {
+        var link = e.target.closest && e.target.closest('.site-header .main-nav a[href]');
+        if (link) { closeSubs(); link.blur(); }
+    });
+})();
+</script>
+
+<main class="dm" id="domainsPage">
+
+    <!-- =========================================================
+         01 · Hero — Connected Industry Desk (inspired by Home Act 01)
+         ========================================================= -->
+    <section class="dm-hero" aria-labelledby="domainsHeroTitle">
+        <div class="dm-hero-copy">
+            <p class="dm-label" data-dm-reveal>01 / The Domains</p>
+            <h1 class="dm-title" id="domainsHeroTitle">
+                <span class="dm-wipe" data-dm-reveal style="--k:0">Built for</span>
+                <span class="dm-wipe" data-dm-reveal style="--k:1">real industries.</span>
+                <span class="dm-wipe is-mint" data-dm-reveal style="--k:2">Not templates.</span>
+            </h1>
+            <p class="dm-lead" data-dm-reveal style="--k:3">From custom <strong>Windows &amp; Doors</strong> fabrication and <strong>Hardware</strong> distribution to real estate, factories, clinics, and hospitality — every industry artefact connects into one living system.</p>
+            <div class="dm-actions" data-dm-reveal style="--k:4">
+                <a class="dm-btn" href="#industryShowcase">Explore Industries <span aria-hidden="true">&darr;</span></a>
+                <a class="dm-btn dm-btn--ghost" href="contact">Discuss Your Niche <span aria-hidden="true">↗&#xFE0E;</span></a>
+            </div>
+        </div>
+
+        <div class="dm-board" id="domainBoard" aria-label="Interactive domain cards connected to the central hub">
+            <svg class="dm-wires" id="domainWires" aria-hidden="true"></svg>
+
+            <div class="dm-hub" id="domainHub" aria-hidden="true">
+                <img src="images/logo/logo.svg" alt="">
+            </div>
+
+            <!-- Floating micro scraps like home Act 01 -->
+            <span class="dm-scrap dm-scrap--a" aria-hidden="true">Custom Quote: 12s</span>
+            <span class="dm-scrap dm-scrap--b" aria-hidden="true">Barcode Godown &check;</span>
+            <span class="dm-scrap dm-scrap--c" aria-hidden="true">42 Dealers Live</span>
+
+            <!-- Windows & Doors CAD Sheet -->
+            <button type="button" class="dm-frag dm-frag--win" data-target="sector-windows-doors" data-frag="win">
+                <div class="dm-doc dm-doc--win">
+                    <div class="dm-doc-bar"><span class="dm-doc-dot"></span>Window_Spec_W14.cad <em>Quoted</em></div>
+                    <div class="dm-win-body">
+                        <svg viewBox="0 0 64 48" aria-hidden="true">
+                            <rect x="4" y="8" width="56" height="34" rx="2" stroke="#2dd4bf" stroke-width="2" fill="none"/>
+                            <line x1="32" y1="8" x2="32" y2="42" stroke="rgba(45,212,191,0.5)" stroke-width="1.5"/>
+                            <line x1="4" y1="25" x2="60" y2="25" stroke="rgba(45,212,191,0.5)" stroke-width="1.5"/>
+                            <line x1="4" y1="3" x2="60" y2="3" stroke="#ff6b4a" stroke-width="1.5"/>
+                        </svg>
+                        <div>
+                            <b>1800 &times; 1200 mm</b>
+                            <span>uPVC &middot; Double Glaze</span>
+                            <small>BOM + Install Synced</small>
+                        </div>
+                    </div>
+                </div>
+                <span class="dm-frag-label">Windows &amp; Doors</span>
+            </button>
+
+            <!-- Hardware SKU Sheet -->
+            <button type="button" class="dm-frag dm-frag--hw" data-target="sector-hardware" data-frag="hw">
+                <div class="dm-doc dm-doc--sheet">
+                    <div class="dm-doc-bar"><span class="dm-doc-dot"></span>Hardware_SKU_Matrix.xlsx</div>
+                    <table class="dm-sheet">
+                        <tr><th>SKU</th><th>Finish</th><th>Stock</th></tr>
+                        <tr><td>HNG-304</td><td>Matt Blk</td><td class="is-ok">1,840</td></tr>
+                        <tr><td>MRT-88</td><td>Satin SS</td><td>620</td></tr>
+                        <tr><td>HDL-12</td><td>Brass</td><td class="is-ok">910</td></tr>
+                    </table>
+                </div>
+                <span class="dm-frag-label">Hardware &amp; Fittings</span>
+            </button>
+
+            <!-- Wholesale Invoice -->
+            <button type="button" class="dm-frag dm-frag--inv" data-target="sector-wholesale" data-frag="inv">
+                <div class="dm-doc dm-doc--inv">
+                    <div class="dm-inv-head"><strong>Order</strong><span>#HD-2291</span></div>
+                    <ul>
+                        <li><span>Dealer Lot</span><span>&#8377;2,40,000</span></li>
+                        <li><span>GST &amp; E-Way</span><span>Auto</span></li>
+                    </ul>
+                    <div class="dm-inv-foot"><span>Total</span><b>&#8377;2,83,200</b><em class="dm-stamp">Synced</em></div>
+                </div>
+                <span class="dm-frag-label">Wholesale &amp; Supply</span>
+            </button>
+
+            <!-- Manufacturing Bars -->
+            <button type="button" class="dm-frag dm-frag--mfg" data-target="sector-manufacturing" data-frag="mfg">
+                <div class="dm-doc dm-doc--mfg">
+                    <div class="dm-doc-bar"><span class="dm-doc-dot"></span>Batch Output &middot; Line 02</div>
+                    <div class="dm-bars" aria-hidden="true">
+                        <i style="--h:54%"></i><i style="--h:76%"></i><i style="--h:68%"></i><i class="is-hi" style="--h:92%"></i><i style="--h:80%"></i><i class="is-hi" style="--h:96%"></i>
+                    </div>
+                    <p class="dm-mfg-note">Work orders &amp; QC aligned</p>
+                </div>
+                <span class="dm-frag-label">Manufacturing</span>
+            </button>
+
+            <!-- Real Estate Chat -->
+            <button type="button" class="dm-frag dm-frag--re" data-target="sector-real-estate" data-frag="re">
+                <div class="dm-doc dm-doc--chat">
+                    <div class="dm-doc-bar"><span class="dm-doc-dot"></span>Tower B CRM <em>Live</em></div>
+                    <p class="dm-bub">Site visit tomorrow 11 AM?</p>
+                    <p class="dm-bub dm-bub--out">Confirmed &middot; Unit 1404 Held &check;</p>
+                </div>
+                <span class="dm-frag-label">Real Estate</span>
+            </button>
+
+            <!-- Healthcare Live Counter -->
+            <button type="button" class="dm-frag dm-frag--hc" data-target="sector-healthcare" data-frag="hc">
+                <div class="dm-doc dm-doc--hc">
+                    <div class="dm-doc-bar"><span class="dm-doc-dot"></span>Clinic Flow</div>
+                    <dl>
+                        <div><dt>Appointments</dt><dd>48</dd></div>
+                        <div><dt>Lab Sync</dt><dd class="is-mint">100%</dd></div>
+                    </dl>
+                </div>
+                <span class="dm-frag-label">Healthcare</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         02 · Industries Matrix — Windows & Doors, Hardware & More
+         ========================================================= -->
+    <section class="dm-sectors" id="industryShowcase" aria-labelledby="sectorsTitle">
+        <div class="dm-sectors-inner">
+            <div class="dm-sectors-top">
+                <div>
+                    <p class="dm-label" data-dm-reveal>02 / Where I can help</p>
+                    <h2 class="dm-h2" id="sectorsTitle">
+                        <span class="dm-wipe" data-dm-reveal style="--k:0">Every domain</span>
+                        <span class="dm-wipe is-mint" data-dm-reveal style="--k:1">has its own logic.</span>
+                    </h2>
+                </div>
+
+                <div class="dm-filters" role="group" aria-label="Filter industries">
+                    <button type="button" class="dm-filter is-active" data-filter="all" aria-pressed="true">All</button>
+                    <button type="button" class="dm-filter" data-filter="building" aria-pressed="false">Windows &amp; Hardware</button>
+                    <button type="button" class="dm-filter" data-filter="factory" aria-pressed="false">Manufacturing</button>
+                    <button type="button" class="dm-filter" data-filter="commerce" aria-pressed="false">Supply</button>
+                    <button type="button" class="dm-filter" data-filter="service" aria-pressed="false">Services</button>
+                </div>
+            </div>
+
+            <div class="dm-grid">
+                                    <article class="dm-card dm-card--featured"
+                             id="sector-windows-doors"
+                             data-cat="building factory"
+                             data-dm-reveal
+                             style="--k:0">
+                        <div class="dm-card-head">
+                            <span class="dm-card-num">01</span>
+                            <div class="dm-card-art">
+                                <svg viewBox="0 0 48 48" aria-hidden="true"><rect class="dm-art-stroke" x="6" y="8" width="36" height="32" rx="3"/><line class="dm-art-muted" x1="24" y1="8" x2="24" y2="40"/><line class="dm-art-muted" x1="6" y1="24" x2="42" y2="24"/><path class="dm-art-coral dm-art-pulse" d="M10 14 L18 22 M30 28 L38 36"/><line class="dm-art-coral" x1="6" y1="4" x2="42" y2="4"/></svg>                            </div>
+                        </div>
+
+                        <h3>Windows &amp; Doors</h3>
+                        <p class="dm-card-summary">Custom sizing, quoting, glass/profile BOM, factory batches &amp; site install.</p>
+
+                        <a class="dm-card-link" href="smart-sales">
+                            <span>Smart Sales Experience</span>
+                            <span aria-hidden="true">&nearr;</span>
+                        </a>
+                    </article>
+                                    <article class="dm-card dm-card--featured"
+                             id="sector-hardware"
+                             data-cat="building commerce"
+                             data-dm-reveal
+                             style="--k:1">
+                        <div class="dm-card-head">
+                            <span class="dm-card-num">02</span>
+                            <div class="dm-card-art">
+                                <svg viewBox="0 0 48 48" aria-hidden="true"><g class="dm-art-spin"><circle class="dm-art-stroke" cx="24" cy="24" r="9"/><path class="dm-art-stroke" d="M24 9v4M24 35v4M9 24h4M35 24h4M13.4 13.4l2.8 2.8M31.8 31.8l2.8 2.8M34.6 13.4l-2.8 2.8M16.2 31.8l-2.8 2.8"/></g><circle class="dm-art-coral dm-art-pulse" cx="24" cy="24" r="3.5"/></svg>                            </div>
+                        </div>
+
+                        <h3>Hardware &amp; Architectural Fittings</h3>
+                        <p class="dm-card-summary">Multi-variant SKUs, dealer pricing tiers, godowns &amp; GST collections.</p>
+
+                        <a class="dm-card-link" href="wholesale-connected">
+                            <span>Wholesale Connected</span>
+                            <span aria-hidden="true">&nearr;</span>
+                        </a>
+                    </article>
+                                    <article class="dm-card"
+                             id="sector-real-estate"
+                             data-cat="building service"
+                             data-dm-reveal
+                             style="--k:2">
+                        <div class="dm-card-head">
+                            <span class="dm-card-num">03</span>
+                            <div class="dm-card-art">
+                                <svg viewBox="0 0 48 48" aria-hidden="true"><path class="dm-art-muted" d="M6 42h36"/><path class="dm-art-stroke" d="M10 42V12l14-6v36"/><path class="dm-art-stroke" d="M24 18h14v24"/><rect class="dm-art-coral dm-art-pulse" x="15" y="16" width="4" height="4"/><rect class="dm-art-stroke" x="15" y="25" width="4" height="4"/><rect class="dm-art-stroke" x="29" y="25" width="4" height="4"/></svg>                            </div>
+                        </div>
+
+                        <h3>Real Estate &amp; Property</h3>
+                        <p class="dm-card-summary">AI lead capture, automated site visits &amp; live tower/unit inventory.</p>
+
+                        <a class="dm-card-link" href="real-estate-crm">
+                            <span>Smart Real Estate CRM</span>
+                            <span aria-hidden="true">&nearr;</span>
+                        </a>
+                    </article>
+                                    <article class="dm-card"
+                             id="sector-manufacturing"
+                             data-cat="factory"
+                             data-dm-reveal
+                             style="--k:3">
+                        <div class="dm-card-head">
+                            <span class="dm-card-num">04</span>
+                            <div class="dm-card-art">
+                                <svg viewBox="0 0 48 48" aria-hidden="true"><path class="dm-art-muted" d="M6 40h36"/><path class="dm-art-stroke" d="M8 40V20l10 6V20l10 6V14h12v26"/><circle class="dm-art-coral dm-art-pulse" cx="34" cy="24" r="3"/><path class="dm-art-stroke" d="M34 8v3M38 10l-1.5 2.5"/></svg>                            </div>
+                        </div>
+
+                        <h3>Manufacturing &amp; Factory</h3>
+                        <p class="dm-card-summary">Production planning, shop-floor tracking, QC &amp; raw-to-finished BOMs.</p>
+
+                        <a class="dm-card-link" href="factory-management">
+                            <span>Factory Management</span>
+                            <span aria-hidden="true">&nearr;</span>
+                        </a>
+                    </article>
+                                    <article class="dm-card"
+                             id="sector-wholesale"
+                             data-cat="commerce"
+                             data-dm-reveal
+                             style="--k:0">
+                        <div class="dm-card-head">
+                            <span class="dm-card-num">05</span>
+                            <div class="dm-card-art">
+                                <svg viewBox="0 0 48 48" aria-hidden="true"><rect class="dm-art-stroke" x="6" y="16" width="22" height="16" rx="2"/><path class="dm-art-stroke" d="M28 21h9l5 6v5H28"/><circle class="dm-art-coral dm-art-pulse" cx="14" cy="36" r="4"/><circle class="dm-art-coral dm-art-pulse" cx="35" cy="36" r="4"/></svg>                            </div>
+                        </div>
+
+                        <h3>Wholesale, Retail &amp; Supply Chain</h3>
+                        <p class="dm-card-summary">B2B procurement, multi-warehouse dispatch, billing &amp; payment follow-ups.</p>
+
+                        <a class="dm-card-link" href="wholesale-connected">
+                            <span>Wholesale Connected</span>
+                            <span aria-hidden="true">&nearr;</span>
+                        </a>
+                    </article>
+                                    <article class="dm-card"
+                             id="sector-healthcare"
+                             data-cat="service"
+                             data-dm-reveal
+                             style="--k:1">
+                        <div class="dm-card-head">
+                            <span class="dm-card-num">06</span>
+                            <div class="dm-card-art">
+                                <svg viewBox="0 0 48 48" aria-hidden="true"><path class="dm-art-stroke" d="M24 40S9 30.5 9 19.5A8.5 8.5 0 0 1 24 14a8.5 8.5 0 0 1 15 5.5C39 30.5 24 40 24 40z"/><path class="dm-art-coral dm-art-pulse" d="M24 19v10M19 24h10"/></svg>                            </div>
+                        </div>
+
+                        <h3>Healthcare &amp; Clinics</h3>
+                        <p class="dm-card-summary">Patient intake, appointments, clinical records &amp; diagnostic billing sync.</p>
+
+                        <a class="dm-card-link" href="healthcare-platform">
+                            <span>Healthcare Platform</span>
+                            <span aria-hidden="true">&nearr;</span>
+                        </a>
+                    </article>
+                                    <article class="dm-card"
+                             id="sector-hospitality"
+                             data-cat="service"
+                             data-dm-reveal
+                             style="--k:2">
+                        <div class="dm-card-head">
+                            <span class="dm-card-num">07</span>
+                            <div class="dm-card-art">
+                                <svg viewBox="0 0 48 48" aria-hidden="true"><path class="dm-art-stroke" d="M8 40V18l16-10 16 10v22"/><path class="dm-art-muted" d="M18 40V28h12v12"/><circle class="dm-art-coral dm-art-pulse" cx="24" cy="19" r="3"/></svg>                            </div>
+                        </div>
+
+                        <h3>Hospitality &amp; Stays</h3>
+                        <p class="dm-card-summary">Reservations, front desk, housekeeping &amp; calm guest communication.</p>
+
+                        <a class="dm-card-link" href="hospitality-platform">
+                            <span>Hospitality Platform</span>
+                            <span aria-hidden="true">&nearr;</span>
+                        </a>
+                    </article>
+                                    <article class="dm-card"
+                             id="sector-field-service"
+                             data-cat="service commerce"
+                             data-dm-reveal
+                             style="--k:3">
+                        <div class="dm-card-head">
+                            <span class="dm-card-num">08</span>
+                            <div class="dm-card-art">
+                                <svg viewBox="0 0 48 48" aria-hidden="true"><path class="dm-art-stroke" d="M10 26a14 14 0 0 1 28 0"/><rect class="dm-art-stroke" x="8" y="25" width="6" height="10" rx="2"/><rect class="dm-art-stroke" x="34" y="25" width="6" height="10" rx="2"/><path class="dm-art-coral dm-art-pulse" d="M24 38a6 6 0 0 0 6-6"/></svg>                            </div>
+                        </div>
+
+                        <h3>After-Sales, Field Teams &amp; Custom Ops</h3>
+                        <p class="dm-card-summary">Technician dispatch, warranty SLAs, HRMS, payroll &amp; custom AI agents.</p>
+
+                        <a class="dm-card-link" href="after-sales">
+                            <span>After-Sales Service</span>
+                            <span aria-hidden="true">&nearr;</span>
+                        </a>
+                    </article>
+                            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         03 · White Contrast Band — How I Learn Any Domain
+         ========================================================= -->
+    <section class="dm-blueprint dm--light" id="howWeAdapt" data-header="light" aria-labelledby="adaptTitle">
+        <div class="dm-blueprint-inner">
+            <p class="dm-label" data-dm-reveal>03 / How I build for a new niche</p>
+            <h2 class="dm-h2" id="adaptTitle">
+                <span class="dm-wipe" data-dm-reveal style="--k:0">Software shaped</span>
+                <span class="dm-wipe is-teal" data-dm-reveal style="--k:1">on your shop floor.</span>
+            </h2>
+            <p class="dm-lead" data-dm-reveal style="--k:2">I don&rsquo;t hand a window fabricator the same CRM as a clinic. Every project starts by studying how estimates, SKUs, handoffs, and teams work in your world.</p>
+
+            <div class="dm-steps-grid">
+                <article class="dm-step-card" data-dm-reveal style="--k:0">
+                    <span class="dm-step-num">01 / Study</span>
+                    <h3>Learn your exact vocabulary</h3>
+                    <p>Profiles, glass thicknesses, finishes, tower inventories, or batch lots — the software uses the exact terms your sales, factory, and accounts teams already speak.</p>
+                </article>
+                <article class="dm-step-card" data-dm-reveal style="--k:1">
+                    <span class="dm-step-num">02 / Connect</span>
+                    <h3>Bridge sales, stock &amp; execution</h3>
+                    <p>When a quote closes, inventory updates, work orders trigger, and dispatch teams know what goes out next — zero re-typing between spreadsheets.</p>
+                </article>
+                <article class="dm-step-card" data-dm-reveal style="--k:2">
+                    <span class="dm-step-num">03 / Evolve</span>
+                    <h3>Ship in weeks, expand as you grow</h3>
+                    <p>Launch the highest-impact workflows fast, then layer on dealer portals, mobile technician apps, WhatsApp updates, and AI reporting over time.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         04 · Across Borders & Specialties Ticker
+         ========================================================= -->
+    <section class="dm-more" aria-labelledby="moreDomainsWord">
+        <div class="dm-more-inner">
+            <p class="dm-label" data-dm-reveal>04 / And beyond</p>
+            <p class="dm-word" id="moreDomainsWord" data-spot-outline>DOMAINS.</p>
+            <p class="dm-lead" data-dm-reveal>Windows &amp; doors, architectural hardware, interior fit-outs, trading houses, clinics, hotels, D2C brands, and specialized B2B workflows — if your process is unique, I can build for it.</p>
+        </div>
+
+        <div class="dm-ticker" aria-hidden="true">
+            <div class="dm-ticker-track">
+                <span>Windows &amp; Doors</span>
+                <span>Architectural Hardware</span>
+                <span>Glass &amp; Aluminium Fabrication</span>
+                <span>Real Estate</span>
+                <span>Manufacturing</span>
+                <span>Wholesale &amp; Trading</span>
+                <span>Healthcare</span>
+                <span>Hospitality</span>
+                <span>Field &amp; After-Sales</span>
+                <span>Custom B2B Platforms</span>
+                <span>Windows &amp; Doors</span>
+                <span>Architectural Hardware</span>
+                <span>Glass &amp; Aluminium Fabrication</span>
+                <span>Real Estate</span>
+                <span>Manufacturing</span>
+                <span>Wholesale &amp; Trading</span>
+                <span>Healthcare</span>
+                <span>Hospitality</span>
+                <span>Field &amp; After-Sales</span>
+                <span>Custom B2B Platforms</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         05 · CTA
+         ========================================================= -->
+    <section class="dm-cta" aria-labelledby="domainsCtaTitle">
+        <div class="dm-cta-inner">
+            <p class="dm-label" data-dm-reveal>05 / Your industry next</p>
+            <h2 class="dm-h2" id="domainsCtaTitle">
+                <span class="dm-wipe" data-dm-reveal style="--k:0">Tell me what your</span>
+                <span class="dm-wipe is-mint" data-dm-reveal style="--k:1">business runs on.</span>
+            </h2>
+            <p class="dm-lead" data-dm-reveal style="--k:2">Share your industry and current workflow. I&rsquo;ll show you how custom software can fit right around it.</p>
+            <div class="dm-actions" data-dm-reveal style="--k:3">
+                <a class="dm-btn" href="contact">Begin a Dialogue <span aria-hidden="true">↗&#xFE0E;</span></a>
+                <a class="dm-btn dm-btn--ghost" href="services">Explore Capabilities <span aria-hidden="true">↗&#xFE0E;</span></a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400&display=swap">
+<footer class="bb-footer">
+
+    <!-- Framed logo and the tagline -->
+    <div class="ft-brand" data-no-spot>
+        <img class="ft-logo" src="images/logo/logo.svg?v=1797948895" alt="Bhaskar Builds" width="1027" height="176" loading="lazy">
+        <img class="ft-logo ft-mirror" src="images/logo/logo.svg?v=1797948895" alt="" aria-hidden="true" width="1027" height="176" loading="lazy">
+        <p class="ft-tag"><em>Design. Code. Innovation.</em> Growth.</p>
+    </div>
+
+    <!-- The menu (the links behind the three lines), email and social icons, small and centred -->
+        <nav class="bb-footer-nav" aria-label="Footer">
+                    <div class="bb-footer-nav-group">
+                <a class="bb-footer-nav-main" href="services">Capabilities</a>
+                            </div>
+                    <div class="bb-footer-nav-group">
+                <a class="bb-footer-nav-main" href="garage">AI Garage</a>
+                            </div>
+                    <div class="bb-footer-nav-group">
+                <a class="bb-footer-nav-main" href="journey">My Journey</a>
+                            </div>
+                    <div class="bb-footer-nav-group">
+                <a class="bb-footer-nav-main" href="about">My Perspective</a>
+                            </div>
+                    <div class="bb-footer-nav-group">
+                <a class="bb-footer-nav-main" href="journal">Notes &amp; Notions</a>
+                            </div>
+                    <div class="bb-footer-nav-group">
+                <a class="bb-footer-nav-main" href="contact">Begin a Dialogue</a>
+                            </div>
+                <!-- email and the social icons, on the same line as the menu -->
+        <div class="bb-footer-reach">
+        <a class="bb-footer-mail" href="mailto:yadavbhaskar2608@gmail.com">yadavbhaskar2608@gmail.com</a>                </div>
+    </nav>
+    
+    <div class="bb-footer-bottom">
+        <p>Copyright &copy; 2026 Bhaskar Builds. All rights reserved.</p>
+        <a href="privacy-policy">Privacy Policy</a>
+    </div>
+</footer>
+
+<!-- Cookie & privacy notice: shown at the bottom of the screen until "Got it" (remembered in this browser) -->
+<div class="bb-cookie" id="bbCookie" role="region" aria-label="Cookie notice" hidden>
+    <p>This site has no tracking or advertising cookies. It only remembers small choices, such as closing this note, in your browser. <a href="privacy-policy">Privacy Policy</a></p>
+    <button type="button" class="bb-cookie-ok" id="bbCookieOk">Got it</button>
+</div>
+<script>
+(function () {
+    var box = document.getElementById('bbCookie');
+    var ok = document.getElementById('bbCookieOk');
+    if (!box || !ok) return;
+    var KEY = 'bb-cookie-ok';
+    try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+    box.hidden = false;
+    requestAnimationFrame(function () { box.classList.add('is-in'); });
+    ok.addEventListener('click', function () {
+        try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+        box.classList.remove('is-in');
+        setTimeout(function () { box.hidden = true; }, 400);
+    });
+})();
+</script>
+
+
+<script>
+/* When the footer menu comes into view, the side menu leaves the top right and moves down into it
+   (body.nav-docked; CSS in site-v2.css). Scrolling back up brings the side menu back. */
+(function () {
+    var fnav = document.querySelector('.bb-footer-nav');
+    if (!fnav || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (entries) {
+        document.body.classList.toggle('nav-docked', entries[0].isIntersecting);
+    }, { threshold: 0.15 }).observe(fnav);
+})();
+</script>
+
+
+<script src="js/open-dialogue.js?v=1797948898" defer></script>
+
+<div class="demo-contact-modal" id="demoContactModal" aria-hidden="true">
+    <button class="demo-modal-backdrop" type="button" data-demo-modal-close aria-label="Close call form"></button>
+    <div class="demo-modal-panel" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+        <button class="demo-modal-close" type="button" data-demo-modal-close aria-label="Close call form">×</button>
+        <p class="demo-modal-eyebrow">Book a call</p>
+               <h2 id="demoModalTitle">Tell me what you <em>want to build.</em></h2>
+        <p class="demo-modal-intro">A few details are enough to get started.</p>
+        <form class="demo-contact-form" id="demoContactForm" action="submit-contact" method="post">
+            <div class="demo-field-row">
+                <label>
+                    <span>Your name</span>
+                    <input type="text" name="name" autocomplete="name" placeholder="Full name" required>
+                </label>
+                <label>
+                    <span>Email address</span>
+                    <input type="email" name="email" autocomplete="email" placeholder="you@company.com" required>
+                </label>
+            </div>
+            <label>
+                <span>Phone number</span>
+                <input type="tel" name="phone" autocomplete="tel" placeholder="+91">
+            </label>
+            <label>
+                <span>How can I help?</span>
+                <textarea name="message" rows="2" placeholder="A short note about your project..." required></textarea>
+            </label>
+            <p class="demo-form-status" id="demoFormStatus" role="status" aria-live="polite"></p>
+            <button type="submit">Send message <span aria-hidden="true">↗&#xFE0E;</span></button>
+        </form>
+    </div>
+</div>
+
+<script src="js/main.js?v=1797948898"></script>
+<script src="js/domains-v2.js?v=1797948898"></script>
+</body>
+</html>

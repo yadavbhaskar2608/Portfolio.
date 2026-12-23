@@ -1,0 +1,111 @@
+/* ------------------------------------------------------------
+   Capabilities page: a light page (ivory, thin lines, light Work Sans, black words)
+   Loaded only by services.php, after the shared styles. Replaces services-light.css.
+   ------------------------------------------------------------ */
+@font-face {
+    font-family: 'Work Sans Light';
+    src: url('../assets/fonts/work-sans/WorkSans-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+body.site-v2.services-page {
+    --mint: #141411;
+    --coral: #141411;
+    --line: rgba(20, 20, 17, 0.18);
+    background: #f5f3ed !important;
+    color: #141411;
+}
+
+/* ---------- hero: one sentence, and the ring drawn in thin lines ---------- */
+body.services-page.site-v2 .svc-hero { background: #f5f3ed; color: #141411; }
+body.services-page.site-v2 .svc-hero::before { display: none; }
+body.services-page.site-v2 .svc-hero-label { color: rgba(20, 20, 17, 0.6) !important; font-weight: 400; }
+body.services-page.site-v2 .svc-hero .svc-hero-title {
+    color: #141411 !important;
+    font-family: 'Work Sans Light', var(--display) !important;
+    font-size: min(5.5vw, 11vh, 7rem);
+    font-weight: 300;
+    line-height: 1.02;
+    letter-spacing: -0.055em;
+    text-transform: none;
+}
+/* the tagline of each software; room for three lines is always kept, so nothing below moves */
+body.services-page.site-v2 .svc-hero .svc-hero-title { font-size: min(4.2vw, 9.4vh, 6rem); line-height: 1.06; letter-spacing: -0.045em; }
+body.services-page.site-v2 .svc-hl.is-tagline { min-height: 3.18em; white-space: normal; text-wrap: balance; }
+body.services-page.site-v2 .svc-hl.is-tagline span { display: inline-block; }
+/* the software's name, above its tagline */
+body.services-page.site-v2 .svc-hero-name { margin: 0 0 clamp(10px, 1.6vh, 18px); color: #9a5a2c !important; font-family: 'Work Sans Light', 'Work Sans', sans-serif !important; font-size: clamp(1.5rem, 2.3vw, 2.5rem); font-weight: 300; line-height: 1.2; letter-spacing: -0.035em; white-space: nowrap; }
+body.services-page.site-v2 .svc-hero-name span { display: inline-block; }
+body.services-page.site-v2 .svc-hero-title .is-word,
+body.services-page.site-v2 .svc-hero-title .is-word b {
+    color: #141411;
+    font-family: 'Work Sans Light', var(--display);
+    font-size: 1em;
+    font-style: normal;
+    font-weight: 300;
+    letter-spacing: -0.055em;
+    white-space: nowrap;
+}
+body.services-page.site-v2 .svc-hero-title .is-word b { font-size: 1em; }
+body.services-page.site-v2 .svc-hero-lead { max-width: 24em; color: rgba(20, 20, 17, 0.62) !important; }
+
+body.services-page.site-v2 .svc-orbit::before,
+body.services-page.site-v2 .svc-orbit::after { border-color: rgba(20, 20, 17, 0.2); }
+body.services-page.site-v2 .svc-orbit-hub { background: #f5f3ed; border: 1px solid rgba(20, 20, 17, 0.3); box-shadow: none; }
+body.services-page.site-v2 .svc-node { color: #141411; }
+body.services-page.site-v2 .svc-node-dot { border: 1px solid rgba(20, 20, 17, 0.24); background: #f5f3ed; box-shadow: none; }
+body.services-page.site-v2 .svc-node.is-on .svc-node-dot { border-color: #141411; background: #141411; box-shadow: none; }
+body.services-page.site-v2 .svc-node.is-on .cap-art svg * { stroke: #f5f3ed; }
+body.services-page.site-v2 .svc-node.is-on .cap-art .is-fill { fill: #f5f3ed; stroke: none; }
+body.services-page.site-v2 .svc-node-name { background: rgba(245, 243, 237, 0.94); }
+body.services-page.site-v2 .svc-orbit-caption { color: rgba(20, 20, 17, 0.75); font-weight: 400; letter-spacing: 0; text-transform: none; }
+
+/* ---------- the plain list (devices that do not run the 3D road) ---------- */
+body.services-page.site-v2 .caps { background: #f5f3ed; }
+body.services-page.site-v2 .cap-card { border-color: rgba(20, 20, 17, 0.2); border-radius: 0; background: #f5f3ed; box-shadow: none; }
+body.services-page.site-v2 .caps .cap-title { font-family: 'Work Sans Light', var(--display) !important; font-weight: 300; letter-spacing: -0.045em; text-transform: none; }
+body.services-page.site-v2 .cap-tags { display: none; }
+body.services-page.site-v2 .svc-hero .svc-hero-btn { background: #141411 !important; border-color: #141411 !important; color: #f5f3ed !important; }
+body.services-page.site-v2 .svc-hero .svc-hero-btn:hover { background: #2f6b3c !important; border-color: #2f6b3c !important; color: #ffffff !important; }
+body.services-page.site-v2 .svc-orbit-ring { border-color: rgba(20, 20, 17, 0.2); }
+@media (max-width: 900px) { body.services-page.site-v2 .svc-hero .svc-hero-title { font-size: min(9.2vw, 4.8rem); } }
+
+/* ---------- light page: dark drawings, a dark logo in the ring, dark menu lines ---------- */
+body.services-page.site-v2 .svc-node:not(.is-on) .cap-art svg *,
+body.services-page.site-v2 .caps .cap-art svg * { stroke: rgba(20, 20, 17, 0.8); }
+body.services-page.site-v2 .svc-node:not(.is-on) .cap-art .is-fill,
+body.services-page.site-v2 .caps .cap-art .is-fill { fill: rgba(20, 20, 17, 0.8); stroke: none; }
+body.services-page.site-v2 .svc-orbit-hub img { filter: invert(1); }
+body.services-page.site-v2 .svc-hero .svc-hl { color: #141411 !important; }
+body.services-page.site-v2 .caps .cap-title,
+body.services-page.site-v2 .caps .cap-title > span { color: #141411 !important; -webkit-text-fill-color: #141411; }
+body.services-page.site-v2 .cap-desc { color: rgba(20, 20, 17, 0.66) !important; }
+body.services-page.site-v2 :is(.cap-num, .cap-foot, .cap-foot span) { color: #141411 !important; }
+body.services-page.site-v2:not(.nav-docked):not(.menu-open) .nav-lines i,
+body.services-page.site-v2:not(.nav-docked) .hamburger:not(.open) span { background: #141411 !important; box-shadow: none !important; }
+
+/* ---------- the twelve cards: ivory page, and the card under the cursor turns over (black, ivory words) ---------- */
+body.services-page.site-v2 .services-page-list.caps { background: #f5f3ed !important; padding-top: clamp(80px, 12vh, 130px); }
+body.services-page.site-v2 .cap-card,
+body.services-page.site-v2 .cap-card :is(.cap-title, .cap-title > span, .cap-desc, .cap-num, .cap-foot, .cap-foot span, .cap-art svg *) { transition-property: background-color, border-color, color, -webkit-text-fill-color, stroke, fill, opacity, transform, clip-path; transition-duration: 0.35s; }
+body.services-page.site-v2 .cap-card.is-in .cap-title > span { transition-duration: 0.35s, 0.35s, 0.35s, 0.35s, 0.35s, 0.35s, 0.35s, 0.7s, 0.7s; }
+@media (hover: hover) {
+    body.services-page.site-v2 .cap-card.is-in:hover { background: #0b0b0a; border-color: #0b0b0a; box-shadow: none; transform: none; }
+    body.services-page.site-v2 .caps .cap-card:hover :is(.cap-title, .cap-title > span) { color: #f5f3ed !important; -webkit-text-fill-color: #f5f3ed; }
+    body.services-page.site-v2 .caps .cap-card:hover .cap-desc { color: rgba(245, 243, 237, 0.72) !important; }
+    body.services-page.site-v2 .caps .cap-card:hover :is(.cap-num, .cap-foot, .cap-foot span) { color: #f5f3ed !important; }
+    body.services-page.site-v2 .caps .cap-card:hover .cap-art svg * { stroke: #f5f3ed; }
+    body.services-page.site-v2 .caps .cap-card:hover .cap-art .is-fill { fill: #f5f3ed; stroke: none; }
+}
+body.services-page.site-v2 .cap-card:focus-visible { outline: 2px solid #141411; }
+
+/* phones: the button sits on the right of the line, not under it */
+@media (max-width: 700px) {
+    body.services-page.site-v2 .svc-hero-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: end; width: calc(100vw - 2 * var(--pad-x)); max-width: 100%; }
+    body.services-page.site-v2 .svc-hero-copy > * { grid-column: 1 / -1; }
+    body.services-page.site-v2 .svc-hero-copy > .svc-hero-lead { grid-column: 1; margin-top: 16px !important; font-size: 0.92rem !important; line-height: 1.5; }
+    html body.services-page.site-v2 .svc-hero-copy > .svc-hero-btn:not(#bb-none):not(#bb-none2):not(#bb-none3) { grid-column: 2; margin: 0; min-height: 46px; padding: 12px 16px !important; font-size: 0.72rem !important; letter-spacing: 0.1em !important; }
+}
+/* the name stands above the heading now, not under the ring */
+body.services-page.site-v2 .svc-orbit-caption { display: none; }

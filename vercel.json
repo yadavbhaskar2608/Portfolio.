@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/bhaskar-builds/journal-post", "has": [{ "type": "query", "key": "slug", "value": "(?<slug>[a-z0-9-]+)" }], "destination": "/bhaskar-builds/journal-post-:slug.html" },
+    { "source": "/bhaskar-builds/journal", "has": [{ "type": "query", "key": "cat", "value": "(?<cat>[a-z0-9-]+)" }], "destination": "/bhaskar-builds/journal-cat-:cat.html" },
+    { "source": "/bhaskar-builds/:page([a-z0-9-]+)", "destination": "/bhaskar-builds/:page.html" }
+  ]
+}

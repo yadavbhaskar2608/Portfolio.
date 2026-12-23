@@ -1,0 +1,2390 @@
+/* ============================================================
+   Bhaskar Builds — shared v2 theme (2026-12)
+   Loaded after style.css on every public page (home included).
+   1. Tokens   2. Header sidebar + Capabilities submenu
+   3. Free consult   4. Footer wordmark intro
+   5. Inner pages: dark theme matching the home page
+   ============================================================ */
+
+/* Work Sans, self-hosted (assets/fonts/work-sans). 700-900 all use the Bold cut. */
+@font-face {
+    font-family: 'Work Sans';
+    src: url('../assets/fonts/work-sans/WorkSans-Regular.ttf?v=3') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Work Sans';
+    src: url('../assets/fonts/work-sans/WorkSans-Medium.ttf?v=3') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Work Sans';
+    src: url('../assets/fonts/work-sans/WorkSans-SemiBold.ttf?v=3') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Work Sans';
+    src: url('../assets/fonts/work-sans/WorkSans-Bold.ttf?v=3') format('truetype');
+    font-weight: 700 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* 1 · Tokens ------------------------------------------------- */
+.site-v2 {
+    --ink: #000000;
+    --teal: #005353;
+    --teal-deep: #003d3d;
+    --mint: #2dd4bf;
+    --coral: #ff6b4a;
+    --paper: #ffffff;
+    --fog: rgba(255, 255, 255, 0.64);
+    --line: rgba(255, 255, 255, 0.14);
+    --display: 'Work Sans', 'Sora', sans-serif;
+    --text: 'Work Sans', 'DM Sans', sans-serif;
+    /* style.css font variables, so older components switch too */
+    --font-head: 'Work Sans', sans-serif;
+    --font-body: 'Work Sans', sans-serif;
+    --font-hero: 'Work Sans', sans-serif;
+    --font-hero-copy: 'Work Sans', sans-serif;
+    --pad-x: clamp(20px, 6vw, 96px);
+}
+
+.site-v2, .site-v2 main, .site-v2 .site-footer { font-family: var(--text); }
+.site-v2 :is(h1, h2, h3, h4) { font-family: var(--display); }
+.site-v2 .bb-wordmark { font-family: var(--display); font-weight: 700; }
+
+.nav-string { display: none; }
+
+/* 2 · Header: transparent, stacked vertical nav top-right ------ */
+.site-v2 .site-header,
+.site-v2 .site-header.scrolled {
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    pointer-events: none;
+}
+
+.site-v2 .site-header .logo,
+.site-v2 .site-header .main-nav,
+.site-v2 .site-header .hamburger { pointer-events: auto; }
+
+.site-v2 .logo-img { transition: filter 0.3s ease, height 0.3s ease; }
+
+/* Black header bar: the logo sits in a solid band across the top, so page
+   content scrolls underneath it and never shows over the logo */
+.site-v2 .site-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--bar-h, 96px);
+    background: #000000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    z-index: -1;
+    pointer-events: none;
+    transition: height 0.3s ease;
+}
+.site-v2 .site-header.scrolled { --bar-h: 84px; }
+/* the bar is always black, so the logo stays white */
+.site-v2 .site-header.on-light .logo-img { filter: none; }
+.site-v2 .site-header.on-light .hamburger span { background: #fff; }
+
+@media (min-width: 901px) {
+    .site-v2 .site-header .header-inner,
+    .site-v2 .site-header.scrolled .header-inner {
+        height: auto;
+        align-items: flex-start;
+        padding-top: 26px;
+    }
+
+    .site-v2 .site-header.scrolled .logo-img { height: 42px; }
+
+    .site-v2 .nav-actions { display: none; }
+
+    /* The sidebar rests quietly and comes forward when the cursor reaches it */
+    .site-v2 .main-nav {
+        align-items: flex-start;
+        padding: 10px 14px;
+        margin-right: -14px;
+        margin-top: -10px;
+        border-radius: 12px;
+        opacity: 0.34;
+        transition: opacity 0.35s ease, background 0.35s ease, backdrop-filter 0.35s ease;
+    }
+
+    .site-v2 .main-nav:hover,
+    .site-v2 .main-nav:focus-within { opacity: 1; }
+
+    /* No backing box behind the sidebar: a soft shadow keeps the links readable over any section */
+    .site-v2 .site-header .main-nav,
+    .site-v2 .site-header .main-nav:hover,
+    .site-v2 .site-header .main-nav:focus-within {
+        background: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: none;
+    }
+    .site-v2 .site-header .main-nav a { text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45); }
+    .site-v2 .site-header.on-light .main-nav a { text-shadow: none; }
+
+    .site-v2 .nav-list {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0;
+    }
+
+    .site-v2 .nav-link,
+    .site-v2 .nav-link.active {
+        padding: 3px 0;
+        font-family: var(--text);
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        text-align: right;
+        color: rgba(255, 255, 255, 0.62);
+    }
+
+    .site-v2 .nav-link.active { color: #ffffff; }
+
+    .site-v2 .nav-link::after {
+        left: auto;
+        right: -14px;
+        top: 50%;
+        bottom: auto;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--mint);
+        transform: translateY(-50%) scale(0);
+    }
+
+    .site-v2 .nav-link:hover,
+    .site-v2 .nav-link:focus-visible { color: #ffffff; }
+
+    /* The elastic line (header.php) replaces the old hover dot */
+    .site-v2 .nav-link::after { display: none; }
+
+    .site-v2 .main-nav { position: relative; }
+
+    .site-v2 .nav-string {
+        position: absolute;
+        top: 0;
+        right: -18px;
+        display: block;
+        width: 30px;
+        overflow: visible;
+        pointer-events: none;
+    }
+
+    .site-v2 .nav-string path {
+        fill: none;
+        stroke: var(--mint);
+        stroke-width: 1.5;
+        stroke-linecap: round;
+    }
+
+    .site-v2 .site-header.on-light .nav-string path { stroke: var(--teal); }
+
+    .site-v2 .site-header.on-light .nav-link { color: rgba(0, 0, 0, 0.6); }
+    .site-v2 .site-header.on-light .nav-link:hover,
+    .site-v2 .site-header.on-light .nav-link:focus-visible { color: #000000; }
+
+    /* Capabilities: its sub-categories unfold inside the sidebar, under the word */
+    .site-v2 .has-submenu {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+    .site-v2 .submenu-arrow { display: none !important; }
+
+    .site-v2 .services-submenu {
+        position: static;
+        width: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0;
+        margin: 0;
+        padding: 0 0 0 0;
+        border: 0;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+        transform: none;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        visibility: hidden;
+        transition: max-height 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, visibility 0.28s ease, padding 0.28s ease;
+    }
+
+    .site-v2 .services-submenu::before { content: none; }
+
+    .site-v2 .has-submenu.is-sub-open .services-submenu,
+    .site-v2 .has-submenu:focus-within .services-submenu {
+        max-height: 440px;
+        padding: 4px 0 10px;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    .site-v2 .services-submenu li {
+        list-style: none;
+        opacity: 0;
+        transform: translateX(10px);
+        transition: opacity 0.3s ease, transform 0.35s ease;
+    }
+
+    .site-v2 .has-submenu.is-sub-open .services-submenu li,
+    .site-v2 .has-submenu:focus-within .services-submenu li { opacity: 1; transform: none; }
+
+    .site-v2 .services-submenu li:nth-child(2) { transition-delay: 0.03s; }
+    .site-v2 .services-submenu li:nth-child(3) { transition-delay: 0.06s; }
+    .site-v2 .services-submenu li:nth-child(4) { transition-delay: 0.09s; }
+    .site-v2 .services-submenu li:nth-child(5) { transition-delay: 0.12s; }
+    .site-v2 .services-submenu li:nth-child(6) { transition-delay: 0.15s; }
+    .site-v2 .services-submenu li:nth-child(7) { transition-delay: 0.18s; }
+    .site-v2 .services-submenu li:nth-child(8) { transition-delay: 0.21s; }
+    .site-v2 .services-submenu li:nth-child(9) { transition-delay: 0.24s; }
+    .site-v2 .services-submenu li:nth-child(10) { transition-delay: 0.27s; }
+    .site-v2 .services-submenu li:nth-child(11) { transition-delay: 0.3s; }
+    .site-v2 .services-submenu li:nth-child(12) { transition-delay: 0.33s; }
+
+    .site-v2 .services-submenu a {
+        display: block;
+        padding: 2px 0;
+        border-radius: 0;
+        background: none;
+        font-family: var(--text);
+        font-size: 0.64rem;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        line-height: 1.5;
+        text-transform: uppercase;
+        text-align: right;
+        white-space: nowrap;
+        color: rgba(255, 255, 255, 0.5);
+        transform: none;
+    }
+
+    .site-v2 .services-submenu a:hover,
+    .site-v2 .services-submenu a:focus-visible {
+        color: var(--mint);
+        background: none;
+        transform: translateX(-3px);
+    }
+
+    .site-v2 .services-submenu-icon { display: none; }
+
+    .site-v2 .site-header.on-light .services-submenu a { color: rgba(0, 0, 0, 0.55); }
+    .site-v2 .site-header.on-light .services-submenu a:hover { color: var(--teal); }
+}
+
+@media (max-width: 900px) {
+    .site-v2 .site-header,
+    .site-v2 .site-header.scrolled { --bar-h: 100%; }
+}
+
+/* 3 · Free consult: text only, no robot ------------------------ */
+.float-consult {
+    left: 16px;
+    bottom: 22px;
+    filter: none;
+}
+
+.float-consult .float-robot-text {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 9px 14px;
+    border: 1px solid rgba(45, 212, 191, 0.55);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    color: #ffffff;
+    font-family: var(--text);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.15;
+    text-transform: uppercase;
+    pointer-events: auto;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.float-consult:hover .float-robot-text,
+.float-consult:focus-visible .float-robot-text { background: var(--mint, #2dd4bf); color: #002b28; }
+
+@media (max-width: 700px) {
+    .float-consult { left: 12px; bottom: 16px; }
+}
+
+/* 4 · Footer wordmark intro ------------------------------------ */
+/* Outlined until the intro plays, then the letters fill in one after another */
+.bb-wordmark-letter {
+    color: transparent;
+    -webkit-text-stroke: max(1px, 0.012em) rgba(255, 255, 255, 0.85);
+    transition: color 0.55s ease, -webkit-text-stroke-color 0.55s ease;
+    transition-delay: calc(var(--i, 0) * 45ms);
+}
+
+.bb-wordmark-letter.is-four { color: transparent; -webkit-text-stroke-color: #2dd4bf; }
+
+.bb-wordmark.is-filled .bb-wordmark-letter { color: #ffffff; }
+.bb-wordmark.is-filled .bb-wordmark-letter.is-four { color: #2dd4bf; }
+
+.bb-intro-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin: clamp(4px, 1vw, 12px) clamp(10px, 1.5vw, 24px) clamp(14px, 2vw, 26px);
+}
+
+/* Tagline words sit close together, then drift apart to the full width */
+.bb-intro-tag {
+    display: flex;
+    justify-content: space-between;
+    width: 38%;
+    margin: 0;
+    font-size: clamp(1rem, 2.1vw, 2rem);
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    color: rgba(255, 255, 255, 0.92);
+    white-space: nowrap;
+    transition: width 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.9s;
+}
+
+.bb-intro-tag span:nth-child(3),
+.bb-intro-tag span:nth-child(7) { font-style: italic; }
+
+.bb-intro-meta.is-playing .bb-intro-tag { width: 100%; }
+
+.bb-intro-count {
+    margin: 0;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.7);
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 700px) {
+    .bb-intro-tag { width: 70%; font-size: 0.9rem; }
+}
+
+/* 5 · Inner pages: dark theme --------------------------------- */
+.site-v2:not(.home-v2) {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--text);
+    -webkit-font-smoothing: antialiased;
+}
+
+.site-v2:not(.home-v2) main :is(h1, h2, h3) { font-family: var(--display); }
+.site-v2:not(.home-v2) main :focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
+
+/* Page hero: black, photo pushed into the dark, big uppercase title like the home acts */
+.site-v2 .about-page-hero {
+    min-height: clamp(420px, 64vh, 660px);
+    padding-top: 0;
+    align-items: flex-end;
+    background-color: var(--ink) !important;
+    color: var(--paper);
+}
+
+.site-v2 .about-page-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+        radial-gradient(ellipse at 50% 125%, rgba(0, 83, 83, 0.5), transparent 60%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.78) 55%, #000 100%);
+}
+
+.site-v2 .about-page-hero-overlay { display: none; }
+
+.site-v2 .about-page-hero-content {
+    z-index: 1;
+    padding-top: 140px;
+    padding-bottom: clamp(48px, 9vh, 100px);
+}
+
+.site-v2 .about-page-kicker {
+    margin-bottom: 18px;
+    font-family: var(--text);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    color: var(--fog);
+}
+
+.site-v2 .about-page-hero h1 {
+    max-width: 20ch;
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 5.2vw, 5.4rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--paper);
+}
+
+.site-v2 .about-breadcrumb,
+.site-v2 .about-breadcrumb a { color: var(--fog); }
+.site-v2 .about-breadcrumb span[aria-hidden="true"] { color: var(--mint); }
+
+/* Teal-panel sections become black with the home page's low teal glow */
+.site-v2 :is(.about-story-track, .why-choice, .contact-orbit-track, .career-journey, .career-roles,
+    .lab-meet, .service-detail-advantages, .service-detail-features) {
+    background-color: var(--ink) !important;
+    background-image: radial-gradient(ellipse at 50% 120%, rgba(0, 83, 83, 0.35), transparent 60%) !important;
+}
+
+/* Light sections become dark */
+.site-v2 :is(.guides, .services-page-list, .contact-form-section, .contact-map-section, .career-intro,
+    .career-benefits, .career-cta, .journal-feed, .privacy-intro, .privacy-body, .privacy-cta, .lab-open,
+    .lab-path, .lab-cta, .service-detail-intro, .service-card-highlights, .production-workflow,
+    .service-detail-cta, .error-page, .about-cta) {
+    background-color: var(--ink) !important;
+    background-image: none !important;
+    color: var(--paper);
+}
+
+.site-v2 :is(.guides, .services-page-list, .contact-form-section, .contact-map-section, .career-intro,
+    .career-benefits, .career-cta, .journal-feed, .privacy-intro, .privacy-body, .privacy-cta, .lab-open,
+    .lab-path, .lab-cta, .service-detail-intro, .service-card-highlights, .production-workflow,
+    .service-detail-cta, .error-page, .about-cta) :is(h1, h2, h3, h4, h5, h6, strong, b, dt, legend, th) {
+    color: var(--paper) !important;
+}
+
+.site-v2 :is(.guides, .services-page-list, .contact-form-section, .contact-map-section, .career-intro,
+    .career-benefits, .career-cta, .journal-feed, .privacy-intro, .privacy-body, .privacy-cta, .lab-open,
+    .lab-path, .lab-cta, .service-detail-intro, .service-card-highlights, .production-workflow,
+    .service-detail-cta, .error-page, .about-cta) :is(p, li, dd, small, label, address, time, figcaption, blockquote, td, span) {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+/* Accent words in headings read as "connected" mint, like the home page */
+.site-v2:not(.home-v2) main :is(h1, h2, h3) :is(em, i, .accent) { color: var(--mint) !important; }
+
+/* Cards and panels inside the darkened sections: dark glass */
+.site-v2 :is(.guides-card, .service-card-highlights article, .career-benefit-card, .lab-path-card,
+    .contact-form, .privacy-toc, .journal-search, .contact-map-frame, .services-page-list article,
+    .journal-card, .career-intro article) {
+    background: rgba(255, 255, 255, 0.045) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: none !important;
+    color: var(--paper);
+}
+
+.site-v2 :is(.guides-card, .lab-path-card, .service-card-highlights article)::before,
+.site-v2 :is(.guides-card, .lab-path-card, .service-card-highlights article)::after { opacity: 0.15; }
+
+/* Form fields */
+.site-v2:not(.home-v2) main :is(input, textarea, select) {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    color: var(--paper) !important;
+}
+.site-v2:not(.home-v2) main :is(input, textarea)::placeholder { color: rgba(255, 255, 255, 0.45); }
+
+/* Buttons that were white on cream become mint on black */
+.site-v2 :is(.contact-form-section, .contact-map-section, .career-cta, .privacy-cta, .lab-cta,
+    .service-detail-cta, .error-page, .about-cta) :is(a.btn, a[class*="btn"], a[class*="cta"], a[class*="primary"], .final-cta-primary, button[type="submit"]),
+.site-v2 .contact-form-section a,
+.site-v2 .contact-map-section a {
+    background: var(--mint) !important;
+    border-color: var(--mint) !important;
+    color: #00211e !important;
+}
+.site-v2 .contact-form-section a *,
+.site-v2 .contact-map-section a *,
+.site-v2 .contact-form button[type="submit"] * { color: #00211e !important; }
+
+/* Teal links and accents that disappear on black */
+.site-v2 :is(.career-text-link, .journal-page-link, .lab-open-ghost, .about-cta p, .privacy-intro a,
+    .about-page-kicker + h1 em) { color: var(--mint) !important; }
+.site-v2 .journal-feed a { color: var(--paper); }
+.site-v2 .journal-feed a:hover { color: var(--mint); }
+
+/* Small light chips (step numbers, arrow circles, initials) keep dark text */
+.site-v2 .production-workflow span,
+.site-v2 .career-cta a span,
+.site-v2 .service-detail-cta a span,
+.site-v2 .privacy-cta a span,
+.site-v2 .contact-map-section address,
+.site-v2 .contact-map-section address * { color: #0b1b17 !important; }
+.site-v2 .contact-form-section a span[aria-hidden="true"] { color: #ffffff !important; }
+.site-v2 .privacy-body a { color: var(--mint); }
+.site-v2 .privacy-mini-scene span { color: #0b1b17 !important; }
+.site-v2 .privacy-panel-index { color: #ffffff !important; }
+
+/* Privacy panels, principle and contact cards: dark glass instead of the pale gradient */
+.site-v2 :is(.privacy-panel, .privacy-principle-card, .privacy-contact-card, .privacy-note) {
+    background: rgba(255, 255, 255, 0.045) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: none !important;
+}
+
+/* 6 · Text spotlight (js/spotlight.js) ------------------------- */
+@property --spot-r {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+
+.spot-text {
+    --spot-r: 0px;
+    -webkit-text-fill-color: transparent;
+    background-image: radial-gradient(circle var(--spot-r) at var(--mx, -9999px) var(--my, -9999px), var(--spot-hi) 97%, var(--spot-base) 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    transition: --spot-r 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.spot-text.is-spot { --spot-r: var(--spot-max, 60px); }
+
+/* display-size text: hollow inside the circle, solid outside */
+.spot-text--hollow {
+    -webkit-text-stroke: 1.5px var(--spot-base);
+    background-image: radial-gradient(circle var(--spot-r) at var(--mx, -9999px) var(--my, -9999px), transparent 97%, var(--spot-base) 100%) !important;
+}
+
+/* Footer side words travel on scroll (footer.php); keep them from blocking the links they pass over */
+.bb-footer-vertical {
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+    will-change: transform;
+}
+
+/* Footer wordmark under the cursor: keep the wordmark's own stroke weight */
+.bb-wordmark-letter.spot-text {
+    -webkit-text-stroke-width: max(1.5px, 0.012em);
+    /* line-height is 1, so descenders (p, g) hang outside the box and the clipped
+       background would miss them: grow the box without moving the glyph */
+    padding: 0.3em 0;
+    margin-top: -0.3em;
+}
+.bb-wordmark-letter.spot-text--hollow { -webkit-text-stroke-color: var(--spot-base); }
+/* before the intro the letters are outlines: fill them inside the circle instead */
+.bb-wordmark-letter.spot-text--fill {
+    background-image: radial-gradient(circle var(--spot-r) at var(--mx, -9999px) var(--my, -9999px), var(--spot-hi) 97%, transparent 100%) !important;
+}
+
+/* ------------------------------------------------------------
+   Cookie & privacy notice (includes/footer.php)
+   ------------------------------------------------------------ */
+.bb-cookie {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(16px, 4vw, 60px);
+    padding: 16px clamp(20px, 8vw, 210px);
+    background: #ffffff;
+    color: #3a3a3a;
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.18);
+    font-family: var(--text, 'Work Sans', sans-serif);
+    transform: translateY(110%);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bb-cookie.is-in { transform: none; }
+.bb-cookie[hidden] { display: none; }
+.bb-cookie p {
+    margin: 0;
+    max-width: 1320px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+.bb-cookie a {
+    color: #000000;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.bb-cookie-ok {
+    flex: 0 0 auto;
+    padding: 12px 26px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--coral, #ff6b4a);
+    color: #ffffff;
+    font: 700 0.95rem var(--text, 'Work Sans', sans-serif);
+    cursor: pointer;
+    transition: filter 0.2s ease;
+}
+.bb-cookie-ok:hover { filter: brightness(1.08); }
+.bb-cookie-ok:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+@media (max-width: 640px) {
+    .bb-cookie { flex-direction: column; align-items: stretch; padding: 16px 20px 20px; }
+    .bb-cookie-ok { width: 100%; }
+}
+
+/* Footer: no side words any more. The name reads once, in a straight line: the wordmark
+   sits right under the statement and fills the space the link columns used to take. */
+.site-v2 .bb-footer-body {
+    grid-template-columns: minmax(0, 1fr);
+    padding: clamp(48px, 7vw, 96px) clamp(20px, 6vw, 96px) clamp(16px, 2vw, 28px);
+}
+.site-v2 .bb-footer-main { gap: 0; }
+
+/* ------------------------------------------------------------
+   Sidebar: only the link under the cursor lights up and zooms; the others stay faded.
+   Its letters roll like the clock digits (letters built by header.php).
+   ------------------------------------------------------------ */
+.nl-in > span:first-child { display: none; }   /* the rolling copy is only used on desktop */
+@media (min-width: 901px) {
+    .site-v2 .main-nav,
+    .site-v2 .main-nav:hover,
+    .site-v2 .main-nav:focus-within { opacity: 1; }
+
+    .site-v2 .nav-link,
+    .site-v2 .nav-link.active {
+        display: inline-block;
+        color: rgba(255, 255, 255, 0.32);
+        transform-origin: 100% 50%;
+        transition: color 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .site-v2 .nav-link.active { color: rgba(255, 255, 255, 0.55); }
+    .site-v2 .nav-link:hover,
+    .site-v2 .nav-link:focus-visible {
+        color: #ffffff;
+        transform: scale(1.32);
+    }
+    .site-v2 .site-header.on-light .nav-link { color: rgba(0, 0, 0, 0.3); }
+    .site-v2 .site-header.on-light .nav-link.active { color: rgba(0, 0, 0, 0.5); }
+    .site-v2 .site-header.on-light .nav-link:hover,
+    .site-v2 .site-header.on-light .nav-link:focus-visible { color: #000000; }
+    /* a little more room, so a zoomed link does not touch its neighbours */
+    .site-v2 .nav-list > .nav-item { padding: 2px 0; }
+
+    .nl {
+        display: inline-block;
+        height: 1.3em;
+        overflow: hidden;
+        vertical-align: top;
+        line-height: 1.3em;
+    }
+    .nl-in {
+        display: block;
+        transform: translateY(-50%);
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        transition-delay: calc(var(--d, 0) * 18ms);
+    }
+    .nl-in > span,
+    .nl-in > span:first-child { display: block; height: 1.3em; }
+    .nav-link:hover .nl-in,
+    .nav-link:focus-visible .nl-in { transform: translateY(0); }
+}
+@media (min-width: 901px) and (prefers-reduced-motion: reduce) {
+    .nl-in { transition: none; }
+    .site-v2 .nav-link { transition: color 0.2s ease; }
+    .site-v2 .nav-link:hover, .site-v2 .nav-link:focus-visible { transform: none; }
+}
+
+/* Sidebar: four compact rows that fit inside the black header bar (84px) without growing it.
+   Dropdowns still open below on hover. */
+@media (min-width: 901px) {
+    /* starts level with the logo, with clear space above (no full-width bar any more) */
+    .site-v2 .main-nav { margin-top: -4px; padding-top: 6px; padding-bottom: 4px; }
+    /* every row the same height: links as flex items, so no stray line box adds a gap */
+    .site-v2 .nav-list > .nav-item { display: flex; flex-direction: column; align-items: flex-end; padding: 1.5px 0; }
+    .site-v2 .nav-link,
+    .site-v2 .nav-link.active { padding: 0; line-height: 1.45; }
+    .site-v2 .has-submenu .services-submenu { margin-top: 0; }
+}
+
+/* Header: black only behind the logo (not a full-width bar). Same on every page.
+   The menu sits on the page with its soft text shadow. */
+.site-v2 .site-header::before { display: none; }
+.site-v2 .site-header .logo {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    /* a compact box around the logo only (not a tab hanging from the top edge) */
+    padding: 10px 14px;
+    margin: -10px -14px;
+    border-radius: 12px;
+    /* frosted glass: the page shows through, blurred and darkened */
+    /* solid, in the colour of the section behind (set by header.php), so it blends in and covers text */
+    background: var(--logo-bg, #000000);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    transition: none;
+}
+
+/* Side menu: a clear gap from the right edge of the screen */
+@media (min-width: 901px) {
+    .site-v2 .main-nav { margin-right: clamp(16px, 2.2vw, 36px); }
+}
+
+/* When the colour behind is light, the logo turns black */
+.site-v2 .site-header.on-light .logo-img { filter: none; }
+.site-v2 .site-header.logo-on-light .logo-img { filter: invert(1); }
+.site-v2 .site-header.logo-on-light .logo { border-color: rgba(0, 0, 0, 0.1); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); }
+
+/* the logo box changes colour instantly with the section behind it */
+.site-v2 .site-header .logo-img { transition: none; }
+
+/* Side menu folds into three lines; pointing at them (or keyboard focus) opens the full menu */
+.nav-lines { display: none; }
+@media (min-width: 901px) {
+    .site-v2 .nav-lines {
+        position: absolute;
+        top: 8px;
+        right: 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 6px;
+        padding: 6px 0;
+        cursor: pointer;
+        transition: opacity 0.25s ease;
+    }
+    .site-v2 .nav-lines i {
+        display: block;
+        width: 26px;
+        height: 2px;
+        border-radius: 2px;
+        background: #ffffff;
+        box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+    }
+    .site-v2 .nav-lines i:nth-child(2) { width: 20px; }
+    .site-v2 .nav-lines i:nth-child(3) { width: 14px; }
+    .site-v2 .site-header.on-light .nav-lines i { background: #000000; box-shadow: none; }
+
+    /* folded: only the three lines take space and react to the cursor */
+    .site-v2 .main-nav { min-width: 40px; min-height: 40px; }
+    .site-v2 .main-nav .nav-list {
+        max-height: 0;
+        overflow: hidden;
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(0);
+        transition: opacity 0.22s ease 0.15s, transform 0.22s ease 0.15s, visibility 0s linear 0.37s, max-height 0s linear 0.37s;
+    }
+    .site-v2 .main-nav .nav-string { opacity: 0; transition: opacity 0.22s ease; }
+
+    /* open */
+    .site-v2 .main-nav:hover .nav-list,
+    .site-v2 .main-nav:focus-within .nav-list {
+        max-height: 600px;
+        overflow: visible;
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+        transition: opacity 0.22s ease 0s, transform 0.22s ease 0s, visibility 0s linear 0s, max-height 0s linear 0s;
+    }
+    .site-v2 .main-nav:hover .nav-string,
+    .site-v2 .main-nav:focus-within .nav-string { opacity: 1; }
+    .site-v2 .main-nav:hover .nav-lines,
+    .site-v2 .main-nav:focus-within .nav-lines { opacity: 0; pointer-events: none; }
+}
+@media (min-width: 901px) {
+    /* while open, keep hover room below the links so moving down never exits .main-nav early */
+    .site-v2 .main-nav:hover,
+    .site-v2 .main-nav:focus-within { padding-bottom: 48px; padding-left: 40px; }
+}
+
+/* Footer menu: the sidebar links spread out under the wordmark, revealed once it has assembled */
+.bb-footer-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: clamp(20px, 4vw, 64px);
+    padding: clamp(22px, 3vw, 40px) clamp(20px, 6vw, 96px) clamp(28px, 3.5vw, 48px);
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bb-footer-nav-group { display: flex; flex-direction: column; gap: 10px; }
+.bb-footer-nav-main {
+    font-family: var(--text, 'Work Sans', sans-serif);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-decoration: none;
+}
+.bb-footer-nav-sub {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+}
+.bb-footer-nav a:hover,
+.bb-footer-nav a:focus-visible { color: var(--mint, #2dd4bf); }
+@media (max-width: 700px) {
+    .bb-footer-nav { flex-wrap: wrap; justify-content: flex-start; row-gap: 22px; }
+    .bb-footer-nav-group { flex: 1 1 40%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .bb-footer-nav { opacity: 1; transform: none; transition: none; }
+}
+
+/* Footer: no statement block any more; a little room above the wordmark */
+.site-v2 .bb-footer { padding-top: clamp(36px, 5vw, 72px); }
+
+/* Side menu docks into the footer: it slides down out of the top right and fades, while the
+   footer menu groups arrive from the top right, one after another */
+@media (min-width: 901px) {
+    .site-v2 .site-header .main-nav {
+        transition: opacity 0.55s ease, transform 0.75s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    body.nav-docked .site-header .main-nav {
+        opacity: 0;
+        transform: translate(-8vw, 55vh) scale(0.9);
+        pointer-events: none;
+    }
+}
+.bb-footer-nav { opacity: 1; transform: none; }
+.bb-footer-nav-group {
+    opacity: 0;
+    transform: translate(18vw, -45vh);
+    transition: opacity 0.5s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.nav-docked .bb-footer-nav-group { opacity: 1; transform: none; }
+body.nav-docked .bb-footer-nav-group:nth-child(1) { transition-delay: 0.15s; }
+body.nav-docked .bb-footer-nav-group:nth-child(2) { transition-delay: 0.25s; }
+body.nav-docked .bb-footer-nav-group:nth-child(3) { transition-delay: 0.35s; }
+body.nav-docked .bb-footer-nav-group:nth-child(4) { transition-delay: 0.45s; }
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+    .bb-footer-nav-group { opacity: 1; transform: none; transition: none; }
+}
+
+/* ------------------------------------------------------------
+   Services page: "Our capabilities" — two columns of text cards (services.php)
+   Work Sans throughout; animations follow the home page (rise in, word wipe, cursor glow)
+   ------------------------------------------------------------ */
+.site-v2 .caps { padding: clamp(80px, 12vh, 140px) 0; background: #000000; }
+.caps-head { margin-bottom: clamp(40px, 7vh, 72px); }
+.caps-label {
+    margin: 0 0 18px !important;
+    font-family: var(--text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--mint);
+}
+.caps-title {
+    margin: 0 !important;
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 5.6vw, 5.6rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+.caps-title > span {
+    display: block;
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-0.2em);
+    transition: clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.caps-title > span.is-mint { color: var(--mint); transition-delay: 0.12s; }
+.caps-head.is-in .caps-title > span { clip-path: inset(-0.2em -0.5em -0.2em -0.2em); transform: none; }
+
+.caps-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 28px);
+}
+
+.cap-card {
+    --gx: 50%;
+    --gy: 50%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: clamp(300px, 38vh, 380px);
+    padding: clamp(26px, 3vw, 44px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 22px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+    color: #ffffff;
+    text-decoration: none;
+    overflow: hidden;
+    isolation: isolate;
+    opacity: 0;
+    transform: translateY(48px);
+    transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+    transition-delay: calc(var(--i, 0) * 0.12s), calc(var(--i, 0) * 0.12s), 0s;
+}
+/* the glow that follows the cursor */
+.cap-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(420px circle at var(--gx) var(--gy), rgba(45, 212, 191, 0.16), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+.cap-card.is-in { opacity: 1; transform: none; }
+.cap-card:hover,
+.cap-card:focus-visible { border-color: rgba(45, 212, 191, 0.55); }
+.cap-card:hover::before,
+.cap-card:focus-visible::before { opacity: 1; }
+.cap-card:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+
+.cap-num {
+    font-family: var(--text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--mint);
+}
+.cap-title {
+    margin: 0 !important;
+    font-family: var(--display);
+    font-size: clamp(1.6rem, 2.6vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+.cap-title > span {
+    display: inline-block;
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-0.2em);
+    transition: clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+.cap-card.is-in .cap-title > span { clip-path: inset(-0.2em -0.5em -0.2em -0.2em); transform: none; }
+.cap-desc {
+    margin: 0 !important;
+    max-width: 52ch;
+    font-family: var(--text);
+    font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.72);
+}
+.cap-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.cap-tags li {
+    padding: 5px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    font-family: var(--text);
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+.cap-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: var(--text);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+}
+.cap-arrow {
+    font-size: 1.2rem;
+    letter-spacing: 0;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+}
+.cap-card:hover .cap-foot { color: #ffffff; }
+.cap-card:hover .cap-arrow { transform: translateX(8px); color: var(--mint); }
+
+@media (max-width: 760px) {
+    .caps-grid { grid-template-columns: 1fr; }
+    .cap-card { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cap-card, .cap-title > span, .caps-title > span { transition: none; opacity: 1; transform: none; clip-path: none; }
+}
+/* the older inner-page theme greys headings in this section: keep the capability headings white */
+.site-v2 .caps .caps-title,
+.site-v2 .caps .cap-title { color: #ffffff !important; -webkit-text-fill-color: #ffffff; }
+.site-v2 .caps .caps-title > span.is-mint { color: var(--mint) !important; -webkit-text-fill-color: var(--mint); }
+.site-v2 .caps .caps-title > span,
+.site-v2 .caps .cap-title > span { color: #ffffff !important; -webkit-text-fill-color: #ffffff; }
+.site-v2 .caps .caps-title > span.is-mint { color: var(--mint) !important; -webkit-text-fill-color: var(--mint); }
+
+/* Capability cards: an animated line illustration sits softly in each card's background and
+   comes forward on hover (services.php cap_art) */
+.cap-art {
+    position: absolute;
+    top: 50%;
+    right: clamp(-10px, 1vw, 24px);
+    z-index: -1;
+    width: clamp(150px, 15vw, 230px);
+    aspect-ratio: 1;
+    transform: translateY(-50%) scale(0.96);
+    opacity: 0.2;
+    pointer-events: none;
+    transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cap-art svg { width: 100%; height: 100%; overflow: visible; }
+.cap-art svg * {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.85);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+.cap-art .is-mint { stroke: var(--mint); }
+.cap-art .is-fill { fill: rgba(255, 255, 255, 0.85); stroke: none; }
+.cap-art .is-fill.is-mint { fill: var(--mint); }
+.cap-art .is-dash { stroke-dasharray: 4 7; stroke-opacity: 0.6; }
+.cap-art .is-teeth { stroke-width: 12; stroke-dasharray: 9 7; }
+.cap-card:hover .cap-art,
+.cap-card:focus-visible .cap-art { opacity: 0.95; transform: translateY(-50%) scale(1.06); }
+/* a stronger background on hover */
+.cap-card:hover,
+.cap-card:focus-visible {
+    background: linear-gradient(160deg, rgba(45, 212, 191, 0.09), rgba(255, 255, 255, 0.015) 60%);
+}
+
+/* the motions */
+.cap-art .a-grow { transform-origin: bottom; animation: capGrow 2.6s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+@keyframes capGrow { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
+.cap-art .a-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: capDraw 3.2s ease-in-out infinite; }
+@keyframes capDraw { 0% { stroke-dashoffset: 1; } 55%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+.cap-art .a-blink { animation: capBlink 2.2s steps(1) infinite; animation-delay: var(--d, 0s); }
+@keyframes capBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+.cap-art .a-type { transform-origin: left; animation: capType 3s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes capType { 0% { transform: scaleX(0); } 40%, 85% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+.cap-art .a-flow { stroke-dasharray: 5 8; animation: capFlow 1.4s linear infinite; }
+@keyframes capFlow { to { stroke-dashoffset: -26; } }
+.cap-art .a-pulse { animation: capPulse 1.8s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes capPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+.cap-art .a-spin { transform-box: view-box; transform-origin: 100px 100px; animation: capSpin 14s linear infinite; }
+.cap-art--factory .a-spin { transform-origin: 78px 96px; animation-duration: 6s; }
+.cap-art .a-spin-rev { transform-box: view-box; transform-origin: 138px 132px; animation: capSpin 4.2s linear infinite reverse; }
+@keyframes capSpin { to { transform: rotate(360deg); } }
+.cap-art .a-drop { animation: capDrop 2.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+@keyframes capDrop { 0% { transform: translateY(-60px); opacity: 0; } 30% { opacity: 1; } 55%, 85% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
+.cap-art .a-pop { animation: capPop 2.8s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes capPop { 0%, 100% { transform: scale(0.85); opacity: 0.35; } 30%, 60% { transform: scale(1); opacity: 1; } }
+.cap-art .a-swing { transform-box: view-box; transform-origin: 100px 140px; animation: capSwing 2.4s ease-in-out infinite; }
+@keyframes capSwing { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+.cap-art .a-twinkle { animation: capTwinkle 1.8s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes capTwinkle { 0%, 100% { transform: scale(0.6); opacity: 0.3; } 50% { transform: scale(1.15); opacity: 1; } }
+
+@media (max-width: 760px) {
+    .cap-art { width: 140px; top: 28px; right: 16px; transform: none; opacity: 0.16; }
+    .cap-card:hover .cap-art { transform: scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cap-art svg * { animation: none !important; }
+}
+
+/* illustration in the top-right corner, beside the number and title (never over the text) */
+.cap-art {
+    top: clamp(20px, 2.4vw, 34px);
+    right: clamp(20px, 2.4vw, 34px);
+    width: clamp(104px, 9.5vw, 148px);
+    transform: none;
+    opacity: 0.4;
+}
+.cap-card:hover .cap-art,
+.cap-card:focus-visible .cap-art { opacity: 1; transform: scale(1.08); }
+.cap-card .cap-title { padding-right: clamp(110px, 10.5vw, 160px); }
+@media (max-width: 760px) {
+    .cap-art { width: 92px; top: 20px; right: 18px; opacity: 0.4; }
+    .cap-card .cap-title { padding-right: 96px; }
+}
+
+/* Capability cards: a clearly visible hover background.
+   A teal glow follows the cursor, and a dotted grid lights up around it; the card lifts a little. */
+.cap-card::before {
+    background: radial-gradient(520px circle at var(--gx) var(--gy), rgba(45, 212, 191, 0.3), rgba(45, 212, 191, 0.08) 40%, transparent 70%);
+}
+.cap-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image: radial-gradient(rgba(45, 212, 191, 0.55) 1.2px, transparent 1.6px);
+    background-size: 18px 18px;
+    -webkit-mask-image: radial-gradient(260px circle at var(--gx) var(--gy), #000 0%, transparent 75%);
+    mask-image: radial-gradient(260px circle at var(--gx) var(--gy), #000 0%, transparent 75%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+.cap-card:hover::after,
+.cap-card:focus-visible::after { opacity: 1; }
+.cap-card.is-in:hover,
+.cap-card.is-in:focus-visible {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(45, 212, 191, 0.25);
+    transition: opacity 0.7s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.4s ease;
+    transition-delay: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+    .cap-card.is-in:hover { transform: none; }
+}
+
+/* Capability cards: no coloured hover background. Instead the title goes outline-only under the
+   cursor (js/spotlight.js, like the page heading); the lift, border, illustration and arrow stay. */
+.cap-card::before,
+.cap-card::after { display: none; }
+.cap-card:hover,
+.cap-card:focus-visible { background: linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01)); }
+.cap-card.is-in:hover,
+.cap-card.is-in:focus-visible { box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+/* let the outline effect show through the title's inner span */
+.site-v2 .caps .cap-title.spot-text > span { color: transparent !important; -webkit-text-fill-color: transparent !important; }
+
+/* Capability cards: the illustration takes its own column beside the number and title, so the
+   description, tags and footer always start below it (no overlap with text) */
+.cap-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: clamp(16px, 2vw, 28px);
+    row-gap: 16px;
+}
+.cap-card .cap-art {
+    position: relative;
+    top: auto;
+    right: auto;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+    width: clamp(96px, 8.5vw, 132px);
+    z-index: 0;
+    transform: none;
+}
+.cap-card:hover .cap-art,
+.cap-card:focus-visible .cap-art { transform: scale(1.06); }
+.cap-card .cap-num { grid-column: 1; grid-row: 1; }
+.cap-card .cap-title { grid-column: 1; grid-row: 2; padding-right: 0; align-self: start; }
+.cap-card .cap-desc { grid-column: 1 / -1; grid-row: 3; }
+.cap-card .cap-tags { grid-column: 1 / -1; grid-row: 4; }
+.cap-card .cap-foot { grid-column: 1 / -1; grid-row: 5; align-self: end; }
+@media (max-width: 760px) {
+    .cap-card .cap-art { width: 84px; }
+    .cap-card .cap-title { padding-right: 0; }
+}
+
+/* factory: two meshing gears, turning against each other at their tooth ratio (12 : 8) */
+.cap-art .a-gear-a { transform-box: view-box; transform-origin: 80px 96px; animation: capSpin 9s linear infinite; }
+.cap-art .a-gear-b { transform-box: view-box; transform-origin: 133px 137px; animation: capSpin 6s linear infinite reverse; }
+.cap-art--factory path { stroke-width: 2.6; }
+
+/* ------------------------------------------------------------
+   Services page showcase (services.php #svcShow): pinned, one service at a time
+   ------------------------------------------------------------ */
+.svc-show { display: none; }
+@media (min-width: 901px) {
+    /* desktop: the showcase replaces the card grid */
+    .caps .caps-grid { display: none; }
+    .site-v2 .caps { padding-bottom: 0; }
+    .caps-head { margin-bottom: 0; }
+
+    .svc-show {
+        display: block;
+        position: relative;
+        height: calc(var(--n, 12) * 75vh + 100vh);
+        margin-top: clamp(24px, 4vh, 48px);
+    }
+    .svc-stage {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        height: 100svh;
+        display: grid;
+        grid-template-columns: clamp(200px, 18vw, 270px) minmax(0, 1fr);
+        gap: clamp(28px, 4vw, 72px);
+        padding: clamp(100px, 13vh, 130px) var(--pad-x) clamp(48px, 8vh, 80px);
+        overflow: hidden;
+    }
+
+    /* left: every service, the current one lit */
+    .svc-index {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 2px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border-left: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .svc-index button {
+        display: flex;
+        gap: 12px;
+        width: 100%;
+        padding: 6px 0 6px 18px;
+        border: 0;
+        background: none;
+        color: rgba(255, 255, 255, 0.36);
+        font: 500 0.82rem var(--text);
+        letter-spacing: 0.04em;
+        text-align: left;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.3s ease, padding 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .svc-index button span { font-weight: 700; color: rgba(255, 255, 255, 0.28); transition: color 0.3s ease; }
+    .svc-index button::before {
+        content: '';
+        position: absolute;
+        left: -1px;
+        top: 4px;
+        bottom: 4px;
+        width: 2px;
+        background: var(--mint);
+        transform: scaleY(0);
+        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .svc-index button:hover { color: rgba(255, 255, 255, 0.75); }
+    .svc-index button.is-on { color: #ffffff; padding-left: 26px; }
+    .svc-index button.is-on span { color: var(--mint); }
+    .svc-index button.is-on::before { transform: none; }
+    .svc-index button:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+
+    /* right: the stage */
+    .svc-slides { position: relative; }
+    .svc-slide {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        align-items: center;
+        gap: clamp(24px, 4vw, 64px);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(60px);
+        transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.7s;
+    }
+    .svc-slide.is-past { transform: translateY(-60px); }
+    .svc-slide.is-active {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition: opacity 0.6s ease 0.1s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
+    }
+
+    .svc-count {
+        margin: 0 0 14px !important;
+        font: 800 clamp(1.4rem, 2vw, 2rem) var(--display);
+        color: var(--mint);
+        letter-spacing: 0.02em;
+    }
+    .svc-count span { color: rgba(255, 255, 255, 0.3); }
+    .site-v2 .svc-title {
+        margin: 0 !important;
+        font-family: var(--display);
+        font-size: clamp(2.6rem, 5.4vw, 5.6rem);
+        font-weight: 800;
+        line-height: 0.92;
+        letter-spacing: -0.035em;
+        text-transform: uppercase;
+        color: #ffffff !important;
+    }
+    .site-v2 .svc-title > span {
+        display: inline-block;
+        color: #ffffff !important;
+        clip-path: inset(0 100% 0 0);
+        transform: translateX(-0.15em);
+        transition: clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+    }
+    .svc-slide.is-active .svc-title > span { clip-path: inset(-0.2em -0.5em -0.2em -0.2em); transform: none; }
+    .site-v2 .svc-title.spot-text > span { color: transparent !important; -webkit-text-fill-color: transparent !important; }
+    .svc-desc {
+        max-width: 54ch;
+        margin: clamp(18px, 3vh, 28px) 0 0 !important;
+        font: 400 clamp(1rem, 1.25vw, 1.2rem)/1.6 var(--text);
+        color: rgba(255, 255, 255, 0.72);
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.6s ease 0.35s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+    }
+    .svc-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 22px 0 0;
+        padding: 0;
+        list-style: none;
+    }
+    .svc-tags li {
+        padding: 7px 14px;
+        border: 1px solid rgba(45, 212, 191, 0.4);
+        border-radius: 999px;
+        font: 500 0.85rem var(--text);
+        color: #d8fbf5;
+        opacity: 0;
+        transform: translateY(12px) scale(0.92);
+        transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        transition-delay: calc(0.5s + var(--t, 0) * 0.1s);
+    }
+    .svc-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: clamp(24px, 4vh, 36px);
+        padding: 14px 26px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 999px;
+        color: #ffffff;
+        font: 700 0.85rem var(--text);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+        opacity: 0;
+        transition: opacity 0.5s ease 0.75s, background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+    .svc-cta span { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    .svc-cta:hover, .svc-cta:focus-visible { background: var(--mint); border-color: var(--mint); color: #001a17; }
+    .svc-cta:hover span { transform: translateX(6px); }
+    .svc-slide.is-active .svc-desc,
+    .svc-slide.is-active .svc-tags li,
+    .svc-slide.is-active .svc-cta { opacity: 1; transform: none; }
+
+    /* the big illustration, inside a slowly turning ring */
+    .svc-art {
+        position: relative;
+        justify-self: center;
+        width: min(32vw, 54vh, 440px);
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        transform: scale(0.8) rotate(-8deg);
+        transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+    }
+    .svc-slide.is-active .svc-art { transform: none; }
+    .svc-ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 1px dashed rgba(45, 212, 191, 0.35);
+        background: radial-gradient(circle, rgba(45, 212, 191, 0.12), transparent 65%);
+        animation: capSpin 40s linear infinite;
+    }
+    .svc-ring::after {
+        content: '';
+        position: absolute;
+        top: -5px;
+        left: 50%;
+        width: 10px;
+        height: 10px;
+        margin-left: -5px;
+        border-radius: 50%;
+        background: var(--mint);
+        box-shadow: 0 0 14px var(--mint);
+    }
+    .svc-art .cap-art {
+        position: relative;
+        top: auto;
+        right: auto;
+        width: 62%;
+        opacity: 1;
+        transform: none;
+        z-index: 1;
+    }
+    .svc-art .cap-art svg * { stroke-width: 2.4; }
+
+    /* progress line along the bottom */
+    .svc-progress {
+        position: absolute;
+        left: var(--pad-x);
+        right: var(--pad-x);
+        bottom: clamp(20px, 4vh, 36px);
+        height: 2px;
+        background: rgba(255, 255, 255, 0.1);
+    }
+    .svc-progress span {
+        display: block;
+        height: 100%;
+        background: var(--mint);
+        transform-origin: left;
+        transform: scaleX(0);
+    }
+}
+@media (min-width: 901px) and (prefers-reduced-motion: reduce) {
+    .svc-slide, .svc-title > span, .svc-desc, .svc-tags li, .svc-cta, .svc-art { transition: none !important; }
+    .svc-ring { animation: none; }
+}
+/* the capabilities section must not hide overflow, or the showcase cannot pin */
+.site-v2 .caps { overflow: visible; overflow-x: clip; }
+/* the older theme styles every article in this section as a framed card: not the showcase slides */
+.site-v2 .caps .svc-slide { background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.site-v2 .caps .svc-count { color: var(--mint) !important; }
+.site-v2 .caps .svc-count span { color: rgba(255, 255, 255, 0.3) !important; }
+.site-v2 .caps .svc-desc { color: rgba(255, 255, 255, 0.72) !important; }
+/* the three-line menu sits near the right edge, mirroring the logo on the left */
+@media (min-width: 901px) {
+    .site-v2 .main-nav { margin-right: -22px; }
+}
+/* dropdowns are as wide as their own text, right-aligned under their heading, so a longer
+   item ("CASE FILES" under "THE DOMAINS") is never clipped */
+@media (min-width: 901px) {
+    .site-v2 .has-submenu .services-submenu { width: max-content; min-width: 100%; align-self: flex-end; margin-left: auto; }
+}
+
+/* Header menu: no hover animation at all (no letter roll, no zoom); the link just turns white */
+@media (min-width: 901px) {
+    .site-v2 .nav-link,
+    .site-v2 .nav-link.active,
+    .site-v2 .nav-link:hover,
+    .site-v2 .nav-link:focus-visible { transform: none !important; transition: none !important; }
+    .site-v2 .services-submenu a { transition: none !important; }
+}
+
+/* Open side menu: a frosted backdrop so the links read clearly over busy content */
+@media (min-width: 901px) {
+    .site-v2 .site-header .main-nav {
+        border-radius: 16px;
+        transition: background 0.25s ease, -webkit-backdrop-filter 0.25s ease, backdrop-filter 0.25s ease, box-shadow 0.25s ease;
+    }
+    .site-v2 .site-header .main-nav:hover,
+    .site-v2 .site-header .main-nav:focus-within {
+        /* solid, in the colour of the section behind (header.php sets --section-bg): it covers
+           anything under the links but its edges blend into the page; no outline, no shadow */
+        background: var(--section-bg, #000000);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        box-shadow: none;
+    }
+    .site-v2 .site-header.on-light .main-nav:hover,
+    .site-v2 .site-header.on-light .main-nav:focus-within { background: var(--section-bg, #ffffff); }
+}
+
+/* Open side menu: the fill fades out at its left and bottom edges, so there is no visible box edge
+   even over gradients; the links stay on the solid part */
+@media (min-width: 901px) {
+    .site-v2 .site-header .main-nav:hover,
+    .site-v2 .site-header .main-nav:focus-within { background: transparent; }
+    .site-v2 .site-header .main-nav { isolation: isolate; }
+    .site-v2 .site-header .main-nav::before {
+        content: '';
+        position: absolute;
+        inset: -24px -24px 0 0;
+        z-index: -1;
+        background: var(--section-bg, #000000);
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 44px), linear-gradient(to top, transparent 0, #000 40px);
+        -webkit-mask-composite: source-in;
+        mask-image: linear-gradient(to right, transparent 0, #000 44px), linear-gradient(to top, transparent 0, #000 40px);
+        mask-composite: intersect;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+    }
+    .site-v2 .site-header .main-nav:hover::before,
+    .site-v2 .site-header .main-nav:focus-within::before { opacity: 1; }
+}
+@media (min-width: 901px) {
+    /* more solid room left of the links while open, so the fade sits well away from the text */
+    .site-v2 .site-header .main-nav:hover,
+    .site-v2 .site-header .main-nav:focus-within { padding-left: 96px; }
+}
+
+/* Services showcase: index sits at the top, flush left like the menu, with no rule beside it and
+   no progress line along the bottom */
+@media (min-width: 901px) {
+    .svc-progress { display: none; }
+    .svc-index {
+        justify-content: flex-start;
+        align-self: start;
+        border-left: 0;
+        padding-top: clamp(16px, 3vh, 36px);
+    }
+    .svc-index button,
+    .svc-index button.is-on { padding-left: 0; }
+    .svc-index button::before { display: none; }
+    .svc-index button span { flex: 0 0 2.2em; text-align: left; }
+}
+
+/* Services showcase: the index is folded away at the far left behind three lines; a click opens it */
+.svc-menu { display: none; }
+@media (min-width: 901px) {
+    .svc-stage { grid-template-columns: minmax(0, 1fr); padding-left: clamp(96px, 9vw, 150px); }
+    .svc-menu {
+        position: absolute;
+        left: 28px;
+        top: clamp(100px, 13vh, 130px);
+        z-index: 4;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 0;
+        border: 0;
+        background: none;
+        color: rgba(255, 255, 255, 0.55);
+        font: 600 0.72rem var(--text);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        cursor: pointer;
+    }
+    .svc-menu:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
+    .svc-menu-lines { display: grid; gap: 5px; width: 24px; }
+    .svc-menu-lines i { display: block; height: 2px; background: #ffffff; border-radius: 2px; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, width 0.35s ease; }
+    .svc-menu-lines i:nth-child(1) { width: 100%; }
+    .svc-menu-lines i:nth-child(2) { width: 70%; }
+    .svc-menu-lines i:nth-child(3) { width: 45%; }
+    .svc-menu-label { opacity: 0; transform: translateX(-6px); transition: opacity 0.3s ease, transform 0.3s ease; }
+    .svc-menu:hover .svc-menu-label,
+    .svc-stage.is-index-open .svc-menu-label { opacity: 1; transform: none; }
+    .svc-stage.is-index-open .svc-menu-lines i { width: 100%; }
+    .svc-stage.is-index-open .svc-menu-lines i:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .svc-stage.is-index-open .svc-menu-lines i:nth-child(2) { opacity: 0; }
+    .svc-stage.is-index-open .svc-menu-lines i:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .svc-index {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        z-index: 3;
+        width: clamp(280px, 24vw, 360px);
+        padding: calc(clamp(100px, 13vh, 130px) + 56px) 28px 40px;
+        background: linear-gradient(90deg, #000000 70%, rgba(0, 0, 0, 0));
+        opacity: 0;
+        visibility: hidden;
+        transform: translateX(-24px);
+        transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.45s;
+    }
+    .svc-stage.is-index-open .svc-index {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+    }
+    .svc-index li { opacity: 0; transform: translateX(-10px); transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+    .svc-stage.is-index-open .svc-index li { opacity: 1; transform: none; }
+    .svc-stage.is-index-open .svc-index li:nth-child(n) { transition-delay: calc(var(--k, 0) * 25ms); }
+}
+
+/* Services index: opens and folds exactly like the header menu (lines fade out, list fades in and
+   drops 6px into place, no cross, no slide from the side) */
+@media (min-width: 901px) {
+    .svc-menu { transition: opacity 0.25s ease; }
+    .svc-menu-lines { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: auto; padding: 6px 0; }
+    .svc-menu-lines i,
+    .svc-stage.is-index-open .svc-menu-lines i { width: 26px; transform: none; opacity: 1; transition: none; box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4); }
+    .svc-menu-lines i:nth-child(2),
+    .svc-stage.is-index-open .svc-menu-lines i:nth-child(2) { width: 20px; }
+    .svc-menu-lines i:nth-child(3),
+    .svc-stage.is-index-open .svc-menu-lines i:nth-child(3) { width: 14px; }
+    .svc-stage.is-index-open .svc-menu { opacity: 0; pointer-events: none; }
+
+    .svc-index {
+        padding-top: clamp(100px, 13vh, 130px);
+        transform: translateY(-6px);
+        transition: opacity 0.25s ease 0.15s, transform 0.3s ease 0.15s, visibility 0s linear 0.45s;
+    }
+    .svc-stage.is-index-open .svc-index {
+        transform: none;
+        transition: opacity 0.25s ease, transform 0.3s ease, visibility 0s;
+    }
+    .svc-index li,
+    .svc-stage.is-index-open .svc-index li { opacity: 1; transform: none; transition: none; }
+}
+
+/* Footer menu: the group headings use the same type as their links (like "The Editions") */
+.bb-footer-nav-main,
+.bb-footer-nav-sub {
+    font-family: var(--text, 'Work Sans', sans-serif);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.bb-footer-nav-main { color: #ffffff; }
+.bb-footer-nav-sub { color: rgba(255, 255, 255, 0.62); }
+
+/* Footer: social icons under "Begin a Dialogue", round outlined buttons */
+.bb-footer-social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.bb-footer-social a {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    color: #ffffff;
+    transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+.bb-footer-social svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.bb-footer-social svg .fill { fill: currentColor; stroke: none; }
+.bb-footer-social a:hover,
+.bb-footer-social a:focus-visible { border-color: var(--mint, #2dd4bf); color: var(--mint, #2dd4bf); transform: translateY(-2px); }
+/* footer social icons: no circle outline, just the glyphs */
+.bb-footer-social { gap: 6px; }
+.bb-footer-social a,
+.bb-footer-social a:hover,
+.bb-footer-social a:focus-visible { border: 0; width: 32px; height: 32px; }
+.bb-footer-social svg { width: 18px; height: 18px; }
+/* social icons sit on the same line as the links beside them ("Notes & Notions"), flush left */
+.bb-footer-social { gap: 22px; margin-top: 0; align-items: center; }
+.bb-footer-social a,
+.bb-footer-social a:hover,
+.bb-footer-social a:focus-visible { width: 18px; height: 1.2rem; }
+
+/* ------------------------------------------------------------
+   Services hero (services.php #svcHero): one heading, home page style. The last words cycle
+   through what we build for; a ring of the twelve services lights up the matching one
+   ------------------------------------------------------------ */
+.svc-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: clamp(30px, 4vw, 72px);
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: clamp(120px, 16vh, 170px) var(--pad-x) clamp(60px, 9vh, 100px);
+    background: #000000;
+    color: #ffffff;
+    overflow: hidden;
+}
+.svc-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(45% 55% at 76% 52%, rgba(45, 212, 191, 0.13), transparent 70%);
+    pointer-events: none;
+}
+.svc-hero-copy { position: relative; z-index: 1; }
+.svc-hero-label {
+    margin: 0 0 18px !important;
+    font-family: var(--text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--mint) !important;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+.site-v2 .svc-hero .svc-hero-title {
+    margin: 0 !important;
+    font-family: var(--display);
+    font-size: clamp(2.6rem, 5.4vw, 5.8rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    color: #ffffff !important;
+    -webkit-text-fill-color: currentColor;
+}
+.svc-hl {
+    display: block;
+    white-space: nowrap;
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-0.2em);
+    transition: clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.svc-hl:nth-of-type(3) { transition-delay: 0.12s; }
+.svc-hl:nth-of-type(4) { transition-delay: 0.24s; }
+.site-v2 .svc-hero .svc-hl.is-mint { color: var(--mint) !important; }
+.svc-hl b { font-weight: inherit; }
+.svc-hero-lead {
+    max-width: 32em;
+    margin: clamp(22px, 3.4vh, 34px) 0 0 !important;
+    font-family: var(--text);
+    font-size: clamp(1rem, 1.2vw, 1.16rem) !important;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.72) !important;
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.8s ease 0.45s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+}
+.svc-hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: clamp(24px, 4vh, 38px);
+    padding: 16px 30px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    color: #ffffff;
+    font: 700 0.82rem var(--text);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.8s ease 0.6s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.6s, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+.svc-hero-btn:hover,
+.svc-hero-btn:focus-visible { background: var(--mint); border-color: var(--mint); color: #000000; }
+.svc-hero.is-in .svc-hero-label,
+.svc-hero.is-in .svc-hero-lead,
+.svc-hero.is-in .svc-hero-btn { opacity: 1; transform: none; }
+.svc-hero.is-in .svc-hl { clip-path: inset(-0.2em -0.5em -0.2em -0.2em); transform: none; }
+
+/* the ring of services */
+.svc-orbit {
+    --R: 42%;
+    --spoke: -90deg;
+    position: relative;
+    z-index: 1;
+    justify-self: center;
+    width: min(100%, clamp(340px, 38vw, 560px));
+    aspect-ratio: 1;
+}
+.svc-orbit-ring {
+    position: absolute;
+    inset: 8%;
+    border: 1px dashed rgba(45, 212, 191, 0.35);
+    border-radius: 50%;
+    animation: svcRingSpin 60s linear infinite;
+}
+@keyframes svcRingSpin { to { transform: rotate(360deg); } }
+.svc-orbit-hub {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 34%;
+    aspect-ratio: 1;
+    border: 1px solid var(--mint);
+    border-radius: 50%;
+    background: radial-gradient(circle, #013a37 0%, #000000 72%);
+    box-shadow: 0 0 0 10px rgba(45, 212, 191, 0.06), 0 0 60px rgba(45, 212, 191, 0.3);
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 0;
+    transition: opacity 0.8s ease 0.3s, transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s;
+}
+.svc-orbit-hub img { width: 82%; height: auto; }
+.svc-orbit-spoke {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--R);
+    height: 0;
+    border-top: 1.5px dashed var(--mint);
+    transform-origin: 0 0;
+    transform: rotate(var(--spoke));
+    opacity: 0;
+    transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.6s ease 0.9s;
+}
+.svc-node {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+    color: #ffffff;
+    text-decoration: none;
+    transform: rotate(var(--a)) translateX(var(--R-px, 0px)) rotate(calc(-1 * var(--a)));
+}
+.svc-node-dot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: clamp(50px, 4.6vw, 66px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 50%;
+    background: #0b0b0b;
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0;
+    transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    transition-delay: calc(0.5s + var(--k) * 0.06s), calc(0.5s + var(--k) * 0.06s), 0s, 0s, 0s;
+}
+.svc-hero.is-in .svc-node-dot { opacity: 1; transform: translate(-50%, -50%); }
+.svc-hero.is-in .svc-orbit-hub { opacity: 1; transform: translate(-50%, -50%); }
+.svc-hero.is-in .svc-orbit-spoke { opacity: 1; }
+.svc-node-art.cap-art {
+    position: static;
+    width: 64%;
+    aspect-ratio: 1;
+    opacity: 0.7;
+    transform: none;
+    z-index: auto;
+    transition: opacity 0.3s ease;
+}
+.svc-node-art.cap-art svg * { stroke-width: 9; }
+.svc-node:not(.is-on) .svc-node-art svg * { animation-play-state: paused; }
+.svc-node.is-on .svc-node-dot {
+    border-color: var(--mint);
+    background: #04211e;
+    box-shadow: 0 0 0 6px rgba(45, 212, 191, 0.12), 0 0 30px rgba(45, 212, 191, 0.45);
+    transform: translate(-50%, -50%) scale(1.22);
+    transition-delay: 0s;
+}
+.svc-node.is-on .svc-node-art { opacity: 1; }
+.svc-node:focus-visible { outline: none; }
+.svc-node:focus-visible .svc-node-dot { outline: 2px solid var(--mint); outline-offset: 4px; }
+/* the lit service's name sits under its circle */
+.svc-node-name {
+    position: absolute;
+    left: 0;
+    top: calc(clamp(50px, 4.6vw, 66px) * 0.5 + 16px);
+    transform: translateX(-50%);
+    font: 600 0.72rem var(--text);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--mint);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+.svc-node.is-on .svc-node-name { opacity: 1; }
+
+@media (max-width: 900px) {
+    .svc-hero { grid-template-columns: 1fr; min-height: 0; padding-top: 130px; }
+    .svc-orbit { width: min(92vw, 420px); }
+    .svc-hl { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .svc-hl, .svc-hero-label, .svc-hero-lead, .svc-hero-btn, .svc-orbit-hub, .svc-node-dot, .svc-orbit-spoke { transition: none !important; }
+    .svc-orbit-ring { animation: none; }
+}
+/* the card section no longer carries its own heading: less room above the showcase */
+.site-v2 .caps { padding-top: 0; }
+/* text for screen readers and search engines only */
+.site-v2 .sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+/* services ring: the services that are not lit show their drawing still and complete */
+.svc-node:not(.is-on) .svc-node-art svg * { animation: none !important; }
+.svc-node:not(.is-on) .svc-node-art .a-draw { stroke-dashoffset: 0; }
+/* the lit service and its name sit above the neighbouring circles */
+.svc-node.is-on { z-index: 3; }
+.svc-node-name { padding: 4px 10px; border-radius: 999px; background: rgba(0, 0, 0, 0.85); }
+/* services ring: the lit service's name is one caption centred under the ring (never between circles) */
+.svc-node-name {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    padding: 0 !important;
+    white-space: nowrap;
+}
+.svc-orbit-caption {
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 18px);
+    transform: translateX(-50%);
+    font: 600 0.8rem var(--text);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--mint);
+    opacity: 0;
+    transition: opacity 0.6s ease 1.2s;
+}
+.svc-hero.is-in .svc-orbit-caption { opacity: 1; }
+
+/* Services showcase: small product screens sit around each drawing, half over the ring's edge, like
+   the home page ring. They are part of the slide: no entrance of their own, nothing moves on scroll */
+@media (min-width: 901px) {
+    .svc-art,
+    .svc-slide.is-active .svc-art { transform: none; transition: none; }
+    .svc-ui {
+        position: absolute;
+        z-index: 2;
+        width: clamp(170px, 13vw, 210px);
+        padding: 12px 14px;
+        border: 1px solid rgba(45, 212, 191, 0.35);
+        border-radius: 12px;
+        background: rgba(10, 22, 20, 0.94);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+        font-family: var(--text);
+        color: #ffffff;
+    }
+    .svc-ui p { margin: 0 !important; }
+    .svc-ui--p1 { left: -18%; top: 4%; }
+    .svc-ui--p2 { right: -22%; top: 36%; }
+    .svc-ui--p3 { left: -8%; bottom: 2%; }
+    .svc-ui-title {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding-bottom: 8px;
+        margin-bottom: 8px !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: rgba(255, 255, 255, 0.85);
+    }
+    .svc-ui-title i { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); }
+    .svc-ui-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 3px 0;
+        font-size: 0.72rem;
+        color: rgba(255, 255, 255, 0.6);
+    }
+    .svc-ui-row b { font-weight: 600; color: #ffffff; }
+    .svc-ui-big { font: 800 1.5rem/1.1 var(--display); color: var(--mint); }
+    .svc-ui-sub { margin-top: 2px !important; font-size: 0.7rem; color: rgba(255, 255, 255, 0.6); }
+    .svc-ui-msg {
+        width: fit-content;
+        max-width: 92%;
+        padding: 6px 10px;
+        border-radius: 10px 10px 10px 3px;
+        background: rgba(255, 255, 255, 0.08);
+        font-size: 0.72rem;
+        line-height: 1.35;
+    }
+    .svc-ui-msg.is-me {
+        margin: 6px 0 0 auto !important;
+        border-radius: 10px 10px 3px 10px;
+        background: rgba(45, 212, 191, 0.85);
+        color: #00302b;
+        font-weight: 600;
+    }
+    /* the light card, like the home page's sheets and invoices */
+    .svc-ui--list.svc-ui--p1 { background: #f6f7f3; border-color: rgba(255, 255, 255, 0.6); color: #1d2b28; }
+    .svc-ui--list.svc-ui--p1 .svc-ui-title { color: #1d2b28; border-bottom-color: rgba(0, 0, 0, 0.08); }
+    .svc-ui--list.svc-ui--p1 .svc-ui-row { color: #5b6966; }
+    .svc-ui--list.svc-ui--p1 .svc-ui-row b { color: #0a2420; }
+}
+@media (min-width: 901px) and (max-width: 1200px) {
+    .svc-ui { width: 160px; padding: 10px 12px; }
+    .svc-ui--p1 { left: -10%; }
+    .svc-ui--p2 { right: -10%; }
+}
+/* the older theme recolours text inside this section: keep the card colours */
+.site-v2 .caps .svc-ui-row span { color: rgba(255, 255, 255, 0.6) !important; -webkit-text-fill-color: currentColor; }
+.site-v2 .caps .svc-ui-row b { color: #ffffff !important; -webkit-text-fill-color: currentColor; }
+.site-v2 .caps .svc-ui--list.svc-ui--p1 .svc-ui-row span { color: #5b6966 !important; }
+.site-v2 .caps .svc-ui--list.svc-ui--p1 .svc-ui-row b { color: #0a2420 !important; }
+.site-v2 .caps .svc-ui-big { color: var(--mint) !important; -webkit-text-fill-color: currentColor; }
+.site-v2 .caps .svc-ui-sub { color: rgba(255, 255, 255, 0.6) !important; }
+
+/* Services showcase: the sides alternate. Odd steps (01, 03 …) keep the text left and the drawing
+   right; even steps (02, 04 …) put the drawing left and the text right. The cards mirror too. */
+@media (min-width: 901px) {
+    .svc-slide:nth-child(even) { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+    .svc-slide:nth-child(even) .svc-art { order: -1; }
+    .svc-slide:nth-child(even) .svc-copy { padding-left: clamp(0px, 2vw, 32px); }
+    .svc-slide:nth-child(even) .svc-ui--p1 { left: auto; right: -18%; }
+    .svc-slide:nth-child(even) .svc-ui--p2 { right: auto; left: -16%; }
+    .svc-slide:nth-child(even) .svc-ui--p3 { left: auto; right: -8%; }
+}
+
+/* Services showcase: no entrance effects. Each step simply replaces the last one as you scroll:
+   no slide up, no title wipe, no fading in of the text, tags, button, drawing or cards */
+@media (min-width: 901px) {
+    .svc-slide,
+    .svc-slide.is-past,
+    .svc-slide.is-active { transform: none !important; transition: none !important; }
+    .site-v2 .svc-title > span,
+    .svc-desc, .svc-tags li, .svc-cta, .svc-art, .svc-ui {
+        clip-path: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        transition-property: background-color, border-color, color !important;
+        transition-delay: 0s !important;
+    }
+}
+
+/* Services showcase as normal page flow (like the home page): the twelve services are stacked
+   full-height sections that scroll by; nothing pins and nothing swaps in place. The three-line
+   index sits fixed at the left while this part of the page is on screen. */
+@media (min-width: 901px) {
+    .svc-show { height: auto !important; }
+    .svc-stage {
+        position: relative !important;
+        top: auto;
+        height: auto !important;
+        display: block !important;
+        padding: 0 var(--pad-x) 0 clamp(96px, 9vw, 150px) !important;
+        overflow: visible !important;
+    }
+    .svc-slides { position: static; }
+    .svc-slide,
+    .svc-slide.is-past,
+    .svc-slide.is-active {
+        position: relative !important;
+        inset: auto;
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: clamp(80px, 12vh, 120px) 0;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+    .svc-menu,
+    .svc-index { position: fixed !important; }
+    .svc-menu { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+    .svc-show.is-here .svc-menu { opacity: 1; pointer-events: auto; }
+    .svc-show.is-here .svc-stage.is-index-open .svc-menu { opacity: 0; pointer-events: none; }
+    .svc-index { height: 100vh; }
+}
+/* tighter flow between the stacked services */
+@media (min-width: 901px) {
+    .site-v2 .caps .svc-slide,
+    .site-v2 .caps .svc-slide.is-past,
+    .site-v2 .caps .svc-slide.is-active { min-height: 0; padding: clamp(100px, 13vh, 140px) 0 !important; }
+}
+
+/* Footer menu: two links per column (Capabilities / Garage, Our Perspective / Notes & Notions,
+   Talent First / Begin a Dialogue), spread across like before; social icons on the right */
+.bb-footer-nav {
+    display: grid;
+    grid-template-columns: repeat(3, max-content) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    justify-content: stretch;
+    align-items: start;
+    row-gap: 18px;
+    column-gap: clamp(40px, 9vw, 150px);
+}
+.bb-footer-nav > .bb-footer-reach { grid-column: 4; grid-row: 1 / span 2; justify-self: end; align-self: start; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.bb-footer-mail { font-family: var(--text, 'Work Sans', sans-serif); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.02em; text-transform: none; color: #fff; text-decoration: none; border: 0; padding: 0; transition: color 0.25s ease; }
+.bb-footer-mail:hover, .bb-footer-mail:focus-visible { color: var(--mint, #2dd4bf); }
+.bb-footer-nav-main { display: inline-block; font-size: 0.85rem; letter-spacing: 0.14em; transition: color 0.25s ease, transform 0.25s ease; }
+.bb-footer-nav-main:hover, .bb-footer-nav-main:focus-visible { transform: translateX(6px); }
+body.nav-docked .bb-footer-nav-group:nth-child(5) { transition-delay: 0.55s; }
+body.nav-docked .bb-footer-nav-group:nth-child(6) { transition-delay: 0.65s; }
+@media (max-width: 900px) {
+    .bb-footer-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-flow: row; column-gap: 20px; }
+    .bb-footer-nav-group { flex: none; }
+    .bb-footer-nav > .bb-footer-reach { grid-column: 1 / -1; grid-row: auto; justify-self: start; margin-top: 10px; }
+}
+
+/* footer links: the same gap between every column, and the same step between the two lines */
+@media (min-width: 901px) {
+    .bb-footer-nav { grid-template-columns: repeat(4, max-content); column-gap: 24px; justify-content: space-between; }
+    .bb-footer-nav > .bb-footer-reach { align-self: stretch; justify-content: space-between; gap: 0; }
+}
+
+/* Phones and tablets: no "Schedule a Demo" button in the menu */
+@media (max-width: 900px) {
+    .site-v2 .nav-actions { display: none !important; }
+}
+
+/* Footer links and email: same type as "Privacy Policy" */
+.site-v2 .bb-footer .bb-footer-nav a.bb-footer-nav-main,
+.site-v2 .bb-footer .bb-footer-nav a.bb-footer-nav-sub,
+.site-v2 .bb-footer .bb-footer-nav a.bb-footer-mail {
+    font: 400 0.82rem/1.5 'Poppins', sans-serif;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+/* At the footer the three-line menu goes away in place (phones: the hamburger, desktop: the
+   three lines at the top right): the footer carries the same links */
+body.nav-docked .site-header .hamburger:not(.open) { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+@media (min-width: 901px) {
+    body.nav-docked .site-header .main-nav,
+    body.nav-docked .site-header .main-nav .nav-lines {
+        opacity: 0 !important;
+        visibility: hidden !important;
+        transform: none !important;
+        transition: opacity 0.2s ease, visibility 0.2s ease !important;
+    }
+}
+
+/* Phones and tablets: a smaller, slimmer logo box, lined up with the page edge */
+@media (max-width: 900px) {
+    .site-v2 .site-header .logo {
+        padding: 7px 10px;
+        margin: 0;
+        border-radius: 9px;
+        box-shadow: none;
+    }
+    .site-v2 .site-header .logo-img,
+    .site-v2 .site-header.scrolled .logo-img { height: 30px; width: auto; }
+}
+@media (max-width: 600px) {
+    .site-v2 .site-header .logo { padding: 5px 8px; border-radius: 8px; }
+    .site-v2 .site-header .logo-img,
+    .site-v2 .site-header.scrolled .logo-img { height: 25px; }
+}
+
+/* Header logo: slim and sleek everywhere. The logo already has its own thin frame, so the second
+   box around it loses its border and shadow (its fill stays: it covers text scrolling underneath) */
+.site-v2 .site-header .logo,
+.site-v2 .site-header.logo-on-light .logo {
+    padding: 6px 8px;
+    border: 0 !important;
+    border-radius: 4px;
+    box-shadow: none !important;
+}
+.site-v2 .site-header .logo-img,
+.site-v2 .site-header.scrolled .logo-img { height: 34px !important; width: auto !important; max-width: none !important; }
+@media (min-width: 901px) { .site-v2 .site-header .logo { margin: -6px -8px; } }
+@media (max-width: 900px) {
+    .site-v2 .site-header .logo { margin-left: -8px; }
+    .site-v2 .site-header .logo-img,
+    .site-v2 .site-header.scrolled .logo-img { height: 27px !important; }
+}
+@media (max-width: 600px) {
+    .site-v2 .site-header .logo-img,
+    .site-v2 .site-header.scrolled .logo-img { height: 23px !important; }
+}
+
+/* Footer wordmark: the logo lettering, in bold */
+.site-v2 .bb-wordmark { font-family: var(--display); font-weight: 400; font-synthesis: none; }
+
+/* Phones: the closed side menu no longer throws its shadow onto the right edge of the page,
+   and the copyright line and Privacy Policy sit on one line, at the same left edge as the links */
+@media (max-width: 900px) {
+    .main-nav:not(.open) { box-shadow: none; }
+    .site-v2 .bb-footer-bottom {
+        flex-wrap: nowrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px var(--bb-foot-x, 24px) calc(18px + env(safe-area-inset-bottom, 0px));
+        font-size: 0.74rem;
+        line-height: 1.4;
+    }
+    .site-v2 .bb-footer-bottom { font-size: min(0.74rem, 2.7vw); }
+    .site-v2 .bb-footer-bottom :is(p, a) { flex: none; white-space: nowrap; }
+}
+/* very narrow phones: the copyright on its own line, Privacy Policy under it */
+@media (max-width: 345px) { .site-v2 .bb-footer-bottom { flex-wrap: wrap; font-size: 0.68rem; } }
+
+/* Phones: the e-mail and the social icons side by side, in the same two columns as the links above;
+   the menu button's three lines step in like the desktop one (long, shorter, shortest) */
+@media (max-width: 900px) {
+    .bb-footer-nav > .bb-footer-reach {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 20px;
+        align-items: center;
+        justify-self: stretch;
+    }
+    .bb-footer-mail { font-size: min(0.8rem, 3.5vw); white-space: nowrap; }
+    .bb-footer-social { gap: clamp(10px, 3.6vw, 22px); flex-wrap: nowrap; }
+    .site-v2 .hamburger { align-items: flex-end; }
+    .site-v2 .hamburger span { width: 28px; height: 2.5px; flex: none; }
+    .site-v2 .hamburger:not(.open) span:nth-child(2) { width: 21px; }
+    .site-v2 .hamburger:not(.open) span:nth-child(3) { width: 14px; }
+    .site-v2 .hamburger.open span:nth-child(1) { transform: translateY(8.5px) rotate(45deg); }
+    .site-v2 .hamburger.open span:nth-child(3) { transform: translateY(-8.5px) rotate(-45deg); }
+}
+/* Footer: the language line above the wordmark (moved from the home page) */
+.bb-lang {
+    display: grid;
+    margin: 0 0 clamp(14px, 2vw, 26px) !important;
+    font-family: var(--display, 'Work Sans'), sans-serif;
+    font-size: clamp(0.95rem, 1.9vw, 1.9rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+.bb-lang > span {
+    grid-area: 1 / 1;
+    transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bb-lang b { font-weight: 800; }
+.bb-lang b.is-mid { color: #2dd4bf; }
+.bb-lang-b { opacity: 0; transform: translateY(0.6em); }
+.bb-lang.is-brand .bb-lang-a { opacity: 0; transform: translateY(-0.6em); }
+.bb-lang.is-brand .bb-lang-b { opacity: 1; transform: none; }
+@media (max-width: 600px) { .bb-lang { font-size: 0.86rem; } }
+@media (prefers-reduced-motion: reduce) { .bb-lang > span { transition: none; } }
+/* one line on every screen, lined up with the wordmark */
+.bb-lang { white-space: nowrap; font-size: clamp(0.55rem, 2.3vw, 1.9rem); padding-inline: clamp(10px, 1.6vw, 26px); }
+@media (max-width: 600px) { .bb-lang { font-size: 2.3vw; } }
+
+/* Header logo: a little shorter everywhere */
+.site-v2 .site-header .logo-img,
+.site-v2 .site-header.scrolled .logo-img { height: 22px !important; }
+.site-v2 .site-header .logo { padding: 4px 6px; }
+@media (min-width: 901px) { .site-v2 .site-header .logo { margin: -4px -6px; } }
+@media (max-width: 900px) {
+    .site-v2 .site-header .logo-img,
+    .site-v2 .site-header.scrolled .logo-img { height: 19px !important; }
+}
+@media (max-width: 600px) {
+    .site-v2 .site-header .logo-img,
+    .site-v2 .site-header.scrolled .logo-img { height: 17px !important; }
+}
+/* laptop: logo 100px wide, its box 28px tall */
+@media (min-width: 901px) {
+    .site-v2 .site-header .logo { padding: 3px 6px; margin: -3px -6px; }
+}
+/* laptop: logo 128 x 28 */
+@media (min-width: 901px) {
+    .site-v2 .site-header .logo-img,
+    .site-v2 .site-header.scrolled .logo-img { height: 28px !important; width: auto !important; }
+}
+
+/* Home (Layout 1): the footer wordmark back in the bold Work Sans lettering, no logo box around the 4 */
+body.home-v2.site-v2 .bb-wordmark { font-family: var(--display, 'Work Sans'), sans-serif; font-weight: 700; font-synthesis: weight; }
+
+/* ---------- Footer: black on every page. Framed logo, light tagline; links, email and social icons small and centred below ---------- */
+@font-face { font-family: 'Cormorant BB'; src: url('../assets/fonts/cormorant/cormorant-garamond-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+body.site-v2 footer.bb-footer.bb-footer {
+    padding: clamp(56px, 5.6vw, 110px) clamp(20px, 4vw, 72px) 0;
+    background: #000;
+    color: #fff;
+    border: 0;
+    text-align: center;
+    font-family: var(--text, 'Work Sans'), sans-serif;
+}
+.ft-logo { display: block; width: 53%; height: auto; margin: 0 auto; }
+/* the logo mirrored in the black floor below it, fading out */
+.ft-mirror {
+    margin-top: clamp(3px, 0.4vw, 8px);
+    transform: scaleY(-1);
+    opacity: 0.42;
+    filter: blur(0.6px);
+    -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.45) 32%, transparent 78%);
+    mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.45) 32%, transparent 78%);
+    pointer-events: none;
+    user-select: none;
+}
+.site-v2 .bb-footer .ft-tag {
+    position: relative;
+    margin: clamp(-18px, -1vw, -4px) 0 0;
+    font: 300 clamp(1.1rem, 2.3vw, 2.8rem)/1.3 'Work Sans Light', var(--display) !important;
+    letter-spacing: -0.04em !important;
+    white-space: nowrap;
+    color: #ffffff !important;
+    text-shadow: 0 0 34px rgba(255, 255, 255, 0.28);
+}
+body.site-v2 footer.bb-footer .bb-footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 14px clamp(22px, 2.6vw, 44px);
+    margin: clamp(44px, 5vw, 88px) auto 0;
+    padding: 0;
+    border: 0;
+}
+body.site-v2 footer.bb-footer .bb-footer-nav-group { display: contents; }
+body.site-v2 footer.bb-footer .bb-footer-nav a:is(.bb-footer-nav-main, .bb-footer-nav-sub, .bb-footer-mail) {
+    font: 400 0.84rem/1.5 var(--text, 'Work Sans'), sans-serif;
+    letter-spacing: 0.01em;
+    color: #b4b4b4;
+    transform: none;
+}
+body.site-v2 footer.bb-footer .bb-footer-nav > .bb-footer-reach {
+    flex: 0 0 100%;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 14px 30px;
+    margin: 8px 0 0;
+}
+body.site-v2 footer.bb-footer .bb-footer-social { margin: 0; gap: 26px; }
+/* the drawings are not equally wide: take away the empty space beside each, so the gaps you see are all the same */
+body.site-v2 footer.bb-footer .bb-footer-social a:nth-child(1) { margin: 0 -3.53px 0 -2.44px; }
+body.site-v2 footer.bb-footer .bb-footer-social a:nth-child(2) { margin: 0 -5.63px 0 -6.07px; }
+body.site-v2 footer.bb-footer .bb-footer-social a:nth-child(3) { margin: 0 -2.33px 0 -2.33px; }
+body.site-v2 footer.bb-footer .bb-footer-social a:nth-child(4) { margin: 0 -1.58px 0 -1.58px; }
+body.site-v2 footer.bb-footer .bb-footer-social a:nth-child(5) { margin: 0 -3.25px 0 -2.2px; }
+body.site-v2 footer.bb-footer .bb-footer-social a { color: #b4b4b4; transform: none; }
+body.site-v2 footer.bb-footer .bb-footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 24px;
+    margin: clamp(24px, 2.4vw, 40px) 0 0;
+    padding: 0 0 calc(26px + env(safe-area-inset-bottom, 0px));
+    border: 0;
+    font-size: 0.76rem;
+    color: #8a8a8a;
+}
+body.site-v2 footer.bb-footer a:is(a, .bb-footer-nav-main, .bb-footer-nav-sub, .bb-footer-mail):is(:hover, :focus-visible),
+body.site-v2 footer.bb-footer .bb-footer-nav a.bb-footer-mail:is(:hover, :focus-visible),
+body.site-v2 footer.bb-footer .bb-footer-nav :is(.bb-footer-nav-main, .bb-footer-nav-sub):is(:hover, :focus-visible) { color: #fff !important; }
+@media (max-width: 900px) {
+    .ft-logo { width: 68%; }
+}
+
+/* Footer: menu links on the left edge; on the right edge the email, then the social icons, all on one line;
+   copyright left and Privacy Policy right under them */
+body.site-v2 footer.bb-footer .bb-footer-nav { justify-content: flex-start; align-items: center; text-align: left; row-gap: 18px; }
+body.site-v2 footer.bb-footer .bb-footer-nav > .bb-footer-reach { order: 2; flex: 0 0 auto; flex-flow: row nowrap; align-items: center; gap: clamp(22px, 2.6vw, 44px); margin: 0 0 0 auto; }
+body.site-v2 footer.bb-footer .bb-footer-bottom { justify-content: space-between; text-align: left; }
+@media (max-width: 1100px) {
+    /* the links take their own lines; email and icons sit on the right below them */
+    body.site-v2 footer.bb-footer .bb-footer-nav { display: grid; grid-template-columns: repeat(6, auto); justify-content: space-between; }
+    body.site-v2 footer.bb-footer .bb-footer-nav > .bb-footer-reach { grid-column: 1 / -1; grid-row: auto; justify-self: end; }
+}
+@media (max-width: 700px) {
+    body.site-v2 footer.bb-footer .bb-footer-nav { grid-template-columns: auto auto; justify-content: stretch; column-gap: 12px; }
+    body.site-v2 footer.bb-footer .bb-footer-nav > .bb-footer-reach { width: 100%; margin: 8px 0 0; justify-self: stretch; justify-content: space-between; gap: 14px; }
+    body.site-v2 footer.bb-footer .bb-footer-nav .bb-footer-social { gap: clamp(6px, 2.8vw, 18px); flex-wrap: nowrap; }
+}
+
+/* ---------- Big headings on every page: Work Sans Light, set close, like the home page ---------- */
+@font-face { font-family: 'Work Sans Light'; src: url('../assets/fonts/work-sans/WorkSans-Light.ttf') format('truetype'); font-weight: 300; font-style: normal; font-display: swap; }
+html body.site-v2 :is(.v2p-title, .v2p-h2, .ct .ct-title, #demoModalTitle) { font-family: 'Work Sans Light', var(--display) !important; font-weight: 300 !important; letter-spacing: -0.05em !important; }
+/* every heading, on every page, is set like "The Difference is in the DNA.": same letters, same spacing
+   (sizes and colours stay with the page) */
+html body.site-v2.site-v2.site-v2 :is(h1, h2, h3, h4, .dl-ask, .sw-next-name, .ft-tag):not(.sw-label, .sr-only) { font-family: 'Work Sans Light', var(--display) !important; font-weight: 300 !important; font-style: normal !important; letter-spacing: -0.035em !important; }
+html body.site-v2.site-v2.site-v2 :is(h1, h2, h3, h4, .dl-ask):not(.sw-label, .sr-only) :is(span, em, i, b, strong, a) { font-family: inherit !important; font-weight: inherit !important; font-style: normal !important; letter-spacing: inherit !important; }
+/* footer line: the first three words in the italic serif, Growth stays as it is */
+html body.site-v2.site-v2.site-v2 .ft-tag em { font-family: 'Cormorant BB', Georgia, serif !important; font-weight: 400 !important; font-style: italic !important; font-size: 1.14em; letter-spacing: 0 !important; line-height: 1; }
+
+/* Footer on phones: the email stands under the first column, the icons under the second ("Begin a Dialogue") */
+@media (max-width: 700px) {
+    body.site-v2 footer.bb-footer .bb-footer-nav { grid-template-columns: minmax(max-content, 1fr) minmax(0, 1fr); column-gap: 14px; }
+    body.site-v2 footer.bb-footer .bb-footer-nav > .bb-footer-reach { display: grid; grid-template-columns: subgrid; gap: inherit; }
+    body.site-v2 footer.bb-footer .bb-footer-nav .bb-footer-social { justify-content: flex-start; gap: min(14px, 3.6vw); margin: 0; } /* close together, the free space stays on the right */
+    /* copyright and Privacy Policy on one line, on every phone */
+    body.site-v2 footer.bb-footer .bb-footer-bottom { flex-wrap: nowrap; gap: 10px; font-size: min(0.7rem, 2.75vw); }
+    body.site-v2 footer.bb-footer .bb-footer-bottom :is(p, a) { font-size: inherit; letter-spacing: 0; white-space: nowrap; }
+}
+@media (max-width: 360px) {
+    html body.site-v2 footer.bb-footer .bb-footer-nav a:is(.bb-footer-nav-main, .bb-footer-mail) { font-size: 0.75rem; white-space: nowrap; }
+}
+
+/* "Begin a dialogue": the clicked button grows into the page (js/open-dialogue.js). The same halves as css/dialogue.css */
+.od { --cut: 35vh; --cut: 35svh; position: fixed; inset: 0; z-index: 2147483000; overflow: hidden; background: #f3efe6; will-change: clip-path; }
+.od > i { position: absolute; inset: 0; background: #e9e8e2; }
+.od-ours { position: absolute; inset: 0 0 auto; display: flex; flex-direction: column; justify-content: flex-end; box-sizing: border-box; height: var(--cut); padding: 80px var(--pad-x) clamp(30px, 5.4vh, 60px); overflow: hidden; background: #060606; }
+html body.site-v2 .od .dl-ask { margin: 0 0 0 -0.04em; max-width: none; color: #f3efe6; font-size: min(12vw, 7vh, 5.4rem); line-height: 1.02; text-align: left; text-transform: none; }
+html body.site-v2 .od .dl-ask :is(span, em) { display: block; color: inherit; font-size: 1em; line-height: inherit; }
+@media (min-width: 901px) {
+    .od { --cut: 40vh; --cut: 40svh; }
+    .od-ours { padding-top: 64px; padding-bottom: clamp(26px, 4.6vh, 54px); }
+    html body.site-v2 .od .dl-ask { font-size: min(5.6vw, 9.8vh, 7.4rem); }
+}
